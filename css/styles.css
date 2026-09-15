@@ -1,0 +1,701 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Tischlerei Wetteborn — "Das saubere Blatt"
+   Weißes Blatt · tiefes Werkzeugblau #123456 · echte Kapitälchen.
+   Farbwerte sind vom Auftraggeber gepinnt; alles Weitere leitet sich ab.
+   Siehe DESIGN.md.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Tokens ─────────────────────────────────────────────────────────────── */
+:root {
+  /* Gepinnt */
+  --blau:        #123456;
+  --grund:       #FFFFFF;
+  --text:        #333333;
+
+  /* Abgeleitet */
+  --blau-hover:  #1B4E7E;
+  --blau-press:  #0C2438;
+  --flaeche:     #F4F7F9;
+  --text-mut:    #5C6670;
+  --auf-blau:    #A8BDD4;
+  --linie:       #E2E6EA;
+  --linie-kraft: #CFD6DD;
+  --punkt:       rgba(18, 52, 86, 0.07);
+  --punkt-hell:  rgba(255, 255, 255, 0.09);
+  --fehler:      #8C2F1F;
+  --fehler-flaeche: #FCF6F4;
+
+  /* Raster */
+  --wrap: 1200px;
+  --gut:  20px;
+  --sec:  clamp(72px, 10vw, 132px);
+
+  /* Form */
+  --r-sm: 2px;
+  --r-md: 3px;
+
+  /* Bewegung */
+  --in:   200ms;
+  --out:  140ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* Schrift */
+  --sans:  'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --kapit: 'Alegreya Sans SC', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+}
+
+@media (min-width: 700px)  { :root { --gut: 32px; } }
+@media (min-width: 1000px) { :root { --gut: 40px; } }
+
+/* ── Grundlagen ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-variation-settings: 'wdth' 100;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--text);
+  background-color: var(--grund);
+  /* Punktraster statt leerer Fläche — 1px Punkte auf 22px Raster. */
+  background-image: radial-gradient(var(--punkt) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: 0 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+a { color: var(--blau); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+:focus-visible {
+  outline: 2px solid var(--blau-hover);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 60;
+  padding: 12px 18px;
+  background: var(--blau);
+  color: #fff;
+  font-family: var(--kapit);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-decoration: none;
+  border-radius: var(--r-sm);
+  transition: top var(--in) var(--ease);
+}
+.skip:focus { top: 12px; }
+
+/* ── Typografische Rollen ───────────────────────────────────────────────── */
+.sec__h, .hero__h1 {
+  font-family: var(--sans);
+  color: var(--blau);
+  text-wrap: balance;
+}
+
+/* Labels: echte Kapitälchen aus der Schrift, nie gesperrte Versalien.
+   Nur Bedienelemente und Feldbeschriftungen — nie Fließtext. */
+.lab, .nav a, .btn, .meta dt, .foot__nav a, .req, .opt {
+  font-family: var(--kapit);
+  font-variant: small-caps;
+  letter-spacing: 0.07em;
+}
+
+/* ── Kopfzeile ──────────────────────────────────────────────────────────── */
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--grund);
+}
+
+.head__inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding: 14px var(--gut);
+}
+
+.head__rule {
+  height: 1px;
+  background: var(--linie);
+  opacity: 0;
+  transition: opacity var(--in) var(--ease);
+}
+.head.is-stuck { box-shadow: 0 8px 24px -20px rgba(18, 52, 86, 0.45); }
+.head.is-stuck .head__rule { opacity: 1; }
+
+.mark {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-right: auto;
+  text-decoration: none;
+  line-height: 1;
+}
+.mark__a {
+  font-family: var(--kapit);
+  font-variant: small-caps;
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  color: var(--text-mut);
+}
+.mark__b {
+  font-weight: 700;
+  font-variation-settings: 'wdth' 106;
+  font-size: 1.1875rem;
+  letter-spacing: -0.015em;
+  color: var(--blau);
+}
+
+.nav { display: none; gap: 30px; }
+@media (min-width: 860px) { .nav { display: flex; } }
+
+.nav a {
+  position: relative;
+  padding: 6px 1px;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--text);
+  text-decoration: none;
+  transition: color var(--out) var(--ease);
+}
+.nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--blau);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--out) var(--ease);
+}
+.nav a:hover, .nav a.is-here { color: var(--blau); }
+.nav a:hover::after, .nav a.is-here::after { transform: scaleX(1); }
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 22px;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  cursor: default;
+  transition: background-color var(--out) var(--ease),
+              border-color var(--out) var(--ease),
+              color var(--out) var(--ease);
+}
+a.btn, button.btn { cursor: pointer; }
+
+.btn--lg   { padding: 19px 34px; font-size: 0.875rem; }
+.btn--full { width: 100%; }
+
+.btn--solid {
+  background: var(--blau);
+  color: #fff;
+}
+a.btn--solid:hover, button.btn--solid:hover { background: var(--blau-hover); }
+a.btn--solid:active, button.btn--solid:active {
+  background: var(--blau-press);
+  transition-duration: var(--out);
+}
+
+.btn--line {
+  background: var(--grund);
+  border-color: var(--blau);
+  color: var(--blau);
+}
+a.btn--line:hover {
+  background: var(--flaeche);
+  border-color: var(--blau-press);
+  color: var(--blau-press);
+}
+a.btn--line:active { background: var(--linie); }
+
+.btn--call { padding: 11px 16px; font-size: 0.8125rem; letter-spacing: 0.05em; }
+.btn__ico { width: 15px; height: 15px; fill: currentColor; flex: none; }
+
+button.btn[aria-disabled='true'],
+button.btn:disabled {
+  background: var(--linie-kraft);
+  color: #fff;
+  cursor: progress;
+}
+
+/* ── Hero ───────────────────────────────────────────────────────────────── */
+.hero { padding-block: clamp(32px, 6vw, 64px) var(--sec); }
+
+.hero__inner {
+  display: grid;
+  gap: clamp(32px, 5vw, 56px);
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+@media (min-width: 900px) {
+  .hero__inner {
+    grid-template-columns: 1fr 1.02fr;
+    align-items: center;
+  }
+  .hero__text { order: 1; }
+  .hero__figure { order: 2; }
+}
+
+.hero__h1 {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(2.5rem, 5.7vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-variation-settings: 'wdth' 108;
+}
+.hero__h1a { font-weight: 700; }
+.hero__h1b { font-weight: 300; }
+
+.hero__sub {
+  max-width: 42ch;
+  margin-top: 22px;
+  text-wrap: balance;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  color: var(--text);
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.hero__cta > * { flex: 1 1 auto; min-width: 0; }
+@media (min-width: 520px) { .hero__cta > * { flex: 0 0 auto; } }
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid var(--linie);
+}
+.facts li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--text-mut);
+}
+.facts li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 9px;
+  height: 1px;
+  background: var(--blau);
+}
+
+/* ── Bildplatte + Sägeschnitt ───────────────────────────────────────────── */
+.plate {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--flaeche);
+}
+.plate img {
+  width: 100%;
+  aspect-ratio: 5 / 5.4;
+  object-fit: cover;
+}
+@media (min-width: 900px) {
+  .plate img { aspect-ratio: 5 / 5.8; }
+}
+
+.saw {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.saw.is-cut { animation: saw-life 2.9s var(--ease) forwards; }
+
+/* Die Fuge: volle Breite, per clip-path von links freigelegt. */
+.saw__kerf {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46%;
+  height: 7px;
+  color: var(--blau);
+  clip-path: inset(0 100% 0 0);
+}
+.saw.is-cut .saw__kerf { animation: saw-open 2.2s var(--ease) forwards; }
+.saw__kerf::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.72);
+}
+.saw__teeth { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Der Schnittkopf: eine Haarlinie, die einmal durchläuft. */
+.saw__blade {
+  position: absolute;
+  top: calc(46% - 18px);
+  left: 0;
+  width: 1px;
+  height: 43px;
+  background: linear-gradient(to bottom,
+    rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.95) 45%, rgba(255, 255, 255, 0));
+}
+.saw.is-cut .saw__blade { animation: saw-run 2.2s var(--ease) forwards; }
+
+/* Sägespäne */
+.saw__dust { position: absolute; left: 0; right: 0; top: 46%; }
+.saw__dust i {
+  position: absolute;
+  top: 5px;
+  width: 2px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.85);
+  opacity: 0;
+}
+.saw__dust i:nth-child(1) { left: 24%; }
+.saw__dust i:nth-child(2) { left: 43%; }
+.saw__dust i:nth-child(3) { left: 61%; }
+.saw__dust i:nth-child(4) { left: 79%; }
+.saw.is-cut .saw__dust i { animation: saw-dust 900ms var(--ease) forwards; }
+.saw.is-cut .saw__dust i:nth-child(1) { animation-delay: 560ms; }
+.saw.is-cut .saw__dust i:nth-child(2) { animation-delay: 980ms; }
+.saw.is-cut .saw__dust i:nth-child(3) { animation-delay: 1380ms; }
+.saw.is-cut .saw__dust i:nth-child(4) { animation-delay: 1760ms; }
+
+@keyframes saw-life {
+  0%   { opacity: 0; }
+  6%   { opacity: 1; }
+  76%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes saw-open {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+/* Der Kopf läuft über die volle Breite der Platte, darum `left` statt
+   `translateX` — 100 % eines 1px breiten Elements wären 1px. */
+@keyframes saw-run {
+  from { left: -2px; }
+  to   { left: 100%; }
+}
+@keyframes saw-dust {
+  from { opacity: 0.9; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(18px); }
+}
+
+/* ── Abschnitte ─────────────────────────────────────────────────────────── */
+.band { padding-block: var(--sec); }
+.band--soft { background: var(--flaeche); border-block: 1px solid var(--linie); }
+.band--dark {
+  background-color: var(--blau);
+  background-image: radial-gradient(var(--punkt-hell) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: #fff;
+}
+
+.sec { max-width: 62ch; margin-bottom: clamp(40px, 5.5vw, 64px); }
+.sec__h {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 105;
+}
+.sec__p { margin-top: 16px; color: var(--text-mut); }
+.sec--dark .sec__h { color: #fff; }
+.sec--dark .sec__p { color: var(--auf-blau); }
+
+/* ── Leistungskacheln ───────────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  gap: 1px;
+  background: var(--linie);
+  border: 1px solid var(--linie);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+@media (min-width: 620px)  { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 28px 34px;
+  background: var(--grund);
+  transition: background-color var(--in) var(--ease);
+}
+@media (hover: hover) {
+  .card:hover { background: #fff; box-shadow: 0 6px 20px -6px rgba(18, 52, 86, 0.16); }
+}
+
+.card__ico {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 22px;
+  color: var(--blau);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.card__h {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--blau);
+}
+.card__p {
+  margin-top: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-mut);
+}
+
+/* ── Werkstatt-Band ─────────────────────────────────────────────────────── */
+.strip { background: var(--flaeche); }
+.strip img {
+  width: 100%;
+  height: clamp(160px, 26vw, 340px);
+  object-fit: cover;
+}
+
+/* ── Ablauf ─────────────────────────────────────────────────────────────── */
+.steps { display: grid; gap: 1px 0; }
+@media (min-width: 700px)  { .steps { grid-template-columns: repeat(2, 1fr); gap: 44px 40px; } }
+@media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); gap: 0 34px; } }
+
+.step { padding-block: 26px; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+@media (min-width: 700px) { .step { padding-block: 0; padding-top: 22px; } }
+
+.step__n {
+  display: block;
+  font-family: var(--sans);
+  font-variation-settings: 'wdth' 104;
+  font-weight: 700;
+  font-size: 1.1875rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--auf-blau);
+}
+.step__h {
+  margin-top: 10px;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.step__p {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--auf-blau);
+}
+
+/* ── Kontakt ────────────────────────────────────────────────────────────── */
+.contact { display: grid; gap: clamp(40px, 5vw, 56px); }
+@media (min-width: 900px) {
+  .contact { grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: start; }
+}
+
+.form { position: relative; }
+.field { margin-bottom: 22px; }
+
+.lab {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--blau);
+}
+.req, .opt { font-weight: 500; color: var(--text-mut); letter-spacing: 0.04em; }
+
+.inp {
+  width: 100%;
+  padding: 13px 14px;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--grund);
+  border: 1px solid var(--linie-kraft);
+  border-radius: var(--r-sm);
+  transition: border-color var(--out) var(--ease), box-shadow var(--out) var(--ease);
+}
+.inp--area { resize: vertical; min-height: 132px; }
+.inp::placeholder { color: var(--text-mut); }
+.inp:hover { border-color: var(--text-mut); }
+.inp:focus {
+  outline: none;
+  border-color: var(--blau);
+  box-shadow: 0 0 0 3px rgba(27, 78, 126, 0.18);
+}
+.inp[aria-invalid='true'] { border-color: var(--fehler); }
+
+.hint, .form__note {
+  margin-top: 7px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-mut);
+}
+.form__note { margin-top: 14px; }
+
+.err {
+  margin-top: 7px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--fehler);
+}
+
+.trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.status {
+  margin-top: 18px;
+  padding: 15px 17px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  border: 1px solid var(--linie-kraft);
+  border-radius: var(--r-sm);
+  background: var(--flaeche);
+}
+.status.is-ok   { border-color: var(--blau); color: var(--blau); background: var(--flaeche); }
+.status.is-bad  { border-color: var(--fehler); color: var(--fehler); background: var(--fehler-flaeche); }
+
+/* Anrufweg */
+.callbox {
+  padding: 32px 30px 34px;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--r-md);
+}
+.callbox__h {
+  font-size: 1.4375rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  font-variation-settings: 'wdth' 104;
+  color: var(--blau);
+}
+.callbox__p { margin-top: 10px; font-size: 0.9375rem; line-height: 1.6; color: var(--text-mut); }
+.callbox__hint { margin-top: 10px; font-size: 0.875rem; color: var(--text-mut); }
+
+.fon {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: clamp(1.625rem, 3.2vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 104;
+  color: var(--blau);
+  text-decoration: none;
+  word-break: keep-all;
+}
+a.fon:hover { color: var(--blau-hover); text-decoration: underline; text-decoration-thickness: 2px; }
+
+.meta { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--linie-kraft); }
+.meta > div + div { margin-top: 15px; }
+.meta dt {
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--text-mut);
+}
+.meta dd { margin-top: 2px; font-size: 0.9375rem; color: var(--text); }
+
+/* ── Fußzeile ───────────────────────────────────────────────────────────── */
+.foot { padding-top: clamp(48px, 6vw, 72px); padding-bottom: 32px; border-top: 1px solid var(--linie); }
+
+.foot__inner { display: grid; gap: 32px; }
+@media (min-width: 760px) {
+  .foot__inner { grid-template-columns: 1fr auto; align-items: start; gap: 48px; }
+}
+
+.mark--foot { margin-right: 0; }
+.foot__adr { margin-top: 14px; font-size: 0.9375rem; line-height: 1.6; color: var(--text-mut); }
+
+.foot__nav { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.foot__nav a {
+  font-weight: 500;
+  font-size: 0.8125rem;
+  color: var(--text);
+  text-decoration: none;
+  transition: color var(--out) var(--ease);
+}
+.foot__nav a:hover { color: var(--blau); text-decoration: underline; }
+.foot__nav a[data-placeholder] { color: var(--text-mut); text-decoration: underline dotted; }
+
+.foot__fine {
+  margin-top: clamp(36px, 5vw, 56px);
+  padding-top: 20px;
+  border-top: 1px solid var(--linie);
+}
+.foot__fine p { font-size: 0.8125rem; line-height: 1.55; color: var(--text-mut); }
+
+/* ── Bewegung reduzieren ────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* Die Fuge erscheint, ohne zu laufen. */
+  .saw, .saw.is-cut { animation: none !important; opacity: 1; }
+  .saw__kerf, .saw.is-cut .saw__kerf {
+    animation: none !important;
+    clip-path: inset(0 0 0 0);
+  }
+  .saw__blade, .saw__dust { display: none; }
+}
