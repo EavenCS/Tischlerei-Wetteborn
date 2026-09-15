@@ -65,46 +65,140 @@
 
   telefonAufwerten();
 
-  /* ── 2. Kopfzeile: Haarlinie erst nach dem Scrollen ─────────────────────── */
+  /* ── 2. Kopfzeile und Punktraster am Scroll ─────────────────────────────
+     Ein gedrosselter Scroll-Handler bedient beides: die Haarlinie unter der
+     Kopfzeile und den Versatz des Punktrasters. Der Versatz läuft modulo
+     22px — der Rastergröße —, damit das Muster nie aus seinem Feld wandert,
+     egal wie lang die Seite wird. */
 
   var head = doc.querySelector('.head');
-  if (head) {
-    var geplant = false;
-    var pruefen = function () {
-      head.classList.toggle('is-stuck', window.scrollY > 8);
-      geplant = false;
+  var wurzel = doc.documentElement;
+  var geplant = false;
+
+  function amScroll() {
+    var y = window.scrollY;
+    if (head) head.classList.toggle('is-stuck', y > 8);
+    if (!reduced) wurzel.style.setProperty('--dots', (y * 0.05 % 22).toFixed(2) + 'px');
+
+    geplant = false;
+  }
+
+  amScroll();
+  window.addEventListener('scroll', function () {
+    if (!geplant) { geplant = true; window.requestAnimationFrame(amScroll); }
+  }, { passive: true });
+
+  /* ── 3. Weiches Scrollen ────────────────────────────────────────────────
+     Fängt nur das Mausrad ab und läuft dem Ziel nach. Tastatur, Scrollbalken
+     und Sprungmarken bleiben unangetastet — sie setzen das Ziel einfach neu.
+     Auf Berührungsgeräten bleibt die native Trägheit, die ist besser. */
+
+  var feinerZeiger = window.matchMedia('(pointer: fine)').matches;
+
+  if (feinerZeiger && !reduced) {
+    // Eigenes Easing statt des nativen, sonst wird zweimal geglättet.
+    wurzel.style.scrollBehavior = 'auto';
+
+    var ziel = window.scrollY, wert = window.scrollY;
+    var laeuft = false, selbst = -1;
+
+    var grenze = function (v) {
+      var max = doc.documentElement.scrollHeight - window.innerHeight;
+      return Math.max(0, Math.min(max, v));
     };
-    pruefen();
+
+    var schritt = function () {
+      wert += (ziel - wert) * 0.14;
+      if (Math.abs(ziel - wert) < 0.4) { wert = ziel; laeuft = false; }
+      selbst = Math.round(wert);
+      window.scrollTo(0, wert);
+      if (laeuft) window.requestAnimationFrame(schritt);
+    };
+
+    window.addEventListener('wheel', function (ev) {
+      if (ev.ctrlKey) return;                          // Zoom nicht abfangen
+      if (ev.target.closest && ev.target.closest('textarea, select')) return;
+
+      ev.preventDefault();
+      var weg = ev.deltaY * (ev.deltaMode === 1 ? 16 : ev.deltaMode === 2 ? window.innerHeight : 1);
+      ziel = grenze(ziel + weg);
+      if (!laeuft) {
+        laeuft = true;
+        wert = window.scrollY;
+        window.requestAnimationFrame(schritt);
+      }
+    }, { passive: false });
+
+    // Kam die Bewegung von woanders her, wird das Ziel übernommen.
     window.addEventListener('scroll', function () {
-      if (!geplant) { geplant = true; window.requestAnimationFrame(pruefen); }
+      if (!laeuft && Math.abs(window.scrollY - selbst) > 2) ziel = window.scrollY;
     }, { passive: true });
   }
 
-  /* ── 3. Sägeschnitt: genau einmal, sobald das Bild im Blick ist ─────────── */
+  /* ── 4. Kreis-Zeiger statt Mauspfeil ────────────────────────────────────
+     Läuft dem Zeiger mit leichtem Nachlauf hinterher und wechselt über
+     Bedienelementen in einen größeren, gefüllten Zustand. Der Ring ist
+     doppelt gefaßt und trägt darum auf jedem Untergrund — der Untergrund
+     muß nicht erkannt werden. */
 
-  var saw = doc.querySelector('.saw');
-  var figur = doc.getElementById('hero-figure');
+  var zeiger = doc.querySelector('.zeiger');
 
-  if (saw && figur) {
-    if (reduced) {
-      // CSS zeigt die Fuge ohne Lauf; hier ist nichts zu tun.
-    } else if ('IntersectionObserver' in window) {
-      var sawWatch = new IntersectionObserver(function (eintraege) {
-        for (var i = 0; i < eintraege.length; i++) {
-          if (eintraege[i].isIntersecting) {
-            window.setTimeout(function () { saw.classList.add('is-cut'); }, 420);
-            sawWatch.disconnect();
-            return;
-          }
-        }
-      }, { threshold: 0.4 });
-      sawWatch.observe(figur);
-    } else {
-      window.setTimeout(function () { saw.classList.add('is-cut'); }, 600);
+  if (zeiger && feinerZeiger && !reduced) {
+    wurzel.classList.add('zeiger-aktiv');
+
+    var zx = 0, zy = 0, mx = 0, my = 0, sichtbar = false;
+
+    var zeigerSchritt = function () {
+      zx += (mx - zx) * 0.2;
+      zy += (my - zy) * 0.2;
+      zeiger.style.transform = 'translate3d(' + zx.toFixed(1) + 'px,' + zy.toFixed(1) + 'px,0)';
+      window.requestAnimationFrame(zeigerSchritt);
+    };
+    window.requestAnimationFrame(zeigerSchritt);
+
+    doc.addEventListener('pointermove', function (ev) {
+      if (ev.pointerType !== 'mouse') return;
+      mx = ev.clientX;
+      my = ev.clientY;
+      if (!sichtbar) { sichtbar = true; zx = mx; zy = my; zeiger.classList.add('is-an'); }
+
+      var el = ev.target;
+      if (!el || !el.closest) return;
+      var feld = el.closest('input, textarea');
+      zeiger.classList.toggle('is-text', !!feld);
+      zeiger.classList.toggle('is-aktiv', !feld && !!el.closest('a, button, .js-tel, [data-hero-set]'));
+    }, { passive: true });
+
+    var verstecken = function () { sichtbar = false; zeiger.classList.remove('is-an'); };
+    doc.addEventListener('pointerleave', verstecken);
+    window.addEventListener('blur', verstecken);
+  }
+
+  /* ── 5. Entwurf: Umschalter für die beiden Hero-Varianten ────────────────
+     Dieser Block gehört zum Entwurf und kann zusammen mit dem Umschalter
+     im Markup entfernt werden, sobald eine Variante feststeht. */
+
+  var schalter = doc.querySelectorAll('[data-hero-set]');
+
+  function varianteSetzen(welche) {
+    wurzel.dataset.hero = welche;
+    try { localStorage.setItem('hero', welche); } catch (e) {}
+    for (var i = 0; i < schalter.length; i++) {
+      schalter[i].setAttribute('aria-pressed',
+        schalter[i].getAttribute('data-hero-set') === welche ? 'true' : 'false');
     }
   }
 
-  /* ── 4. Primärer Weg zum Formular: scrollen und Cursor setzen ──────────── */
+  if (schalter.length) {
+    varianteSetzen(wurzel.dataset.hero === 'b' ? 'b' : 'a');
+    for (var v = 0; v < schalter.length; v++) {
+      schalter[v].addEventListener('click', function () {
+        varianteSetzen(this.getAttribute('data-hero-set'));
+      });
+    }
+  }
+
+  /* ── 6. Primärer Weg zum Formular: scrollen und Cursor setzen ──────────── */
 
   var scrollZiele = doc.querySelectorAll('[data-scroll]');
   for (var s = 0; s < scrollZiele.length; s++) {
@@ -124,29 +218,7 @@
     });
   }
 
-  /* ── 5. Aktiver Abschnitt in der Navigation ────────────────────────────── */
-
-  var navLinks = doc.querySelectorAll('.nav a');
-  if (navLinks.length && 'IntersectionObserver' in window) {
-    var nachId = {};
-    var abschnitte = [];
-    for (var n = 0; n < navLinks.length; n++) {
-      var zid = (navLinks[n].getAttribute('href') || '').replace('#', '');
-      var abs = zid ? doc.getElementById(zid) : null;
-      if (abs) { nachId[zid] = navLinks[n]; abschnitte.push(abs); }
-    }
-
-    var navWatch = new IntersectionObserver(function (eintraege) {
-      eintraege.forEach(function (e) {
-        var link = nachId[e.target.id];
-        if (link) link.classList.toggle('is-here', e.isIntersecting);
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-
-    for (var a = 0; a < abschnitte.length; a++) navWatch.observe(abschnitte[a]);
-  }
-
-  /* ── 6. Platzhalter-Links neutralisieren ───────────────────────────────── */
+  /* ── 7. Platzhalter-Links neutralisieren ───────────────────────────────── */
 
   var platzLinks = doc.querySelectorAll('a[data-placeholder]');
   for (var p = 0; p < platzLinks.length; p++) {
@@ -154,7 +226,7 @@
     platzLinks[p].addEventListener('click', function (ev) { ev.preventDefault(); });
   }
 
-  /* ── 7. Anfrageformular ────────────────────────────────────────────────── */
+  /* ── 8. Anfrageformular ────────────────────────────────────────────────── */
 
   var form = doc.getElementById('anfrage');
   if (!form) return;
