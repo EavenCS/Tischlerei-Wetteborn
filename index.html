@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-hero="a">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,21 +33,15 @@
        Stange gibt. Er versteht in Sekunden: Maßarbeit, hier in der Nähe,
        ein Ansprechpartner, Antwort in 24 Stunden. Dann ruft er an oder
        schickt das Formular.
-     FIRST VIEWPORT — Zwei austauschbare Varianten, umschaltbar über das
-       Entwurfsfeld unten rechts.
-       A: ab 900px zweispaltig, links die Display-Überschrift über zwei
-       Zeilen (700/300), die hinter je einer Blende hervorfahren, gestaffelt
-       Subline, Primärbutton mit gleichrangigem Telefon-Button und drei
-       belegte Fakten; rechts das Werkstattfoto, das hinter einer Kante
-       aufzieht, über 26 s unmerklich zoomt, einen Haarlinien-Rahmen im
-       Uhrzeigersinn zeichnet und dauerhaft Staub sinken läßt.
-       B: das Foto über die ganze Breite unter einer Volltondeckschicht bei
-       0,68, darüber der Logo-Slogan, dieselbe Überschrift, Subline und
-       Handlung — auf Bildgrund durchgehend in Weiß.
-       Unter 900px führt A dieselbe Anordnung wie B: das Foto rutscht
-       hinter den Text, weil Text mit darunter gestelltem Foto auf schmalen
-       Geräten zufällig wirkt. In beiden Fällen liegt die primäre Handlung
-       oberhalb der Falz.
+     FIRST VIEWPORT — Vollbild: das Werkstattfoto über die ganze Breite
+       unter einer Volltondeckschicht bei 0,68, darüber die
+       Display-Überschrift über zwei Zeilen (700/300), die hinter je einer
+       Blende hervorfahren, gestaffelt Subline, Primärbutton mit
+       gleichrangigem Telefon-Button und drei belegte Fakten — auf
+       Bildgrund durchgehend in Weiß. Der Auftraggeber hat diese Fassung
+       aus zwei vorgelegten Entwürfen gewählt; die geteilte Alternative
+       (Text links, Bildplatte rechts) ist entfallen. Auf jeder Breite
+       liegt die primäre Handlung oberhalb der Falz.
      FORM — Gewählte Form: der Branchenstandard (die stehende Ausnahme der
        Richtungsrunde), vom Auftraggeber gegen die gerollte Richtung
        "DIE STÜCKLISTE" (Platz 5 meiner geordneten Liste) gewählt. Deren
@@ -63,14 +57,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 
-<!-- Entwurf: merkt sich die gewählte Hero-Variante und setzt sie noch vor dem
-     ersten Bild, damit beim Laden nichts umspringt. -->
-<script>
-try {
-  var v = new URLSearchParams(location.search).get('hero') || localStorage.getItem('hero');
-  if (v === 'b') document.documentElement.dataset.hero = 'b';
-} catch (e) {}
-</script>
+<!-- Das Hero-Foto hängt als CSS-Hintergrund und wird darum erst nach dem
+     Stylesheet entdeckt. Da es das größte Element der ersten Ansicht ist,
+     wird es vorgezogen. Die URL muß mit der in css/styles.css unter
+     „Hero" übereinstimmen. -->
+<link rel="preload" as="image" fetchpriority="high"
+      href="https://images.unsplash.com/photo-1779031242515-205111711b23?auto=format&fit=crop&w=2000&h=1300&q=66">
 
 <script type="application/ld+json">
 {
@@ -121,72 +113,18 @@ try {
 
 <main id="inhalt">
 
-  <!-- ── Hero, Variante A: Text links, Werkstattfoto rechts ─────────────── -->
-  <section class="hero hero--a">
-    <div class="hero__inner">
-
-      <div class="hero__text">
-        <h1 class="hero__h1">
-          <span class="hero__line"><span class="hero__h1a">Individuelle Holzarbeiten</span></span>
-          <span class="hero__line"><span class="hero__h1b">Maßgefertigt in Wetteborn</span></span>
-        </h1>
-
-        <p class="hero__sub">Von der Idee bis zum fertigen Möbelstück &ndash;&nbsp;alles aus einer Hand.</p>
-
-        <div class="hero__cta">
-          <a class="btn btn--solid btn--lg" href="#kontakt" data-scroll><span class="btn__t">Jetzt Anfrage starten</span></a>
-
-          <span class="btn btn--line btn--lg js-tel" data-tel="+49XXXXXXXXX">
-            <svg class="btn__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <path d="M4.2 1.8 6 4.1 4.6 5.9c.7 1.7 2.1 3.4 3.9 4.2l1.8-1.4 2.3 1.8-1.3 2c-.4.6-1.2.8-1.9.5C6.3 11.5 3.1 8 1.8 4.1c-.2-.7 0-1.4.6-1.8l1.8-.5Z"/>
-            </svg>
-            <span class="js-tel-text">05121 / XXX XXX</span>
-          </span>
-        </div>
-
-        <ul class="facts">
-          <li>Aufmaß&#8239;&middot;&#8239;Planung&#8239;&middot;&#8239;Fertigung&#8239;&middot;&#8239;Montage</li>
-          <li>Wetteborn&#8239;&middot;&#8239;Landkreis Hildesheim</li>
-          <li>Rückmeldung innerhalb von 24&nbsp;Stunden</li>
-        </ul>
-      </div>
-
-      <figure class="hero__figure" id="hero-figure">
-        <div class="plate">
-          <img
-            src="https://images.unsplash.com/photo-1779031242515-205111711b23?auto=format&fit=crop&w=1100&h=1240&q=68"
-            srcset="https://images.unsplash.com/photo-1779031242515-205111711b23?auto=format&fit=crop&w=640&h=722&q=66 640w,
-                    https://images.unsplash.com/photo-1779031242515-205111711b23?auto=format&fit=crop&w=900&h=1015&q=68 900w,
-                    https://images.unsplash.com/photo-1779031242515-205111711b23?auto=format&fit=crop&w=1320&h=1488&q=68 1320w"
-            sizes="(min-width: 900px) 48vw, 100vw"
-            width="1100" height="1240"
-            alt="Tischler bearbeitet ein Werkstück auf der Hobelbank, daneben liegen Handwerkzeuge."
-            fetchpriority="high" decoding="async">
-
-          <!-- Haarlinien-Rahmen, zeichnet sich nach dem Bildaufzug im Uhrzeigersinn. -->
-          <span class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-
-          <!-- Staub im Werkstattlicht: sinkt dauerhaft, sehr langsam. -->
-          <span class="staub" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-
-        </div>
-      </figure>
-
-    </div>
-  </section>
-
-  <!-- ── Hero, Variante B: ein Bild über die ganze Breite ───────────────── -->
+  <!-- ── Hero: ein Bild über die ganze Breite ───────────────────────────── -->
   <!-- Das Foto hängt als Hintergrund an der CSS-Klasse, nicht als Bildelement
-       im Markup: solange diese Variante ausgeblendet ist, lädt der Browser es
-       gar nicht erst. -->
-  <section class="hero hero--b">
-    <div class="hero-b__scrim"></div>
-    <div class="hero-b__inner">
-      <h1 class="hero-b__h1">
-        <span class="hero__line"><span class="hero-b__h1a">Individuelle Holzarbeiten</span></span>
-        <span class="hero__line"><span class="hero-b__h1b">Maßgefertigt in Wetteborn</span></span>
+       im Markup, damit die Deckschicht und der Beschnitt in einer Hand
+       bleiben. Es wird im <head> vorgezogen, siehe dort. -->
+  <section class="hero">
+    <div class="hero__scrim"></div>
+    <div class="hero__inner">
+      <h1 class="hero__h1">
+        <span class="hero__line"><span class="hero__h1a">Individuelle Holzarbeiten</span></span>
+        <span class="hero__line"><span class="hero__h1b">Maßgefertigt in Wetteborn</span></span>
       </h1>
-      <p class="hero-b__sub">Von der Idee bis zum fertigen Möbelstück &ndash;&nbsp;alles aus einer Hand.
+      <p class="hero__sub">Von der Idee bis zum fertigen Möbelstück &ndash;&nbsp;alles aus einer Hand.
         Aufmaß, Planung, Fertigung und Montage bleiben in einer Werkstatt.</p>
 
       <div class="hero__cta">
@@ -200,7 +138,7 @@ try {
         </span>
       </div>
 
-      <ul class="facts facts--b">
+      <ul class="facts facts--invers">
         <li>Aufmaß&#8239;&middot;&#8239;Planung&#8239;&middot;&#8239;Fertigung&#8239;&middot;&#8239;Montage</li>
         <li>Wetteborn&#8239;&middot;&#8239;Landkreis Hildesheim</li>
         <li>Rückmeldung innerhalb von 24&nbsp;Stunden</li>
@@ -467,18 +405,6 @@ try {
 <!-- Kreis-Zeiger. Ersetzt den Mauspfeil nur dort, wo es sinnvoll ist:
      feiner Zeiger vorhanden und keine reduzierte Bewegung gewünscht. -->
 <div class="zeiger" aria-hidden="true"><i></i></div>
-
-<!-- ════════════════════════════════════════════════════════════════════════
-     NUR FÜR DEN ENTWURF — vor dem Livegang löschen.
-     Schaltet zwischen den beiden Hero-Varianten um, damit sie dem Kunden
-     nebeneinander gezeigt werden können. Die Wahl bleibt gespeichert und
-     lässt sich auch per ?hero=a bzw. ?hero=b direkt aufrufen.
-     ════════════════════════════════════════════════════════════════════════ -->
-<div class="variant" role="group" aria-label="Entwurf: Hero-Variante wählen">
-  <span class="variant__lbl">Entwurf&nbsp;· Hero</span>
-  <button class="variant__b" type="button" data-hero-set="a">A&nbsp;— geteilt</button>
-  <button class="variant__b" type="button" data-hero-set="b">B&nbsp;— Vollbild</button>
-</div>
 
 <script src="js/main.js" defer></script>
 </body>
