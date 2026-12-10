@@ -218,12 +218,12 @@
     {
       id: 'f-name', err: 'e-name',
       pruef: function (w) { return w.trim().length >= 2; },
-      text: 'Bitte tragen Sie Ihren Namen ein, damit wir wissen, wen wir zurückrufen.'
+      text: 'Bitte tragen Sie Ihren Namen ein, damit wir wissen, mit wem wir sprechen.'
     },
     {
       id: 'f-mail', err: 'e-mail',
       pruef: function (w) { return /^[^\s@]+@[^\s@.]+\.[^\s@]{2,}$/.test(w.trim()); },
-      text: 'Diese E-Mail-Adresse ist unvollständig. Bitte im Format name@domain.de eintragen.'
+      text: 'Diese E-Mail-Adresse ist unvollständig. Bitte tragen Sie sie im Format name@beispiel.de ein.'
     },
     {
       id: 'f-thema', err: 'e-thema',
@@ -234,7 +234,7 @@
     {
       id: 'f-txt', err: 'e-txt',
       pruef: function (w) { return w.trim().length >= 10; },
-      text: 'Bitte beschreiben Sie Ihr Vorhaben in einem Satz, ein Stichwort reicht für eine Einschätzung nicht.'
+      text: 'Bitte beschreiben Sie Ihr Vorhaben in einem Satz. Ein Stichwort reicht für eine Einschätzung nicht.'
     }
   ];
 
@@ -303,7 +303,7 @@
 
     if (schlecht) {
       ev.preventDefault();
-      meldung('bad', 'Bitte ergänzen Sie die markierten Felder, dann geht die Anfrage sofort raus.');
+      meldung('bad', 'Bitte ergänzen Sie die markierten Felder. Dann können Sie die Anfrage abschicken.');
       schlecht.focus();
       return;
     }
