@@ -10,18 +10,12 @@
   var doc = document;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ── 1. Telefonlinks nur auf telefonfähigen Geräten ───────────────────────
-     Der Auftrag verlangt: klickbar nur dort, wo tatsächlich telefoniert
-     werden kann, sonst reine Textanzeige. Der sichere Zustand (Text) steht
-     im HTML; hier wird nur aufgewertet. */
-
-  function kannTelefonieren() {
-    var uad = navigator.userAgentData;
-    if (uad && typeof uad.mobile === 'boolean' && uad.mobile) return true;
-    if (/Android|iPhone|iPod|Windows Phone|IEMobile|Opera Mini/i.test(navigator.userAgent)) return true;
-    // Tablets und Telefone ohne UA-Kennung: grobe Zeigeeingabe ohne Hover.
-    return window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-  }
+  /* ── 1. Telefonnummer als Wähl-Link ──────────────────────────────────────
+     Auf Wunsch des Auftraggebers (10.12.2026) ist jede Telefonnummer auf
+     jedem Gerät ein tel:-Link, der direkt wählt; auf dem Rechner öffnet er
+     die Telefon-App (FaceTime, Teams, Handy-Verknüpfung). Früher galt: nur
+     auf Geräten mit Telefonfunktion. Im HTML steht die Nummer als Text, hier
+     wird sie aufgewertet. */
 
   function istPlatzhalter(nr) {
     // Alles, was keine Ziffer, kein Plus und kein Trennzeichen ist (z. B. das
@@ -35,7 +29,7 @@
     var i;
 
     var rohNummer = felder.length ? (felder[0].getAttribute('data-tel') || '') : '';
-    var aufwerten = kannTelefonieren() && rohNummer && !istPlatzhalter(rohNummer);
+    var aufwerten = rohNummer && !istPlatzhalter(rohNummer);
 
     if (!aufwerten) {
       // Kein Telefonweg per Klick: den Tipp-Hinweis entfernen, damit keine
@@ -88,79 +82,38 @@
     if (!geplant) { geplant = true; window.requestAnimationFrame(amScroll); }
   }, { passive: true });
 
-  /* ── 3. Weiches Scrollen ────────────────────────────────────────────────
-     Fängt nur das Mausrad ab und läuft dem Ziel nach. Tastatur, Scrollbalken
-     und Sprungmarken bleiben unangetastet, sie setzen das Ziel einfach neu.
-     Auf Berührungsgeräten bleibt die native Trägheit, die ist besser. */
+  /* Gescrollt wird nativ. Eine eigene Mausrad-Glättung würde die
+     Scroll-Einstellungen des Betriebssystems überschreiben. */
 
-  var feinerZeiger = window.matchMedia('(pointer: fine)').matches;
-
-  if (feinerZeiger && !reduced) {
-    // Eigenes Easing statt des nativen, sonst wird zweimal geglättet.
-    wurzel.style.scrollBehavior = 'auto';
-
-    var ziel = window.scrollY, wert = window.scrollY;
-    var laeuft = false, selbst = -1;
-
-    var grenze = function (v) {
-      var max = doc.documentElement.scrollHeight - window.innerHeight;
-      return Math.max(0, Math.min(max, v));
-    };
-
-    var schritt = function () {
-      wert += (ziel - wert) * 0.14;
-      if (Math.abs(ziel - wert) < 0.4) { wert = ziel; laeuft = false; }
-      selbst = Math.round(wert);
-      window.scrollTo(0, wert);
-      if (laeuft) window.requestAnimationFrame(schritt);
-    };
-
-    window.addEventListener('wheel', function (ev) {
-      if (ev.ctrlKey) return;                          // Zoom nicht abfangen
-      if (ev.target.closest && ev.target.closest('textarea, select')) return;
-
-      ev.preventDefault();
-      var weg = ev.deltaY * (ev.deltaMode === 1 ? 16 : ev.deltaMode === 2 ? window.innerHeight : 1);
-      ziel = grenze(ziel + weg);
-      if (!laeuft) {
-        laeuft = true;
-        wert = window.scrollY;
-        window.requestAnimationFrame(schritt);
-      }
-    }, { passive: false });
-
-    // Kam die Bewegung von woanders her, wird das Ziel übernommen.
-    window.addEventListener('scroll', function () {
-      if (!laeuft && Math.abs(window.scrollY - selbst) > 2) ziel = window.scrollY;
-    }, { passive: true });
-  }
-
-  /* ── 4. Kreis-Zeiger statt Mauspfeil ────────────────────────────────────
+  /* ── 3. Kreis-Zeiger statt Mauspfeil ────────────────────────────────────
      Läuft dem Zeiger mit leichtem Nachlauf hinterher und wechselt über
      Bedienelementen in einen größeren, gefüllten Zustand. Der Ring ist
      doppelt gefaßt und trägt darum auf jedem Untergrund, der Untergrund
-     muß nicht erkannt werden. */
+     muß nicht erkannt werden. Die Bildschleife läuft nur, solange der Kreis
+     seinem Ziel nachläuft; steht die Maus still, ruht auch die Schleife. */
 
+  var feinerZeiger = window.matchMedia('(pointer: fine)').matches;
   var zeiger = doc.querySelector('.zeiger');
 
   if (zeiger && feinerZeiger && !reduced) {
     wurzel.classList.add('zeiger-aktiv');
 
-    var zx = 0, zy = 0, mx = 0, my = 0, sichtbar = false;
+    var zx = 0, zy = 0, mx = 0, my = 0, sichtbar = false, zeigerLaeuft = false;
 
     var zeigerSchritt = function () {
       zx += (mx - zx) * 0.2;
       zy += (my - zy) * 0.2;
+      if (Math.abs(mx - zx) < 0.1 && Math.abs(my - zy) < 0.1) { zx = mx; zy = my; zeigerLaeuft = false; }
       zeiger.style.transform = 'translate3d(' + zx.toFixed(1) + 'px,' + zy.toFixed(1) + 'px,0)';
-      window.requestAnimationFrame(zeigerSchritt);
+      if (zeigerLaeuft) window.requestAnimationFrame(zeigerSchritt);
     };
-    window.requestAnimationFrame(zeigerSchritt);
 
     doc.addEventListener('pointermove', function (ev) {
       if (ev.pointerType !== 'mouse') return;
       mx = ev.clientX;
       my = ev.clientY;
       if (!sichtbar) { sichtbar = true; zx = mx; zy = my; zeiger.classList.add('is-an'); }
+      if (!zeigerLaeuft) { zeigerLaeuft = true; window.requestAnimationFrame(zeigerSchritt); }
 
       var el = ev.target;
       if (!el || !el.closest) return;
@@ -168,7 +121,7 @@
       zeiger.classList.toggle('is-text', !!feld);
       // Nur echte Bedienelemente. Eine nicht aufgewertete Nummer (<span>) ist
       // Text und darf keinen Klick versprechen.
-      zeiger.classList.toggle('is-aktiv', !feld && !!el.closest('a[href], button'));
+      zeiger.classList.toggle('is-aktiv', !feld && !!el.closest('a[href], button, select'));
     }, { passive: true });
 
     var verstecken = function () { sichtbar = false; zeiger.classList.remove('is-an'); };
@@ -176,7 +129,7 @@
     window.addEventListener('blur', verstecken);
   }
 
-  /* ── 5. Primärer Weg zum Formular: scrollen und Cursor setzen ──────────── */
+  /* ── 4. Primärer Weg zum Formular: scrollen und Cursor setzen ──────────── */
 
   var scrollZiele = doc.querySelectorAll('[data-scroll]');
   for (var s = 0; s < scrollZiele.length; s++) {
@@ -196,7 +149,7 @@
     });
   }
 
-  /* ── 6. Karte erst auf Klick laden ───────────────────────────────────────
+  /* ── 5. Karte erst auf Klick laden ───────────────────────────────────────
      Ein fest eingebundener Kartenrahmen überträgt bei jedem Seitenaufruf die
      IP des Besuchers an den Kartenanbieter und wäre damit
      einwilligungspflichtig. Der Rahmen wird darum erst auf Klick erzeugt.
@@ -251,7 +204,7 @@
     });
   }
 
-  /* ── 7. Anfrageformular ────────────────────────────────────────────────── */
+  /* ── 6. Anfrageformular ────────────────────────────────────────────────── */
 
   var form = doc.getElementById('anfrage');
   if (!form) return;
@@ -274,8 +227,9 @@
     },
     {
       id: 'f-thema', err: 'e-thema',
-      pruef: function (w) { return w.trim().length >= 3; },
-      text: 'Bitte nennen Sie kurz, worum es geht, etwa „Fenster" oder „Treppe".'
+      // Auswahlliste: leer heißt „Bitte wählen …" steht noch.
+      pruef: function (w) { return w.trim().length > 0; },
+      text: 'Bitte wählen Sie aus, worum es geht. Passt nichts, nehmen Sie „Etwas anderes".'
     },
     {
       id: 'f-txt', err: 'e-txt',

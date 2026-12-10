@@ -42,7 +42,14 @@
   /* Direkt aus dem Logo gemessen */
   --petrol:       #008D96;   /* 47 % der Logofläche, Wortmarke und Monogramm  */
   --petrol-hell:  #66BBBE;   /* 43 %, "Tischlerei" und die Spiegelung         */
-  /* Das Logo-Rot (#E31C22) lebt nur in der Logodatei und hat darum kein Token. */
+  /* Akzent: Bernstein, warmer Holzton und Gegenfarbe zu Petrol (Entscheidung
+     Auftraggeber, 10.12.2026; vorher Logo-Rot, das im Logo zu klein ist, um
+     die Seite zu tragen). Er trägt ausschließlich die Flächen der beiden
+     Kontaktwege, Anfrage und Telefon. Schrift darauf ist dunkel (--auf-akzent,
+     6,8:1); als Schrift auf Weiß taugt Bernstein nicht (2,2:1). */
+  --akzent:       #E9A23B;
+  --akzent-tief:  #D18A22;   /* Hover und gedrückt, dunkle Schrift 5,4:1       */
+  --auf-akzent:   #1F2A2B;
 
   /* Aus dem Logoton abgeleitet, damit Kleintext WCAG AA erreicht */
   --petrol-tief:  #00646C;   /* Buttons, Kachelüberschriften, Links           */
@@ -97,10 +104,11 @@ html {
   /* Sprungziele landen unter der klebenden Kopfzeile, nicht dahinter.
      Gemessene Kopfzeilenhöhe: unter 390px bis 189px (Telefon-Button bricht
      um), bis 859px bis 143px, darüber 79px. Jeweils etwas Luft dazu. */
-  scroll-padding-top: 156px;
+  --sp: 156px;
+  scroll-padding-top: var(--sp);
 }
-@media (max-width: 389px) { html { scroll-padding-top: 200px; } }
-@media (min-width: 860px) { html { scroll-padding-top: 104px; } }
+@media (max-width: 389px) { html { --sp: 200px; } }
+@media (min-width: 860px) { html { --sp: 104px; } }
 
 body {
   margin: 0;
@@ -161,6 +169,10 @@ a { color: var(--petrol-tief); text-decoration-thickness: 1px; text-underline-of
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  /* clip schneidet genauso ab, macht den Abschnitt aber nicht zum
+     Scroll-Container; sonst bliebe position: sticky darin wirkungslos
+     (Scroll-Strecke auf der Leistungsseite). */
+  overflow: clip;
 }
 .hero::before, .band::before, .foot::before {
   content: '';
@@ -344,9 +356,10 @@ a.btn:active::before, button.btn:active::before { transition-duration: var(--out
 .btn--lg   { padding: 19px 34px; font-size: 0.875rem; }
 .btn--full { width: 100%; }
 
-.btn--solid { background: var(--petrol-tief); color: #fff; }
-.btn--solid::before { background: var(--petrol-nacht); }
-a.btn--solid:active, button.btn--solid:active { background: var(--petrol-nacht); }
+/* Hauptbutton „Anfrage …": Fläche im Akzent, damit der Weg sofort auffällt. */
+.btn--solid { background: var(--akzent); color: var(--auf-akzent); }
+.btn--solid::before { background: var(--akzent-tief); }
+a.btn--solid:active, button.btn--solid:active { background: var(--akzent-tief); }
 
 .btn--line {
   background: var(--grund);
@@ -376,11 +389,17 @@ a.btn--ghost:hover { border-color: #fff; color: #fff; }
 }
 a.btn--call:hover .btn__ico { transform: rotate(-14deg) scale(1.1); }
 
-/* Telefonnummer ohne Telefonfunktion. Auf dem Desktop bleibt .js-tel ein
-   <span>, weil ein tel:-Link dort meist ins Leere läuft. Ein Rahmen würde
-   einen Klick versprechen, der nichts tut. Darum steht die Nummer hier als
-   große Ziffernzeile ohne Rahmen: gleichrangig sichtbar, aber ehrlich. Erst
-   wenn main.js sie zum Link aufwertet, wird daraus ein a.btn mit Rahmen. */
+/* Telefon als Link (auf jedem Gerät, main.js wertet auf): gefüllt im Akzent,
+   gleichrangig neben „Anfrage starten". Gilt für Kopfzeile, Hero und die
+   Handlungsblöcke, gleich ob das Ausgangselement btn--line oder btn--ghost war. */
+a.btn.js-tel { background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); }
+a.btn.js-tel::before { background: var(--akzent-tief); }
+a.btn.js-tel:hover, a.btn.js-tel:active { border-color: var(--akzent-tief); color: var(--auf-akzent); }
+
+/* Telefonnummer, solange sie noch kein Link ist (ohne JavaScript). Ein
+   Rahmen würde einen Klick versprechen, der nichts tut. Darum steht die
+   Nummer dann als große Ziffernzeile ohne Rahmen. Sobald main.js sie zum
+   Link aufwertet, wird daraus ein gefüllter a.btn. */
 span.btn {
   min-height: 0;
   padding-inline: 0;
@@ -392,6 +411,9 @@ span.btn {
   font-variation-settings: 'wdth' 104;
 }
 span.btn::before { content: none; }
+/* Ohne Link keine Fläche (sie verspräche einen Klick); die Ziffern in
+   Petrol tief, denn Bernstein als Schrift auf Weiß ist nicht lesbar. Auf dem
+   Hero-Foto bleibt sie weiß (.btn--ghost), siehe Bildgrund-Regel. */
 span.btn--line { color: var(--petrol-tief); }
 span.btn--lg { font-size: 1.25rem; }
 span.btn--lg .btn__ico { width: 18px; height: 18px; }
@@ -491,41 +513,61 @@ button.btn:disabled::before { transform: scaleX(0); }
 .hero__cta > * { flex: 1 1 auto; min-width: 0; }
 @media (min-width: 520px) { .hero__cta > * { flex: 0 0 auto; } }
 
-.facts {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  margin-top: 34px;
-  padding-top: 26px;
-  border-top: 1px solid var(--linie);
-}
-.facts li {
-  position: relative;
-  padding-left: 20px;
-  font-size: 0.9375rem;
-  line-height: 1.45;
-  color: var(--text-mut);
-}
-.facts li::before {
-  content: '';
+/* Nur für Screenreader sichtbar. */
+.vh {
   position: absolute;
-  left: 0;
-  top: 0.52em;
-  width: 9px;
+  width: 1px;
   height: 1px;
-  background: var(--petrol);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-/* Auf einem Foto trägt kein getönter Text: der aufgehellte Grund lässt
-   #66BBBE auf 2,4:1 fallen. Auf Bildgrund gehen die Fakten darum durchgehend
-   in Weiß, die Hierarchie kommt aus Schriftgrad und Trennlinie.
-   Siehe die Bildgrund-Regel in DESIGN.md. */
-.facts--invers { border-top-color: rgba(255, 255, 255, 0.3); }
-.facts--invers li { color: #fff; }
-.facts--invers li::before { background: rgba(255, 255, 255, 0.75); }
+/* ── Tippzeile im Hero ──────────────────────────────────────────────────── */
+/* Die zweite Zeile der Hero-Überschrift schreibt sich: „Tischlertradition
+   seit 1900", „Im Landkreis Hildesheim", „Holzarbeiten aller Art",
+   „Fenster, Türen, Treppen", jeweils getippt, kurz gehalten, gelöscht; am
+   Ende bleibt „Tischlertradition seit 1900" stehen. Kein Endlos-Wechsel.
+   Die Phrasen liegen übereinander in einer Rasterzelle, die Zelle ist so
+   hoch wie die längste: die Seite springt nicht. Jedes Zeichen trägt seine
+   Erscheinzeit (--a) und Löschzeit (--d) aus dem Markup. Über dem Hero
+   pausiert die Folge. Reines CSS; bei reduzierter Bewegung steht nur die
+   letzte Phrase fertig da (die Verzögerungen fallen dann auf 0). */
+.tippen {
+  --schritt: 45ms;
+  display: grid;
+  animation: none;   /* die Zeile selbst fährt nicht hoch, sie tippt */
+}
+.tippen__phrase { grid-area: 1 / 1; }
+.tippen__z {
+  opacity: 0;
+  animation:
+    zeichen 1ms linear var(--a) forwards,
+    loeschen 1ms linear var(--d, 100000s) forwards,
+    schreibmarke var(--schritt) step-end var(--a);
+}
+/* Die letzte Phrase bleibt stehen: sie wird nie gelöscht. */
+.tippen__phrase:last-child .tippen__z {
+  animation:
+    zeichen 1ms linear var(--a) forwards,
+    schreibmarke var(--schritt) step-end var(--a);
+}
+/* Nach dem allerletzten Zeichen blinkt die Schreibmarke dreimal und geht aus. */
+.tippen__phrase:last-child .tippen__z--ende {
+  animation:
+    zeichen 1ms linear var(--a) forwards,
+    schreibmarke 520ms step-end var(--a) 3;
+}
+.hero:hover .tippen__z, .hero:focus-within .tippen__z { animation-play-state: paused; }
+@keyframes zeichen { to { opacity: 1; } }
+@keyframes loeschen { to { opacity: 0; } }
+@keyframes schreibmarke { 0%, 49% { box-shadow: 3px 0 0 #fff; } 50%, 100% { box-shadow: none; } }
 
 /* ── Abschnitte ─────────────────────────────────────────────────────────── */
 .band { padding-block: var(--sec); }
+/* Abschnitt mit angehefteter Scroll-Strecke: weniger Luft oben und unten,
+   die Strecke selbst bringt genug Raum mit. */
+.band--kurz { padding-block: clamp(48px, 6vw, 80px); }
 .band--soft { background: var(--flaeche); border-block: 1px solid var(--linie); }
 .band--dark { background-color: var(--petrol-nacht); color: #fff; }
 
@@ -561,11 +603,21 @@ button.btn:disabled::before { transform: scaleX(0); }
   flex-direction: column;
   padding: 32px 28px 34px;
   background: var(--grund);
-  transition: box-shadow var(--in) var(--ease);
 }
+
+/* Verlinkte Kachel. Nur sie bekommt einen Hover-Zustand: eine Kachel, die
+   sich hebt, verspricht einen Klick. Der Link steht in der Überschrift und
+   spannt per ::after über die ganze Kachel, die Trefferfläche ist also die
+   Kachel selbst. Kacheln ohne Link bleiben flach. */
+.card--link { position: relative; transition: box-shadow var(--in) var(--ease); }
+.card__a { color: inherit; text-decoration: none; }
+.card__a::after { content: ''; position: absolute; inset: 0; }
+.card__a:focus-visible { outline: none; }
+.card--link:focus-within { outline: 2px solid var(--petrol); outline-offset: -2px; }
 @media (hover: hover) {
-  .card:hover { box-shadow: var(--schatten-kachel); }
-  .card:hover .card__ico { transform: translateY(-3px); }
+  .card--link:hover { box-shadow: var(--schatten-kachel); }
+  .card--link:hover .card__ico { transform: translateY(-3px); }
+  .card--link:hover .card__a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 }
 
 .card__ico {
@@ -608,54 +660,81 @@ button.btn:disabled::before { transform: scaleX(0); }
   color: var(--petrol-tief);
 }
 
-/* ── Werkstatt-Band ─────────────────────────────────────────────────────── */
-/* Ein flaches Werkzeugfoto als Atempause zwischen hellem und dunklem
-   Abschnitt. Es trennt die Leistungen vom Ablauf ohne zusätzliche Linie. */
-.strip { background: var(--flaeche); overflow: hidden; }
-.strip img {
-  width: 100%;
-  height: clamp(160px, 26vw, 340px);
-  object-fit: cover;
-}
 
-/* ── Ablauf ─────────────────────────────────────────────────────────────── */
-.steps { display: grid; gap: 1px 0; }
-@media (min-width: 700px)  { .steps { grid-template-columns: repeat(2, 1fr); gap: 44px 40px; } }
-@media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); gap: 0 34px; } }
-
-.step { padding-block: 26px; border-top: 1px solid var(--linie-dunkel); }
-@media (min-width: 700px) { .step { padding-block: 0; padding-top: 22px; } }
-
-.step__n {
-  display: block;
-  font-family: var(--sans);
-  font-variation-settings: 'wdth' 104;
+/* ── Wer wir sind (Startseite, dunkle Passage) ──────────────────────────── */
+/* Ein ruhiger Streifen: links eine Aussage, rechts ein Satz und der Link.
+   Kein Raster, keine Karten; ausführlich steht es auf „Über uns". */
+.wer { display: grid; gap: 18px 64px; align-items: end; }
+@media (min-width: 900px) { .wer { grid-template-columns: 1.4fr 1fr; } }
+.wer__h {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
   font-weight: 700;
-  font-size: 1.1875rem;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  color: var(--petrol-hell);
-}
-.step__h {
-  margin-top: 10px;
-  font-size: 1.1875rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 106;
   color: #fff;
+  text-wrap: balance;
 }
-.step__p {
-  margin-top: 8px;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--petrol-hell);
+.wer__p { font-size: 1.0625rem; line-height: 1.6; color: var(--petrol-hell); }
+.wer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
+.wer__link:hover { color: var(--petrol-hell); }
 
-/* Dieselbe Anordnung auf weißem Blatt. Die Grundfassung ist für die dunkle
-   Passage gesetzt, dort trägt #66BBBE, hier würde es auf 2,1:1 fallen. */
-.steps--hell .step { border-top-color: var(--linie); }
-.steps--hell .step__n { color: var(--petrol); }
-.steps--hell .step__h { color: var(--petrol-tief); }
-.steps--hell .step__p { color: var(--text-mut); }
+/* ── Anrufweg und Ablauf neben dem Formular (Startseite) ────────────────── */
+/* Oben der Anruf, gleichrangig zum Formular; darunter die vier Schritte,
+   die nach einer Anfrage folgen. Echte Reihenfolge, darum Ziffern; die
+   Schritte verbindet ein gepunkteter Weg wie auf der Schatzkarte. */
+.anfrage-seite { display: grid; gap: 40px; align-content: start; }
+.anfrage-seite__h {
+  font-size: 1.4375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-variation-settings: 'wdth' 104;
+  color: var(--petrol-tief);
+}
+.anruf .fon { margin-top: 10px; }
+.anruf__zeit { margin-top: 4px; font-size: 0.9375rem; color: var(--text-mut); }
+
+.ablauf__liste { margin-top: 20px; }
+.ablauf__schritt { position: relative; padding-left: 46px; }
+.ablauf__schritt + .ablauf__schritt { margin-top: 22px; }
+/* Punkte von Ziffer zu Ziffer; nach dem letzten Schritt endet der Weg. */
+.ablauf__schritt:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 32px;
+  bottom: -20px;
+  width: 4px;
+  background: radial-gradient(circle, var(--petrol) 1.8px, transparent 2.3px) center top / 4px 10px repeat-y;
+}
+.ablauf__n {
+  position: absolute;
+  left: 0;
+  top: -2px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--petrol-tief);
+  background: var(--flaeche);
+  border: 2px solid var(--petrol);
+  border-radius: 50%;
+}
+.ablauf__t { font-size: 1.0625rem; font-weight: 600; line-height: 1.4; color: var(--petrol-tief); }
+.ablauf__p { margin-top: 3px; font-size: 0.9375rem; line-height: 1.55; color: var(--text-mut); }
+
 
 /* ── Zeilenliste ────────────────────────────────────────────────────────── */
 /* Für Gründe und Besonderheiten, die keine Reihenfolge haben. Nummern würden
@@ -679,6 +758,130 @@ button.btn:disabled::before { transform: scaleX(0); }
   color: #fff;
 }
 .zeile__p { font-size: 1rem; line-height: 1.6; color: var(--petrol-hell); }
+
+/* ── Scroll-Strecke „Was bei uns besonders ist" (Leistungen) ────────────── */
+/* Grundfassung: die normale Zeilenliste, die Fortschrittsstriche fehlen.
+   Nur wo der Browser scroll-gesteuerte Animationen kann und keine reduzierte
+   Bewegung gewünscht ist, wird daraus die Strecke: Die Bühne heftet sich
+   unter die Kopfzeile, die vier Punkte liegen übereinander und lösen sich
+   beim Scrollen ab. Reines CSS: kein Inhalt hängt an JavaScript, und eine
+   CSS-Animation ohne Unterstützung lässt alles sichtbar stehen. */
+.besonders__stand { display: none; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root { --kopf-h: 150px; }
+    @media (max-width: 389px) { :root { --kopf-h: 196px; } }
+    @media (min-width: 860px) { :root { --kopf-h: 84px; } }
+
+    /* Kompakte Bühne, mittig unter der Kopfzeile angeheftet. Die Strecke der
+       Animation (contain-Bereich) ist Höhe minus Bildschirmhöhe = --strecke,
+       also rund 45svh je Punkt: genug, um jeden Punkt zu lesen. */
+    .besonders {
+      --buehne-h: 380px;
+      --strecke: 180svh;
+      position: relative;
+      height: calc(100svh + var(--strecke));
+      view-timeline: --besonders block;
+    }
+    @media (min-width: 900px) { .besonders { --buehne-h: 320px; } }
+
+    /* Kein Einrasten (scroll-snap): getestet am 10.12.2026. Ein einzelner
+       Mausrad-Schritt sprang auf denselben Punkt zurück, ein kräftiger Wisch
+       übersprang trotzdem zwei Punkte. Darum nur der längere Scrollweg. */
+
+    .besonders__buehne {
+      position: sticky;
+      top: calc(var(--kopf-h) + (100svh - var(--kopf-h) - var(--buehne-h)) / 2);
+      height: var(--buehne-h);
+      display: grid;
+      align-content: center;
+      gap: clamp(24px, 3vw, 36px);
+    }
+    @media (min-width: 900px) {
+      .besonders__buehne { grid-template-columns: 1fr 1.5fr; align-items: center; column-gap: clamp(48px, 6vw, 96px); }
+    }
+    .besonders__kopf { margin-bottom: 0; }
+
+    .besonders__stand { display: flex; gap: 8px; margin-top: 24px; }
+    .besonders__stand i {
+      display: block;
+      width: 44px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--linie-dunkel);
+      animation: linear both;
+      animation-timeline: --besonders;
+      animation-range: contain 0% contain 100%;
+    }
+    .besonders__stand i:nth-child(1) { background: #fff; animation: none; }
+    .besonders__stand i:nth-child(2) { animation-name: bes-strich-2; }
+    .besonders__stand i:nth-child(3) { animation-name: bes-strich-3; }
+    .besonders__stand i:nth-child(4) { animation-name: bes-strich-4; }
+
+    /* Alle vier Punkte in derselben Rasterzelle übereinander. */
+    .besonders__liste { display: grid; max-width: none; border: 0; }
+    .besonders__liste .zeile {
+      grid-area: 1 / 1;
+      display: block;
+      padding: 0;
+      border: 0;
+      animation: linear both;
+      animation-timeline: --besonders;
+      animation-range: contain 0% contain 100%;
+    }
+    .besonders__liste .zeile:nth-child(1) { animation-name: bes-1; }
+    .besonders__liste .zeile:nth-child(2) { animation-name: bes-2; }
+    .besonders__liste .zeile:nth-child(3) { animation-name: bes-3; }
+    .besonders__liste .zeile:nth-child(4) { animation-name: bes-4; }
+    .besonders__liste .zeile__h {
+      font-size: clamp(1.625rem, 3.4vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      font-variation-settings: 'wdth' 108;
+    }
+    .besonders__liste .zeile__p {
+      max-width: 40ch;
+      margin-top: 12px;
+      font-size: clamp(1rem, 1.3vw, 1.125rem);
+      line-height: 1.55;
+    }
+  }
+}
+
+/* Vier Fenster auf der Strecke (je 25 %). Der alte Punkt geht nach oben
+   weg, bevor der neue von unten kommt: nie zwei Texte gleichzeitig. */
+@keyframes bes-1 { 0%, 20% { opacity: 1; transform: none; } 24%, 100% { opacity: 0; transform: translateY(-28px); } }
+@keyframes bes-2 { 0%, 24% { opacity: 0; transform: translateY(28px); } 28%, 45% { opacity: 1; transform: none; } 49%, 100% { opacity: 0; transform: translateY(-28px); } }
+@keyframes bes-3 { 0%, 49% { opacity: 0; transform: translateY(28px); } 53%, 70% { opacity: 1; transform: none; } 74%, 100% { opacity: 0; transform: translateY(-28px); } }
+@keyframes bes-4 { 0%, 74% { opacity: 0; transform: translateY(28px); } 78%, 100% { opacity: 1; transform: none; } }
+@keyframes bes-strich-2 { 0%, 24% { background-color: var(--linie-dunkel); } 28%, 100% { background-color: #fff; } }
+@keyframes bes-strich-3 { 0%, 49% { background-color: var(--linie-dunkel); } 53%, 100% { background-color: #fff; } }
+@keyframes bes-strich-4 { 0%, 74% { background-color: var(--linie-dunkel); } 78%, 100% { background-color: #fff; } }
+
+/* ── Gründe (Über uns, dunkle Passage) ──────────────────────────────────── */
+/* Vier Karten nebeneinander. Die Überschrift ist eine konkrete Aussage
+   („Zwei Inhaber", „Fünf Bereiche"), kein Schlagwort, und trägt die Karte
+   allein: keine Icons, kein Hover, nur eine Haarlinie. Gleich groß, weil die
+   vier Gründe gleich gewichtet sind; die Reihenfolge folgt dem Fragebogen. */
+.gruende { display: grid; gap: 16px; }
+@media (min-width: 700px)  { .gruende { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+@media (min-width: 1100px) { .gruende { grid-template-columns: repeat(4, 1fr); } }
+.grund {
+  padding: clamp(22px, 2.6vw, 30px);
+  border: 1px solid var(--linie-dunkel);
+  border-radius: var(--r-md);
+}
+.grund__h {
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 106;
+  color: #fff;
+}
+.grund__p { margin-top: 10px; font-size: 0.9375rem; line-height: 1.6; color: var(--petrol-hell); }
 
 /* ── Kontakt ────────────────────────────────────────────────────────────── */
 .contact { display: grid; gap: clamp(40px, 5vw, 56px); }
@@ -710,6 +913,16 @@ button.btn:disabled::before { transform: scaleX(0); }
   transition: border-color var(--out) var(--ease), box-shadow var(--out) var(--ease);
 }
 .inp--area { resize: vertical; min-height: 132px; }
+/* Auswahlliste: eigener Pfeil in Petrol tief (als data-URI, kein fremder Host). */
+.inp--wahl {
+  appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%2300646C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
 .inp::placeholder { color: var(--text-mut); }
 .inp:hover { border-color: var(--text-mut); }
 .inp:focus {
@@ -771,23 +984,7 @@ button.btn:disabled::before { transform: scaleX(0); }
 .status.is-ok  { border-color: var(--petrol); color: var(--petrol-tief); }
 .status.is-bad { border-color: var(--fehler); color: var(--fehler); background: var(--fehler-flaeche); }
 
-/* Anrufweg */
-.callbox {
-  padding: 32px 30px 34px;
-  background: var(--flaeche);
-  border: 1px solid var(--linie);
-  border-radius: var(--r-md);
-}
-.callbox__h {
-  font-size: 1.4375rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  font-variation-settings: 'wdth' 104;
-  color: var(--petrol-tief);
-}
-.callbox__p { margin-top: 10px; font-size: 0.9375rem; line-height: 1.6; color: var(--text-mut); }
-.callbox__hint { margin-top: 10px; font-size: 0.875rem; color: var(--text-mut); }
-
+/* Große Telefonnummer (Stufe Phone). */
 .fon {
   display: inline-block;
   margin-top: 20px;
@@ -796,20 +993,14 @@ button.btn:disabled::before { transform: scaleX(0); }
   line-height: 1.05;
   letter-spacing: -0.02em;
   font-variation-settings: 'wdth' 104;
+  /* Schrift, keine Fläche: Petrol tief (6,9:1). Bernstein als Schrift auf
+     Weiß erreicht nur 2,2:1. */
   color: var(--petrol-tief);
   text-decoration: none;
 }
-/* Auf dem Telefon ist die große Nummer ein Link: Trefferfläche auf 44px. */
+/* Als Link: Trefferfläche auf 44px. */
 a.fon { display: inline-flex; align-items: center; min-height: 44px; }
 a.fon:hover { color: var(--petrol-nacht); text-decoration: underline; text-decoration-thickness: 2px; }
-
-.meta { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--linie-kraft); }
-.meta > div + div { margin-top: 15px; }
-.meta dt {
-  font-size: 0.875rem;
-  color: var(--text-mut);
-}
-.meta dd { margin-top: 2px; font-size: 0.9375rem; color: var(--text); }
 
 /* ── Seitenkopf der Unterseiten ─────────────────────────────────────────── */
 /* Kein zweites Vollbild: das Hero-Foto gehört der Startseite. Die Unterseiten
@@ -927,60 +1118,6 @@ a.fon:hover { color: var(--petrol-nacht); text-decoration: underline; text-decor
 .leistung__p { margin-top: 16px; line-height: 1.65; color: var(--text); }
 .leistung__p + .leistung__p { margin-top: 12px; }
 
-/* Materialliste: zweispaltig, sobald Platz da ist. Die Haarlinie darüber
-   trennt Beschreibung von Aufzählung ohne eine zweite Farbe. */
-.leistung__liste {
-  display: grid;
-  gap: 8px 24px;
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid var(--linie);
-}
-@media (min-width: 480px) { .leistung__liste { grid-template-columns: repeat(2, 1fr); } }
-
-.leistung__liste li {
-  position: relative;
-  padding-left: 18px;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--text-mut);
-}
-.leistung__liste li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.56em;
-  width: 8px;
-  height: 1px;
-  background: var(--petrol);
-}
-
-/* ── Sprungleiste ───────────────────────────────────────────────────────── */
-/* Fünf Anker auf die Blöcke darunter. Sie ersetzt die Übersichtskacheln:
-   wer gezielt sucht, springt; wer liest, scrollt weiter. */
-.sprung {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 10px;
-  margin-top: 30px;
-  padding-top: 24px;
-  border-top: 1px solid var(--linie);
-}
-.sprung a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 15px;
-  font-family: var(--sans);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--petrol-tief);
-  text-decoration: none;
-  border: 1px solid var(--linie-kraft);
-  border-radius: var(--r-sm);
-  transition: border-color var(--out) var(--ease), background-color var(--out) var(--ease);
-}
-.sprung a:hover { border-color: var(--petrol); background: var(--flaeche); }
 
 /* ── Personen ───────────────────────────────────────────────────────────── */
 /* Zwei Inhaber, zwei Zuständigkeiten. Solange keine Porträts vorliegen, hält
@@ -1022,16 +1159,128 @@ a.fon:hover { color: var(--petrol-nacht); text-decoration: underline; text-decor
   color: var(--petrol-tief);
 }
 .person__p { margin-top: 12px; font-size: 0.9375rem; line-height: 1.6; color: var(--text-mut); }
-.person__k { margin-top: 14px; font-size: 0.9375rem; line-height: 1.7; }
-.person__k a { color: var(--petrol-tief); }
 
-/* ── Chronik ────────────────────────────────────────────────────────────── */
-/* Dieselbe Anordnung wie der Ablauf, nur trägt die Ziffernstelle eine
-   vierstellige Jahreszahl statt einer einzelnen Zahl. */
-.steps--jahre .step__n {
+/* ── Schatzkarte (Chronik auf „Über uns") ───────────────────────────────── */
+/* Die Firmengeschichte als Karte: ein gepunkteter Weg führt von Station zu
+   Station, jede mit einem Wahrzeichen als Strichzeichnung, am Ende das X.
+   Punkte statt Striche, weil gestrichelt in DESIGN.md „vorläufig" heißt und
+   die Punkte das Raster des Hintergrunds aufnehmen. Keine Pergament-Optik:
+   die Karte entsteht nur aus Petrol, Haarlinie und Punkt.
+   Mobil: senkrechter Pfad links, Stationen untereinander. */
+.schatz { position: relative; }
+.schatz__weg { display: none; }
+
+.schatz__stationen { position: relative; padding-left: 52px; }
+
+.station { position: relative; padding-bottom: 40px; }
+.station:last-child { padding-bottom: 0; }
+/* Mobil: Punkte von Wegmarke zu Wegmarke; nach „Heute" endet der Weg. */
+.station:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: -36px;
+  top: 30px;
+  bottom: -4px;
+  width: 6px;
+  background: radial-gradient(circle, var(--petrol) 2.2px, transparent 2.7px) center top / 6px 13px repeat-y;
+}
+
+/* Wegmarke: weißer Ring auf dem Weg; „Heute" ist ausgefüllt, man steht hier. */
+.station__pin {
+  position: absolute;
+  left: -44px;
+  top: 4px;
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--petrol);
+  border-radius: 50%;
+  background: var(--grund);
+}
+.station--heute .station__pin { background: var(--petrol); box-shadow: inset 0 0 0 3px var(--grund); }
+
+.station__ico {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 4px;
+  fill: none;
+  stroke: var(--petrol);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.station__jahr {
+  display: block;
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 108;
+  color: var(--petrol);
+}
+.station__h {
+  margin-top: 4px;
   font-size: 1.0625rem;
-  letter-spacing: 0.01em;
-  font-variation-settings: 'wdth' 100;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--petrol-tief);
+}
+.station__p {
+  max-width: 34ch;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-mut);
+}
+/* Desktop: die Karte. Vier Stationen im Wechsel über und unter dem Weg
+   (1900 und 2026 oben, 2000 und Heute unten); der Weg schlängelt sich durch
+   das schmale Band dazwischen und kreuzt keinen Text. Wegpunkte bei 12,5 /
+   37,5 / 62,5 / 87,5 % Breite und 44 bzw. 52 % Höhe, im SVG als
+   x = 50/150/250/350 und y = 44/52 (viewBox 400 × 100, verzerrt auf die
+   Fläche; die Punkte bleiben dank non-scaling-stroke rund). Der Weg kommt
+   von links in die Karte und endet bei „Heute". Bewusst kompakt: die Karte
+   soll die Seite nicht dominieren. */
+@media (min-width: 1000px) {
+  .schatz { height: 470px; }
+
+  .schatz__weg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .schatz__weg path {
+    fill: none;
+    stroke: var(--petrol);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-dasharray: 0 13;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .schatz__stationen { position: absolute; inset: 0; padding: 0; }
+  .station:not(:last-child)::before { content: none; }   /* den Weg zeichnet hier das SVG */
+
+  .station {
+    position: absolute;
+    width: 24%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .station:nth-child(1) { left: 0.5%; }
+  .station:nth-child(2) { left: 25.5%; }
+  .station:nth-child(3) { left: 50.5%; }
+  .station:nth-child(4) { left: 75.5%; }
+  .station:nth-child(odd)  { bottom: calc(56% + 24px); }
+  .station:nth-child(even) { top: calc(52% + 24px); }
+
+  .station__pin { left: 50%; }
+  .station:nth-child(odd) .station__pin  { top: auto; bottom: -24px; transform: translate(-50%, 50%); }
+  .station:nth-child(even) .station__pin { top: -24px; transform: translate(-50%, -50%); }
 }
 
 /* ── Karte ──────────────────────────────────────────────────────────────── */
@@ -1049,6 +1298,7 @@ a.fon:hover { color: var(--petrol-nacht); text-decoration: underline; text-decor
 .karte__flaeche {
   display: grid;
   place-items: center;
+  align-content: center;   /* Text, Knopf und Link als Gruppe mittig, nicht über die Höhe verteilt */
   gap: 16px;
   min-height: clamp(260px, 38vw, 420px);
   padding: 32px 24px;
@@ -1060,6 +1310,8 @@ a.fon:hover { color: var(--petrol-nacht); text-decoration: underline; text-decor
   line-height: 1.6;
   color: var(--text-mut);
 }
+/* Der Direktlink steht für sich: Trefferfläche 44px, Zeile bleibt. */
+.karte__t a, .karte__alt a { display: inline-block; padding-block: 12px; margin-block: -12px; }
 .karte iframe {
   display: block;
   width: 100%;
@@ -1087,6 +1339,106 @@ a.fon:hover { color: var(--petrol-nacht); text-decoration: underline; text-decor
   border-top: 1px solid var(--linie);
   background: var(--grund);
 }
+
+/* ── Kontaktseite ───────────────────────────────────────────────────────── */
+/* Aufbau nach Vorlage des Auftraggebers: links die Kontaktdaten mit
+   Icon-Kacheln, darunter der Tipp; rechts das Formular in einem Kasten.
+   Mobil: Kontaktdaten (Telefon zuerst), Tipp, Formular.
+   Bewusst nicht übernommen aus der Vorlage: farbiger Balken am Tipp-Kasten,
+   Platzhalter mit Fantasiedaten, Icons aus einer Standardbibliothek. */
+.kontakt {
+  display: grid;
+  gap: clamp(36px, 5vw, 52px);
+  grid-template-areas: "daten" "tipp" "form";
+}
+.kontakt__daten { grid-area: daten; }
+.kontakt__tipp  { grid-area: tipp; }
+.kontakt__form  { grid-area: form; }
+@media (min-width: 960px) {
+  .kontakt {
+    grid-template-columns: 1fr 1.3fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "daten form" "tipp form";
+    column-gap: clamp(48px, 6vw, 88px);
+    row-gap: 32px;
+    align-items: start;
+  }
+}
+
+/* Überschriften im Abschnitt: Stufe Subhead, nicht Headline; der Abschnitt
+   ist ein Werkzeug, keine Bühne. */
+.kontakt__h {
+  font-size: 1.4375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-variation-settings: 'wdth' 104;
+  color: var(--petrol-tief);
+}
+
+/* Kontaktdaten: Icon-Kachel links, Bezeichnung und Wert rechts. */
+.daten { display: grid; gap: 22px; margin-top: 24px; }
+.datum { display: grid; grid-template-columns: 48px 1fr; gap: 18px; align-items: start; }
+.datum__ico {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--petrol);
+  background: var(--grund);
+  border: 1px solid var(--linie);
+  border-radius: var(--r-md);
+}
+.datum__ico svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.datum__ico .datum__voll { width: 19px; height: 19px; fill: currentColor; stroke: none; }
+.datum__t { padding-top: 1px; font-size: 0.9375rem; font-weight: 600; color: var(--text); }
+.datum__w { margin-top: 3px; font-size: 1.0625rem; line-height: 1.55; color: var(--text); overflow-wrap: anywhere; }
+.datum__w a { font-weight: 600; }
+/* Für sich stehende Links: Trefferfläche mindestens 44px, Zeilen bleiben. */
+.datum__w a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+.datum .fon { margin-top: 0; font-size: clamp(1.5rem, 2.6vw, 1.875rem); }
+
+/* Tipp: ein Kasten mit Haarlinie, ohne farbigen Seitenbalken. */
+.kontakt__tipp {
+  padding: 18px 22px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--grund);
+  border: 1px solid var(--linie);
+  border-radius: var(--r-md);
+}
+.kontakt__tipp strong { color: var(--petrol-tief); }
+
+/* Formular im Kasten: weiß auf Blasspetrol, Haarlinie, kein Schatten.
+   .formkasten ist derselbe Kasten auf der Startseite. */
+.kontakt__form, .formkasten {
+  padding: clamp(22px, 4vw, 44px);
+  background: var(--grund);
+  border: 1px solid var(--linie);
+  border-radius: var(--r-md);
+}
+.kontakt__form .kontakt__h { margin-bottom: 24px; }
+
+/* Anfahrt: Anschrift und Einsatzgebiet links, Karte rechts. */
+.anfahrt { display: grid; gap: clamp(28px, 4vw, 40px); }
+@media (min-width: 900px) {
+  .anfahrt {
+    grid-template-columns: 1fr 1.7fr;
+    column-gap: clamp(48px, 6vw, 96px);
+    align-items: start;
+  }
+}
+.anfahrt .karte { margin-top: 0; }
+.anfahrt__adr { margin-top: 20px; font-size: 1.0625rem; line-height: 1.6; color: var(--text); }
 
 /* ── Rechtstexte ────────────────────────────────────────────────────────── */
 /* Lange Prosa in einer Spalte um 70 Zeichen. Die Abstände sind größer über
@@ -1143,7 +1495,9 @@ a.fon:hover { color: var(--petrol-nacht); text-decoration: underline; text-decor
 }
 
 .foot__inner { display: grid; gap: 32px; }
-@media (min-width: 760px) {
+/* Erst ab 1000px nebeneinander: darunter ist die Fußnavigation so breit,
+   dass die Anschrift links mitten in „31084 Freden" umbricht. */
+@media (min-width: 1000px) {
   .foot__inner { grid-template-columns: 1fr auto; align-items: start; gap: 48px; }
 }
 
@@ -1169,20 +1523,6 @@ a.fon:hover { color: var(--petrol-nacht); text-decoration: underline; text-decor
   border-top: 1px solid var(--linie);
 }
 .foot__fine p { font-size: 0.875rem; line-height: 1.55; color: var(--text-mut); }
-
-/* ── Hobelspäne am Kachel-Icon ──────────────────────────────────────────── */
-.spaene { position: absolute; top: 30px; left: 40px; width: 40px; height: 40px; pointer-events: none; }
-.spaene i {
-  position: absolute;
-  top: 0;
-  width: 11px;
-  height: 6px;
-  border-top: 1.5px solid var(--petrol-hell);
-  border-radius: 50% 50% 0 0;
-  opacity: 0;
-}
-.spaene i:nth-child(2) { left: 9px;  width: 8px;  }
-.spaene i:nth-child(3) { left: 17px; width: 13px; }
 
 /* ── Kreis-Zeiger statt Mauspfeil ───────────────────────────────────────── */
 /* Der Ring ist doppelt gefaßt: dunkel innen, hell außen. Dadurch trägt er
@@ -1243,28 +1583,15 @@ html.zeiger-aktiv input, html.zeiger-aktiv textarea { cursor: text; }
 @keyframes zeile-auf { from { transform: translateY(120%); } to { transform: none; } }
 @keyframes auf       { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-/* Auftritt im Hero: Überschriftzeilen, dann Subline, Buttons, Fakten. */
+/* Auftritt im Hero: Überschriftzeilen, dann die Tippzeile (eigene
+   Zeitsteuerung, siehe .tippen), Subline und Buttons. Die Buttons warten
+   nicht auf das Ende der Tippzeile. */
 .hero__h1a, .hero__h1b { animation: zeile-auf 620ms var(--ease-auf) both; }
 .hero__h1a { animation-delay:  80ms; }
 .hero__h1b { animation-delay: 190ms; }
 
-.hero__sub        { animation: auf 380ms var(--ease-auf) 360ms both; }
-.hero .hero__cta  { animation: auf 380ms var(--ease-auf) 450ms both; }
-.hero .facts      { animation: auf 380ms var(--ease-auf) 540ms both; }
-
-/* Hobelspäne: lösen sich beim Überfahren vom Icon, kringeln und sinken.
-   Nur an Geräten mit echtem Zeiger, auf dem Handy passiert nichts. */
-@keyframes span-fallen {
-  0%   { opacity: 0;   transform: translate3d(0, 0, 0) rotate(0deg) scale(0.6); }
-  18%  { opacity: 0.9; }
-  100% { opacity: 0;   transform: translate3d(var(--sx), 34px, 0) rotate(var(--sr)) scale(1); }
-}
-@media (hover: hover) {
-  .card:hover .spaene i { animation: span-fallen 1000ms var(--ease) forwards; }
-  .spaene i:nth-child(1) { --sx:  -9px; --sr:  128deg; }
-  .spaene i:nth-child(2) { --sx:   7px; --sr: -104deg; animation-delay: 110ms; }
-  .spaene i:nth-child(3) { --sx:  17px; --sr:  152deg; animation-delay: 220ms; }
-}
+.hero__sub        { animation: auf 380ms var(--ease-auf) 900ms both; }
+.hero .hero__cta  { animation: auf 380ms var(--ease-auf) 1000ms both; }
 
 /* Die Unterseiten treten ohne Bewegung auf. Der Auftritt gehört dem Hero der
    Startseite; bei jedem Seitenwechsel wiederholt, würde er nur warten lassen. */
@@ -1280,7 +1607,9 @@ html.zeiger-aktiv input, html.zeiger-aktiv textarea { cursor: text; }
   }
   /* Endzustände ohne Bewegung herstellen. */
   .hero__h1a, .hero__h1b { transform: none; }
-  .hero__sub, .hero__cta, .hero .facts { opacity: 1; transform: none; }
-  .spaene { display: none; }
+  .hero__sub, .hero__cta { opacity: 1; transform: none; }
+  /* Tippzeile: nur die letzte Phrase, fertig, ohne Schreibmarke. */
+  .tippen__phrase:not(:last-child) { display: none; }
+  .tippen__z { box-shadow: none; }
   .hero::before, .band::before, .foot::before { transform: none; }
 }

@@ -117,8 +117,8 @@
       <a href="kontakt.html">Kontakt</a>
     </nav>
 
-    <!-- Telefon: als Text ausgeliefert, per JS nur auf telefonfähigen
-         Geräten zu einem tel:-Link aufgewertet. -->
+    <!-- Telefon: als Text ausgeliefert, per JS auf jedem Gerät zu einem
+         tel:-Link aufgewertet, der direkt wählt. -->
     <span class="btn btn--line btn--call js-tel" data-tel="+495184359">
       <svg class="btn__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
         <path d="M4.2 1.8 6 4.1 4.6 5.9c.7 1.7 2.1 3.4 3.9 4.2l1.8-1.4 2.3 1.8-1.3 2c-.4.6-1.2.8-1.9.5C6.3 11.5 3.1 8 1.8 4.1c-.2-.7 0-1.4.6-1.8l1.8-.5Z"/>
@@ -144,14 +144,22 @@
     <div class="hero__inner">
       <h1 class="hero__h1">
         <span class="hero__line"><span class="hero__h1a">Individuelle Holzarbeiten</span></span>
-        <span class="hero__line"><span class="hero__h1b">Tischlertradition seit 1900</span></span>
+        <!-- Zweite Zeile als Tippzeile. Reines CSS: jedes Zeichen hat eine
+             Erscheinzeit (--a) und, außer in der letzten Phrase, eine
+             Löschzeit (--d). Die Folge läuft einmal durch (rund 13 s) und
+             bleibt auf „Tischlertradition seit 1900" stehen; über dem Hero
+             pausiert sie. Screenreader lesen den versteckten Text. -->
+        <span class="hero__line hero__line--tippen">
+          <span class="vh">Tischlertradition seit 1900 im Landkreis Hildesheim</span>
+          <span class="hero__h1b tippen" aria-hidden="true"><span class="tippen__phrase"><span class="tippen__z" style="--a:700ms;--d:3387ms">T</span><span class="tippen__z" style="--a:745ms;--d:3365ms">i</span><span class="tippen__z" style="--a:790ms;--d:3343ms">s</span><span class="tippen__z" style="--a:835ms;--d:3321ms">c</span><span class="tippen__z" style="--a:880ms;--d:3299ms">h</span><span class="tippen__z" style="--a:925ms;--d:3277ms">l</span><span class="tippen__z" style="--a:970ms;--d:3255ms">e</span><span class="tippen__z" style="--a:1015ms;--d:3233ms">r</span><span class="tippen__z" style="--a:1060ms;--d:3211ms">t</span><span class="tippen__z" style="--a:1105ms;--d:3189ms">r</span><span class="tippen__z" style="--a:1150ms;--d:3167ms">a</span><span class="tippen__z" style="--a:1195ms;--d:3145ms">d</span><span class="tippen__z" style="--a:1240ms;--d:3123ms">i</span><span class="tippen__z" style="--a:1285ms;--d:3101ms">t</span><span class="tippen__z" style="--a:1330ms;--d:3079ms">i</span><span class="tippen__z" style="--a:1375ms;--d:3057ms">o</span><span class="tippen__z" style="--a:1420ms;--d:3035ms">n</span><span class="tippen__z" style="--a:1465ms;--d:3013ms"> </span><span class="tippen__z" style="--a:1510ms;--d:2991ms">s</span><span class="tippen__z" style="--a:1555ms;--d:2969ms">e</span><span class="tippen__z" style="--a:1600ms;--d:2947ms">i</span><span class="tippen__z" style="--a:1645ms;--d:2925ms">t</span><span class="tippen__z" style="--a:1690ms;--d:2903ms"> </span><span class="tippen__z" style="--a:1735ms;--d:2881ms">1</span><span class="tippen__z" style="--a:1780ms;--d:2859ms">9</span><span class="tippen__z" style="--a:1825ms;--d:2837ms">0</span><span class="tippen__z" style="--a:1870ms;--d:2815ms">0</span></span><span class="tippen__phrase"><span class="tippen__z" style="--a:3609ms;--d:6028ms">I</span><span class="tippen__z" style="--a:3654ms;--d:6006ms">m</span><span class="tippen__z" style="--a:3699ms;--d:5984ms"> </span><span class="tippen__z" style="--a:3744ms;--d:5962ms">L</span><span class="tippen__z" style="--a:3789ms;--d:5940ms">a</span><span class="tippen__z" style="--a:3834ms;--d:5918ms">n</span><span class="tippen__z" style="--a:3879ms;--d:5896ms">d</span><span class="tippen__z" style="--a:3924ms;--d:5874ms">k</span><span class="tippen__z" style="--a:3969ms;--d:5852ms">r</span><span class="tippen__z" style="--a:4014ms;--d:5830ms">e</span><span class="tippen__z" style="--a:4059ms;--d:5808ms">i</span><span class="tippen__z" style="--a:4104ms;--d:5786ms">s</span><span class="tippen__z" style="--a:4149ms;--d:5764ms"> </span><span class="tippen__z" style="--a:4194ms;--d:5742ms">H</span><span class="tippen__z" style="--a:4239ms;--d:5720ms">i</span><span class="tippen__z" style="--a:4284ms;--d:5698ms">l</span><span class="tippen__z" style="--a:4329ms;--d:5676ms">d</span><span class="tippen__z" style="--a:4374ms;--d:5654ms">e</span><span class="tippen__z" style="--a:4419ms;--d:5632ms">s</span><span class="tippen__z" style="--a:4464ms;--d:5610ms">h</span><span class="tippen__z" style="--a:4509ms;--d:5588ms">e</span><span class="tippen__z" style="--a:4554ms;--d:5566ms">i</span><span class="tippen__z" style="--a:4599ms;--d:5544ms">m</span></span><span class="tippen__phrase"><span class="tippen__z" style="--a:6250ms;--d:8669ms">F</span><span class="tippen__z" style="--a:6295ms;--d:8647ms">e</span><span class="tippen__z" style="--a:6340ms;--d:8625ms">n</span><span class="tippen__z" style="--a:6385ms;--d:8603ms">s</span><span class="tippen__z" style="--a:6430ms;--d:8581ms">t</span><span class="tippen__z" style="--a:6475ms;--d:8559ms">e</span><span class="tippen__z" style="--a:6520ms;--d:8537ms">r</span><span class="tippen__z" style="--a:6565ms;--d:8515ms">,</span><span class="tippen__z" style="--a:6610ms;--d:8493ms"> </span><span class="tippen__z" style="--a:6655ms;--d:8471ms">T</span><span class="tippen__z" style="--a:6700ms;--d:8449ms">ü</span><span class="tippen__z" style="--a:6745ms;--d:8427ms">r</span><span class="tippen__z" style="--a:6790ms;--d:8405ms">e</span><span class="tippen__z" style="--a:6835ms;--d:8383ms">n</span><span class="tippen__z" style="--a:6880ms;--d:8361ms">,</span><span class="tippen__z" style="--a:6925ms;--d:8339ms"> </span><span class="tippen__z" style="--a:6970ms;--d:8317ms">T</span><span class="tippen__z" style="--a:7015ms;--d:8295ms">r</span><span class="tippen__z" style="--a:7060ms;--d:8273ms">e</span><span class="tippen__z" style="--a:7105ms;--d:8251ms">p</span><span class="tippen__z" style="--a:7150ms;--d:8229ms">p</span><span class="tippen__z" style="--a:7195ms;--d:8207ms">e</span><span class="tippen__z" style="--a:7240ms;--d:8185ms">n</span></span><span class="tippen__phrase"><span class="tippen__z" style="--a:8891ms;--d:11578ms">I</span><span class="tippen__z" style="--a:8936ms;--d:11556ms">n</span><span class="tippen__z" style="--a:8981ms;--d:11534ms">n</span><span class="tippen__z" style="--a:9026ms;--d:11512ms">e</span><span class="tippen__z" style="--a:9071ms;--d:11490ms">n</span><span class="tippen__z" style="--a:9116ms;--d:11468ms">a</span><span class="tippen__z" style="--a:9161ms;--d:11446ms">u</span><span class="tippen__z" style="--a:9206ms;--d:11424ms">s</span><span class="tippen__z" style="--a:9251ms;--d:11402ms">b</span><span class="tippen__z" style="--a:9296ms;--d:11380ms">a</span><span class="tippen__z" style="--a:9341ms;--d:11358ms">u</span><span class="tippen__z" style="--a:9386ms;--d:11336ms">,</span><span class="tippen__z" style="--a:9431ms;--d:11314ms"> </span><span class="tippen__z" style="--a:9476ms;--d:11292ms">M</span><span class="tippen__z" style="--a:9521ms;--d:11270ms">ö</span><span class="tippen__z" style="--a:9566ms;--d:11248ms">b</span><span class="tippen__z" style="--a:9611ms;--d:11226ms">e</span><span class="tippen__z" style="--a:9656ms;--d:11204ms">l</span><span class="tippen__z" style="--a:9701ms;--d:11182ms"> </span><span class="tippen__z" style="--a:9746ms;--d:11160ms">n</span><span class="tippen__z" style="--a:9791ms;--d:11138ms">a</span><span class="tippen__z" style="--a:9836ms;--d:11116ms">c</span><span class="tippen__z" style="--a:9881ms;--d:11094ms">h</span><span class="tippen__z" style="--a:9926ms;--d:11072ms"> </span><span class="tippen__z" style="--a:9971ms;--d:11050ms">M</span><span class="tippen__z" style="--a:10016ms;--d:11028ms">a</span><span class="tippen__z" style="--a:10061ms;--d:11006ms">ß</span></span><span class="tippen__phrase"><span class="tippen__z" style="--a:11800ms">T</span><span class="tippen__z" style="--a:11845ms">i</span><span class="tippen__z" style="--a:11890ms">s</span><span class="tippen__z" style="--a:11935ms">c</span><span class="tippen__z" style="--a:11980ms">h</span><span class="tippen__z" style="--a:12025ms">l</span><span class="tippen__z" style="--a:12070ms">e</span><span class="tippen__z" style="--a:12115ms">r</span><span class="tippen__z" style="--a:12160ms">t</span><span class="tippen__z" style="--a:12205ms">r</span><span class="tippen__z" style="--a:12250ms">a</span><span class="tippen__z" style="--a:12295ms">d</span><span class="tippen__z" style="--a:12340ms">i</span><span class="tippen__z" style="--a:12385ms">t</span><span class="tippen__z" style="--a:12430ms">i</span><span class="tippen__z" style="--a:12475ms">o</span><span class="tippen__z" style="--a:12520ms">n</span><span class="tippen__z" style="--a:12565ms"> </span><span class="tippen__z" style="--a:12610ms">s</span><span class="tippen__z" style="--a:12655ms">e</span><span class="tippen__z" style="--a:12700ms">i</span><span class="tippen__z" style="--a:12745ms">t</span><span class="tippen__z" style="--a:12790ms"> </span><span class="tippen__z" style="--a:12835ms">1</span><span class="tippen__z" style="--a:12880ms">9</span><span class="tippen__z" style="--a:12925ms">0</span><span class="tippen__z tippen__z--ende" style="--a:12970ms">0</span></span></span>
+        </span>
       </h1>
-      <p class="hero__sub">Fenster, Türen, Treppen, Innenausbau und Möbel nach Maß, aus
-        einer Werkstatt, die seit über 125&nbsp;Jahren besteht und heute von einem jungen
-        Team geführt wird.</p>
+
+      <p class="hero__sub">Aus unserer Werkstatt in Freden, die es seit über 125&nbsp;Jahren
+        gibt, heute geführt von einem jungen Team. Kurzfristige Beratung, schnelles Angebot.</p>
 
       <div class="hero__cta">
-        <a class="btn btn--solid btn--lg" href="#kontakt" data-scroll><span class="btn__t">Jetzt Anfrage starten</span></a>
+        <a class="btn btn--solid btn--lg" href="#kontakt" data-scroll><span class="btn__t">Anfrage starten</span></a>
 
         <span class="btn btn--ghost btn--lg js-tel" data-tel="+495184359">
           <svg class="btn__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -160,12 +168,6 @@
           <span class="js-tel-text">05184 / 359</span>
         </span>
       </div>
-
-      <ul class="facts facts--invers">
-        <li>Fenster&#8239;&middot;&#8239;Türen&#8239;&middot;&#8239;Treppen&#8239;&middot;&#8239;Innenausbau&#8239;&middot;&#8239;Möbel</li>
-        <li>Freden&#8239;&middot;&#8239;Landkreis Hildesheim</li>
-        <li>Kurzfristige Beratung, schnelles Angebot</li>
-      </ul>
     </div>
   </section>
 
@@ -180,10 +182,12 @@
         <p class="sec__p">Fenster, Türen, Treppen, Innenausbau, Möbel und die Planung dazu. Alles ein Handwerk, alles aus einer Werkstatt. Wenn Ihr Vorhaben nicht dabei ist, fragen Sie trotzdem, meist lässt es sich machen.</p>
       </header>
 
+      <!-- Jede Kachel führt zum passenden Block der Leistungsseite. Der Link
+           sitzt in der Überschrift und spannt per ::after über die ganze
+           Kachel; so hat der Hover-Zustand ein echtes Ziel. -->
       <ul class="grid" role="list">
 
-        <li class="card card--vor">
-          <span class="spaene" aria-hidden="true"><i></i><i></i><i></i></span>
+        <li class="card card--vor card--link">
           <span class="card__kick">Schwerpunkt</span>
           <svg class="card__ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
             <path d="M3 3h12v25H3z"/>
@@ -194,24 +198,22 @@
             <path d="M16.8 17h13.4"/>
             <path d="M2 30h28"/>
           </svg>
-          <h3 class="card__h">Fenster</h3>
+          <h3 class="card__h"><a class="card__a" href="leistungen.html#fenster">Fenster</a></h3>
           <p class="card__p">Neue Fenster in Kunststoff, Holz oder Aluminium. Wir messen vor Ort auf, bauen aus und setzen ein, auch einzelne Fenster im bewohnten Haus.</p>
         </li>
 
-        <li class="card card--vor">
-          <span class="spaene" aria-hidden="true"><i></i><i></i><i></i></span>
+        <li class="card card--vor card--link">
           <span class="card__kick">Schwerpunkt</span>
           <svg class="card__ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
             <path d="M4 28V22h6v-6h6v-6h6V4h6"/>
             <path d="M10 22v6M16 16v12M22 10v18"/>
             <path d="M3 28h26"/>
           </svg>
-          <h3 class="card__h">Treppen</h3>
+          <h3 class="card__h"><a class="card__a" href="leistungen.html#treppen">Treppen</a></h3>
           <p class="card__p">Individuelle Treppenlösungen für jedes Haus: gerade, gewendelt oder über Eck, eingepasst in die vorhandene Öffnung.</p>
         </li>
 
-        <li class="card card--vor">
-          <span class="spaene" aria-hidden="true"><i></i><i></i><i></i></span>
+        <li class="card card--vor card--link">
           <span class="card__kick">Schwerpunkt</span>
           <svg class="card__ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
             <rect x="3" y="7" width="26" height="16"/>
@@ -220,24 +222,22 @@
             <path d="M6 23v3M26 23v3"/>
             <path d="M3 29.5h26M3 28v3M29 28v3"/>
           </svg>
-          <h3 class="card__h">Möbel nach Maß</h3>
+          <h3 class="card__h"><a class="card__a" href="leistungen.html#moebel">Möbel nach Maß</a></h3>
           <p class="card__p">Maßangefertigte Möbel nach Ihren Vorstellungen. Für Nischen, Dachschrägen und Räume, für die es nichts von der Stange gibt.</p>
         </li>
 
-        <li class="card">
-          <span class="spaene" aria-hidden="true"><i></i><i></i><i></i></span>
+        <li class="card card--link">
           <svg class="card__ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
             <path d="M6 2h20v28H6z"/>
             <path d="M9 5h14v22H9z"/>
             <path d="M20 16h1.6"/>
             <path d="M3 30h26"/>
           </svg>
-          <h3 class="card__h">Türen</h3>
+          <h3 class="card__h"><a class="card__a" href="leistungen.html#tueren">Türen</a></h3>
           <p class="card__p">Innen- und Haustüren von klassisch bis modern. Austausch in bestehende Laibungen oder Anpassung vorhandener Türblätter an neue Maße.</p>
         </li>
 
-        <li class="card">
-          <span class="spaene" aria-hidden="true"><i></i><i></i><i></i></span>
+        <li class="card card--link">
           <svg class="card__ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
             <path d="M2 4h28v24H2z"/>
             <path d="M2 9h28"/>
@@ -246,12 +246,11 @@
             <path d="M16 18h14"/>
             <path d="M6 13h6M6 17h6"/>
           </svg>
-          <h3 class="card__h">Innenausbau</h3>
+          <h3 class="card__h"><a class="card__a" href="leistungen.html#innenausbau">Innenausbau</a></h3>
           <p class="card__p">Wände und Decken einziehen, Räume neu teilen, vom einfachen Ständerwerk bis zur Ausführung mit Brandschutzanforderung.</p>
         </li>
 
-        <li class="card">
-          <span class="spaene" aria-hidden="true"><i></i><i></i><i></i></span>
+        <li class="card card--link">
           <svg class="card__ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
             <path d="M3 3h16v26H3z"/>
             <path d="M7 9h8M7 13h8M7 17h5"/>
@@ -259,7 +258,7 @@
             <path d="M22.6 21.4 25.2 22.6 22 24.8Z"/>
             <path d="M26.4 12.9 29 14.1"/>
           </svg>
-          <h3 class="card__h">Beratung &amp; Planung</h3>
+          <h3 class="card__h"><a class="card__a" href="#kontakt" data-scroll>Beratung &amp; Planung</a></h3>
           <p class="card__p">Wir kommen kurzfristig vorbei, sehen uns die Lage an und sagen, was möglich ist. Das Angebot bekommen Sie, bevor Sie sich entscheiden müssen.</p>
         </li>
 
@@ -267,52 +266,25 @@
     </div>
   </section>
 
-  <!-- ── Werkstatt-Band ─────────────────────────────────────────────────── -->
-  <div class="strip">
-    <img
-      src="assets/bilder/hobelbank-1600.jpg"
-      srcset="assets/bilder/hobelbank-800.jpg 800w,
-              assets/bilder/hobelbank-1600.jpg 1600w"
-      sizes="100vw" width="1600" height="700"
-      alt="Hobelbank mit Stechbeiteln und aufgehängtem Handwerkzeug in einer Holzwerkstatt."
-      loading="lazy" decoding="async">
-  </div>
-
-  <!-- ── Ablauf ─────────────────────────────────────────────────────────── -->
-  <section class="band band--dark" id="ablauf">
-    <div class="wrap">
-      <header class="sec sec--dark">
-        <h2 class="sec__h">Von der Anfrage bis zur Umsetzung</h2>
-        <p class="sec__p">Vier Schritte, bei jedem Auftrag dieselben. Für Anfrage und Angebot ist Felix Stapel Ihr Ansprechpartner, zur Beratung vor Ort kommt Jan Rudnick.</p>
-      </header>
-
-      <ol class="steps">
-        <li class="step">
-          <span class="step__n">1</span>
-          <h3 class="step__h">Anfrage</h3>
-          <p class="step__p">Sie rufen an oder schicken das Formular und beschreiben grob, worum es geht.</p>
-        </li>
-        <li class="step">
-          <span class="step__n">2</span>
-          <h3 class="step__h">Beratung</h3>
-          <p class="step__p">Wir kommen zu Ihnen, sehen uns die Lage an, messen auf und besprechen Material, Ausführung und Termin. Das geht im Raum deutlich besser als am Telefon.</p>
-        </li>
-        <li class="step">
-          <span class="step__n">3</span>
-          <h3 class="step__h">Angebot</h3>
-          <p class="step__p">Sie bekommen ein Angebot mit klaren Positionen. Fragen dazu klären wir, bevor etwas bestellt wird.</p>
-        </li>
-        <li class="step">
-          <span class="step__n">4</span>
-          <h3 class="step__h">Umsetzung</h3>
-          <p class="step__p">Wir fertigen, liefern und bauen ein, richten aus und räumen auf. Erst dann ist der Auftrag fertig.</p>
-        </li>
-      </ol>
+  <!-- ── Wer wir sind ───────────────────────────────────────────────────── -->
+  <!-- Ein ruhiger Streifen statt eines weiteren Rasters: eine Aussage, ein
+       Satz, ein Link. Was hier steht, steht ausführlich auf „Über uns". -->
+  <section class="band band--dark band--kurz">
+    <div class="wrap wer">
+      <h2 class="wer__h">Über 125 Jahre Tischlerei, seit 2026 in neuer Hand.</h2>
+      <div class="wer__text">
+        <p class="wer__p">Felix Stapel und Jan Rudnick haben die Tischlerei von Uwe Wetteborn
+          übernommen und führen sie als junges Team weiter.</p>
+        <a class="wer__link" href="ueber-uns.html">Mehr über uns</a>
+      </div>
     </div>
   </section>
 
   <!-- ── Kontakt ────────────────────────────────────────────────────────── -->
-  <section class="band" id="kontakt">
+  <!-- Anfrage und Ablauf in einem Abschnitt: links das Formular im Kasten,
+       rechts der Anrufweg und darunter, was nach der Anfrage passiert. Der
+       Ablauf steht damit dort, wo man ihn braucht. -->
+  <section class="band band--soft" id="kontakt">
     <div class="wrap">
       <header class="sec">
         <h2 class="sec__h">Anfrage starten</h2>
@@ -321,6 +293,7 @@
 
       <div class="contact">
 
+        <div class="formkasten">
         <!-- Formular. ACHTUNG: action muss durch die eigene Formspree-ID
              ersetzt werden, siehe README.md. -->
         <form class="form" id="anfrage" method="post"
@@ -349,24 +322,25 @@
 
           <div class="field">
             <label class="lab" for="f-thema">Betreff <span class="req" aria-hidden="true">(Pflichtfeld)</span></label>
-            <input class="inp" id="f-thema" name="betreff" type="text" list="themen"
-                   required aria-describedby="e-thema">
-            <!-- Vorschläge statt Auswahlliste: die fünf Arbeitsbereiche deckeln
-                 die häufigen Fälle ab, freier Text bleibt möglich. -->
-            <datalist id="themen">
-              <option value="Fenster"></option>
-              <option value="Türen"></option>
-              <option value="Treppe"></option>
-              <option value="Innenausbau"></option>
-              <option value="Möbel nach Maß"></option>
-            </datalist>
+            <!-- Auswahl statt Freitext: die fünf Arbeitsbereiche und ein
+                 Ausweg für alles andere. -->
+            <select class="inp inp--wahl" id="f-thema" name="betreff" required aria-describedby="e-thema">
+              <option value="">Bitte wählen …</option>
+              <option>Fenster</option>
+              <option>Türen</option>
+              <option>Treppen</option>
+              <option>Innenausbau</option>
+              <option>Möbel nach Maß</option>
+              <option>Etwas anderes</option>
+            </select>
             <p class="err" id="e-thema" hidden></p>
           </div>
 
           <div class="field">
             <label class="lab" for="f-txt">Ihr Vorhaben <span class="req" aria-hidden="true">(Pflichtfeld)</span></label>
             <textarea class="inp inp--area" id="f-txt" name="nachricht" rows="5"
-                      required aria-describedby="e-txt"></textarea>
+                      required aria-describedby="e-txt"
+                      placeholder="Raum, ungefähre Maße, gewünschter Zeitraum"></textarea>
             <p class="err" id="e-txt" hidden></p>
           </div>
 
@@ -389,36 +363,44 @@
 
           <p class="status" id="status" role="status" aria-live="polite" hidden></p>
         </form>
+        </div>
 
-        <!-- Anrufweg, gleichrangig -->
-        <aside class="callbox">
-          <h3 class="callbox__h">Lieber anrufen?</h3>
-          <p class="callbox__p">Oft ist ein Anruf schneller als jedes Formular, besonders wenn Sie schon Maße vorliegen haben.</p>
+        <div class="anfrage-seite">
+          <!-- Anrufweg, gleichrangig zum Formular -->
+          <div class="anruf">
+            <h3 class="anfrage-seite__h">Lieber anrufen?</h3>
+            <span class="fon js-tel" data-tel="+495184359"><span class="js-tel-text">05184 / 359</span></span>
+            <p class="anruf__zeit">Montag bis Freitag, 7&ndash;16&nbsp;Uhr</p>
+          </div>
 
-          <span class="fon js-tel" data-tel="+495184359">
-            <span class="js-tel-text">05184 / 359</span>
-          </span>
-          <p class="callbox__hint js-tel-hint">Auf dem Smartphone genügt ein Tippen auf die Nummer.</p>
-
-          <dl class="meta">
-            <div>
-              <dt>Geschäftszeiten</dt>
-              <dd>Montag bis Freitag, 7&ndash;16&nbsp;Uhr</dd>
-            </div>
-            <div>
-              <dt>Werkstatt</dt>
-              <dd>Mittlere Dorfstraße 8<br>31084&nbsp;Freden</dd>
-            </div>
-            <div>
-              <dt>E-Mail</dt>
-              <dd><a href="mailto:info@tischlereiwetteborn.de">info@tischlereiwetteborn.de</a></dd>
-            </div>
-            <div>
-              <dt>Einsatzgebiet</dt>
-              <dd>Landkreis Hildesheim: von Gronau bis Bad&nbsp;Gandersheim, von Duingen bis Sibbesse</dd>
-            </div>
-          </dl>
-        </aside>
+          <!-- Ablauf. Eine echte Reihenfolge, darum nummeriert; die Punkte
+               verbinden die Schritte wie der Weg auf der Schatzkarte. -->
+          <div class="ablauf">
+            <h3 class="anfrage-seite__h">So geht es weiter</h3>
+            <ol class="ablauf__liste">
+              <li class="ablauf__schritt">
+                <span class="ablauf__n" aria-hidden="true">1</span>
+                <p class="ablauf__t">Anfrage</p>
+                <p class="ablauf__p">Sie rufen an oder schicken das Formular und beschreiben grob, worum es geht.</p>
+              </li>
+              <li class="ablauf__schritt">
+                <span class="ablauf__n" aria-hidden="true">2</span>
+                <p class="ablauf__t">Beratung vor Ort</p>
+                <p class="ablauf__p">Jan Rudnick kommt zu Ihnen, misst auf und bespricht Material, Ausführung und Termin.</p>
+              </li>
+              <li class="ablauf__schritt">
+                <span class="ablauf__n" aria-hidden="true">3</span>
+                <p class="ablauf__t">Angebot</p>
+                <p class="ablauf__p">Felix Stapel schickt Ihnen ein Angebot mit klaren Positionen. Fragen dazu klären wir, bevor etwas bestellt wird.</p>
+              </li>
+              <li class="ablauf__schritt">
+                <span class="ablauf__n" aria-hidden="true">4</span>
+                <p class="ablauf__t">Umsetzung</p>
+                <p class="ablauf__p">Wir fertigen, liefern und bauen ein, richten aus und räumen auf.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
 
       </div>
     </div>

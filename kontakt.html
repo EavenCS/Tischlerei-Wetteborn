@@ -30,8 +30,8 @@
       <a href="kontakt.html" aria-current="page">Kontakt</a>
     </nav>
 
-    <!-- Telefon: als Text ausgeliefert, per JS nur auf telefonfähigen
-         Geräten zu einem tel:-Link aufgewertet. -->
+    <!-- Telefon: als Text ausgeliefert, per JS auf jedem Gerät zu einem
+         tel:-Link aufgewertet, der direkt wählt. -->
     <span class="btn btn--line btn--call js-tel" data-tel="+495184359">
       <svg class="btn__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
         <path d="M4.2 1.8 6 4.1 4.6 5.9c.7 1.7 2.1 3.4 3.9 4.2l1.8-1.4 2.3 1.8-1.3 2c-.4.6-1.2.8-1.9.5C6.3 11.5 3.1 8 1.8 4.1c-.2-.7 0-1.4.6-1.8l1.8-.5Z"/>
@@ -50,25 +50,66 @@
       <h1 class="kopf__h">Kontakt</h1>
       <p class="kopf__p">Rufen Sie an oder schicken Sie das Formular, beides kommt bei uns an.
         Für eine erste Einschätzung ist der Anruf meist schneller.</p>
-
-      <ul class="facts">
-        <li>Telefon 05184 / 359&#8239;&middot;&#8239;Montag bis Freitag, 7&ndash;16&nbsp;Uhr</li>
-        <li>info@tischlereiwetteborn.de</li>
-        <li>Mittlere Dorfstraße 8&#8239;&middot;&#8239;31084 Freden</li>
-      </ul>
     </div>
   </section>
 
-  <!-- ── Anfrage ────────────────────────────────────────────────────────── -->
+  <!-- ── Kontaktdaten und Anfrage ───────────────────────────────────────── -->
+  <!-- Links die Kontaktdaten mit Icon-Kacheln, darunter der Tipp; rechts das
+       Formular in einem Kasten. Mobil: Kontaktdaten (Telefon zuerst), Tipp,
+       Formular (Reihenfolge über grid-template-areas). -->
   <section class="band band--soft" id="anfrage-abschnitt">
-    <div class="wrap">
-      <header class="sec">
-        <h2 class="sec__h">Anfrage starten</h2>
-        <p class="sec__p">Beschreiben Sie kurz Ihr Vorhaben: Raum, Maße,
-          Zeitrahmen, soweit bekannt. Alles Weitere klären wir bei der Beratung vor Ort.</p>
-      </header>
+    <div class="wrap kontakt">
 
-      <div class="contact">
+      <div class="kontakt__daten">
+        <h2 class="kontakt__h">Unsere Kontaktdaten</h2>
+        <!-- Icons als eigene Strichzeichnungen, je eines pro Angabe: Hörer,
+             Umschlag, Ortsmarke, Uhr. Sie benennen die Zeile, sonst nichts. -->
+        <ul class="daten" role="list">
+          <li class="datum">
+            <span class="datum__ico" aria-hidden="true">
+              <svg class="datum__voll" viewBox="0 0 16 16" focusable="false"><path d="M4.2 1.8 6 4.1 4.6 5.9c.7 1.7 2.1 3.4 3.9 4.2l1.8-1.4 2.3 1.8-1.3 2c-.4.6-1.2.8-1.9.5C6.3 11.5 3.1 8 1.8 4.1c-.2-.7 0-1.4.6-1.8l1.8-.5Z"/></svg>
+            </span>
+            <div>
+              <p class="datum__t">Telefon</p>
+              <p class="datum__w"><span class="fon js-tel" data-tel="+495184359"><span class="js-tel-text">05184 / 359</span></span></p>
+            </div>
+          </li>
+          <li class="datum">
+            <span class="datum__ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32" focusable="false"><path d="M4 8h24v17H4Z"/><path d="m4 9 12 9 12-9"/></svg>
+            </span>
+            <div>
+              <p class="datum__t">E-Mail</p>
+              <p class="datum__w"><a href="mailto:info@tischlereiwetteborn.de">info@tischlereiwetteborn.de</a></p>
+            </div>
+          </li>
+          <li class="datum">
+            <span class="datum__ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32" focusable="false"><path d="M16 29s-9-8.6-9-15.5a9 9 0 0 1 18 0C25 20.4 16 29 16 29Z"/><circle cx="16" cy="13.5" r="3.2"/></svg>
+            </span>
+            <div>
+              <p class="datum__t">Werkstatt</p>
+              <p class="datum__w">Tischlerei Wetteborn GmbH<br>Mittlere Dorfstraße 8<br>31084&nbsp;Freden</p>
+              <p class="datum__w"><a href="#anfahrt">Anfahrt und Karte</a></p>
+            </div>
+          </li>
+          <li class="datum">
+            <span class="datum__ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32" focusable="false"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg>
+            </span>
+            <div>
+              <p class="datum__t">Geschäftszeiten</p>
+              <p class="datum__w">Montag bis Freitag, 7&ndash;16&nbsp;Uhr</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <p class="kontakt__tipp"><strong>Tipp:</strong> Beschreiben Sie kurz Ihr Vorhaben: Raum,
+        Maße, Zeitrahmen, soweit bekannt. Alles Weitere klären wir bei der Beratung vor Ort.</p>
+
+      <div class="kontakt__form">
+        <h2 class="kontakt__h">Anfrage senden</h2>
 
         <!-- Dasselbe Formular wie auf der Startseite, damit es nur eine
              Fassung gibt. ACHTUNG: action muss durch die eigene
@@ -99,22 +140,25 @@
 
           <div class="field">
             <label class="lab" for="f-thema">Betreff <span class="req" aria-hidden="true">(Pflichtfeld)</span></label>
-            <input class="inp" id="f-thema" name="betreff" type="text" list="themen"
-                   required aria-describedby="e-thema">
-            <datalist id="themen">
-              <option value="Fenster"></option>
-              <option value="Türen"></option>
-              <option value="Treppe"></option>
-              <option value="Innenausbau"></option>
-              <option value="Möbel nach Maß"></option>
-            </datalist>
+            <!-- Auswahl statt Freitext: die fünf Arbeitsbereiche und ein
+                 Ausweg für alles andere. -->
+            <select class="inp inp--wahl" id="f-thema" name="betreff" required aria-describedby="e-thema">
+              <option value="">Bitte wählen …</option>
+              <option>Fenster</option>
+              <option>Türen</option>
+              <option>Treppen</option>
+              <option>Innenausbau</option>
+              <option>Möbel nach Maß</option>
+              <option>Etwas anderes</option>
+            </select>
             <p class="err" id="e-thema" hidden></p>
           </div>
 
           <div class="field">
             <label class="lab" for="f-txt">Ihr Vorhaben <span class="req" aria-hidden="true">(Pflichtfeld)</span></label>
-            <textarea class="inp inp--area" id="f-txt" name="nachricht" rows="5"
-                      required aria-describedby="e-txt"></textarea>
+            <textarea class="inp inp--area" id="f-txt" name="nachricht" rows="6"
+                      required aria-describedby="e-txt"
+                      placeholder="Raum, ungefähre Maße, gewünschter Zeitraum"></textarea>
             <p class="err" id="e-txt" hidden></p>
           </div>
 
@@ -137,72 +181,8 @@
 
           <p class="status" id="status" role="status" aria-live="polite" hidden></p>
         </form>
-
-        <aside class="callbox">
-          <h3 class="callbox__h">Lieber anrufen?</h3>
-          <p class="callbox__p">Oft ist ein Anruf schneller als jedes Formular, besonders wenn Sie schon Maße vorliegen haben.</p>
-
-          <span class="fon js-tel" data-tel="+495184359">
-            <span class="js-tel-text">05184 / 359</span>
-          </span>
-          <p class="callbox__hint js-tel-hint">Auf dem Smartphone genügt ein Tippen auf die Nummer.</p>
-
-          <dl class="meta">
-            <div>
-              <dt>Geschäftszeiten</dt>
-              <dd>Montag bis Freitag, 7&ndash;16&nbsp;Uhr</dd>
-            </div>
-            <div>
-              <dt>E-Mail</dt>
-              <dd><a href="mailto:info@tischlereiwetteborn.de">info@tischlereiwetteborn.de</a></dd>
-            </div>
-            <div>
-              <dt>Werkstatt und Anschrift</dt>
-              <dd>Tischlerei Wetteborn GmbH<br>Mittlere Dorfstraße 8<br>31084&nbsp;Freden</dd>
-            </div>
-            <div>
-              <dt>Einsatzgebiet</dt>
-              <dd>Landkreis Hildesheim: von Gronau bis Bad&nbsp;Gandersheim, von Duingen bis Sibbesse</dd>
-            </div>
-          </dl>
-        </aside>
-
       </div>
-    </div>
-  </section>
 
-  <!-- ── Ansprechpartner ────────────────────────────────────────────────── -->
-  <section class="band">
-    <div class="wrap">
-      <header class="sec">
-        <h2 class="sec__h">Wen Sie erreichen</h2>
-        <p class="sec__p">Beide Inhaber sind über dieselbe Nummer erreichbar. Hier sehen Sie,
-          wer wofür zuständig ist.</p>
-      </header>
-
-      <div class="leute">
-        <article class="person">
-          <h3 class="person__n">Felix Stapel</h3>
-          <p class="person__r">Geschäftsführer &middot; Anfragen und Angebote</p>
-          <p class="person__p">Nimmt Ihre Anfrage auf, klärt die offenen Punkte und schickt
-            Ihnen das Angebot.</p>
-          <p class="person__k">
-            Telefon <span class="js-tel" data-tel="+495184359"><span class="js-tel-text">05184 / 359</span></span><br>
-            <a href="mailto:info@tischlereiwetteborn.de">info@tischlereiwetteborn.de</a>
-          </p>
-        </article>
-
-        <article class="person">
-          <h3 class="person__n">Jan Rudnick</h3>
-          <p class="person__r">Geschäftsführer &middot; Beratung vor Ort</p>
-          <p class="person__p">Ihr Berater im Raum: kommt zum Aufmaß und sagt Ihnen, was sich
-            machen lässt und wie.</p>
-          <p class="person__k">
-            Telefon <span class="js-tel" data-tel="+495184359"><span class="js-tel-text">05184 / 359</span></span><br>
-            <a href="mailto:info@tischlereiwetteborn.de">info@tischlereiwetteborn.de</a>
-          </p>
-        </article>
-      </div>
     </div>
   </section>
 
@@ -213,12 +193,12 @@
        ohne Zutun des Besuchers kein Request den eigenen Server. Der
        Abschnitt funktioniert auch ohne JavaScript: dann bleibt der Link
        auf die Karte im neuen Tab. -->
-  <section class="band band--soft" id="anfahrt">
-    <div class="wrap">
-      <header class="sec">
+  <section class="band" id="anfahrt">
+    <div class="wrap anfahrt">
+      <header class="anfahrt__text">
         <h2 class="sec__h">So finden Sie uns</h2>
-        <p class="sec__p">Die Werkstatt liegt in der Mittleren Dorfstraße 8 in
-          31084&nbsp;Freden, im Landkreis Hildesheim.</p>
+        <p class="anfahrt__adr">Tischlerei Wetteborn GmbH<br>
+          Mittlere Dorfstraße 8<br>31084&nbsp;Freden</p>
       </header>
 
       <div class="karte" id="karte"
