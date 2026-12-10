@@ -121,7 +121,9 @@
       zeiger.classList.toggle('is-text', !!feld);
       // Nur echte Bedienelemente. Eine nicht aufgewertete Nummer (<span>) ist
       // Text und darf keinen Klick versprechen.
-      zeiger.classList.toggle('is-aktiv', !feld && !!el.closest('a[href], button, select'));
+      // Im Farbwahl-Feld (Vorschau-Werkzeug) bleibt der Kreis klein, damit er
+      // die Farbknöpfe nicht verdeckt.
+      zeiger.classList.toggle('is-aktiv', !feld && !!el.closest('a[href], button, select') && !el.closest('.farbwahl'));
     }, { passive: true });
 
     var verstecken = function () { sichtbar = false; zeiger.classList.remove('is-an'); };
@@ -203,6 +205,167 @@
       try { rahmen.focus({ preventScroll: true }); } catch (e) { rahmen.focus(); }
     });
   }
+
+  /* ── Farbwahl (Vorschau-Werkzeug, VOR DEM LIVEGANG ENTFERNEN) ─────────────
+     Zum Ausprobieren der Akzentfarbe durch den Auftraggeber. Solange die
+     Seite nicht veröffentlicht ist, erscheint das Feld auf jeder Seite
+     (FARBWAHL_IMMER). Auf dem Handy startet es eingeklappt.
+     ?akzent=RRGGBB setzt eine Farbe. Die Wahl wandert über die Adresse von
+     Seite zu Seite (interne Links bekommen den Parameter angehängt); im
+     Browser wird nichts gespeichert, wie es die Datenschutzerklärung zusagt.
+     Die Schrift auf dem Akzent wird automatisch weiß oder dunkel, je
+     nachdem, was den höheren Kontrast hat. Siehe README.md. */
+
+  var FARBWAHL_IMMER = true;
+
+  (function farbwahl() {
+    var params = new URLSearchParams(window.location.search);
+    var aktiv = FARBWAHL_IMMER || params.has('farbwahl');
+    var start = (params.get('akzent') || '').replace(/[^0-9a-f]/gi, '');
+    if (!aktiv && !start) return;
+
+    var DUNKEL = '#1F2A2B';
+    var farben = [
+      ['Bernstein (aktuell)', '#E9A23B'],
+      ['Senfgelb', '#D9A21E'],
+      ['Ocker', '#C8912A'],
+      ['Gold', '#D4AF37'],
+      ['Terrakotta', '#B85A35'],
+      ['Gebranntes Orange', '#C2571A'],
+      ['Koralle', '#E9765B'],
+      ['Kupfer', '#A6561A'],
+      ['Logo-Rot', '#E31C22'],
+      ['Nur Petrol', '#004249']
+    ];
+
+    function lum(hex) {
+      var c = [0, 2, 4].map(function (i) {
+        var x = parseInt(hex.slice(1 + i, 3 + i), 16) / 255;
+        return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    }
+    function kontrast(a, b) {
+      var x = lum(a), y = lum(b);
+      return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+    }
+    // Hover-Ton: dieselbe Farbe, 12 % dunkler.
+    function dunkler(hex) {
+      return '#' + [0, 2, 4].map(function (i) {
+        var v = Math.round(parseInt(hex.slice(1 + i, 3 + i), 16) * 0.88);
+        return ('0' + v.toString(16)).slice(-2);
+      }).join('');
+    }
+
+    var anzeige = null;
+    function setze(hex) {
+      hex = hex.toUpperCase();
+      var kWeiss = kontrast(hex, '#FFFFFF'), kDunkel = kontrast(hex, DUNKEL);
+      var schrift = kWeiss >= kDunkel ? '#FFFFFF' : DUNKEL;
+      var k = Math.max(kWeiss, kDunkel);
+      var root = doc.documentElement.style;
+      root.setProperty('--akzent', hex);
+      root.setProperty('--akzent-tief', dunkler(hex));
+      root.setProperty('--auf-akzent', schrift);
+      if (anzeige) {
+        anzeige.textContent = hex + ' · Schrift ' + (schrift === '#FFFFFF' ? 'weiß' : 'dunkel') +
+          ' · Kontrast ' + k.toFixed(1).replace('.', ',') + ':1' + (k < 4.5 ? ' (zu schwach)' : '');
+      }
+      var knoepfe = doc.querySelectorAll('.farbwahl__f');
+      for (var i = 0; i < knoepfe.length; i++) {
+        knoepfe[i].setAttribute('aria-pressed', knoepfe[i].getAttribute('data-hex') === hex ? 'true' : 'false');
+      }
+      // Wahl über die Adresse an alle internen Links weitergeben.
+      var links = doc.querySelectorAll('a[href*=".html"]');
+      for (var j = 0; j < links.length; j++) {
+        var url = new URL(links[j].getAttribute('href'), window.location.href);
+        if (url.origin !== window.location.origin) continue;
+        if (aktiv && !FARBWAHL_IMMER) url.searchParams.set('farbwahl', '');
+        url.searchParams.set('akzent', hex.slice(1));
+        links[j].setAttribute('href', url.pathname.split('/').pop() + url.search.replace('farbwahl=', 'farbwahl') + url.hash);
+      }
+      if (window.history && window.history.replaceState) {
+        var hier = new URL(window.location.href);
+        hier.searchParams.set('akzent', hex.slice(1));
+        window.history.replaceState(null, '', hier.pathname + hier.search.replace('farbwahl=', 'farbwahl') + hier.hash);
+      }
+    }
+
+    if (aktiv) {
+      var stil = doc.createElement('style');
+      stil.textContent =
+        // z-index unter dem Kreis-Zeiger (9999), sonst verschwindet der Zeiger über dem Feld.
+        '.farbwahl{position:fixed;right:16px;bottom:16px;z-index:9990;width:min(320px,calc(100vw - 32px));' +
+        'padding:14px 16px 16px;background:#fff;border:1px solid var(--linie-kraft);border-radius:3px;' +
+        'box-shadow:0 8px 24px -12px rgba(0,66,73,.45);font:400 .875rem/1.4 var(--sans);color:var(--text)}' +
+        '.farbwahl__kopf{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}' +
+        '.farbwahl__t{font-weight:700;color:var(--petrol-tief)}' +
+        '.farbwahl__raster{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}' +
+        '.farbwahl__f{height:44px;border:1px solid var(--linie-kraft);border-radius:2px;cursor:pointer}' +
+        '.farbwahl__f[aria-pressed=true]{outline:2px solid var(--petrol-nacht);outline-offset:2px}' +
+        '.farbwahl__name{margin-top:10px;min-height:1.4em;font-weight:600}' +
+        '.farbwahl__info{color:var(--text-mut);font-size:.8125rem}' +
+        '.farbwahl__frei{display:flex;align-items:center;gap:8px;margin-top:10px}' +
+        '.farbwahl__frei input{width:44px;height:44px;padding:0;border:1px solid var(--linie-kraft);background:none;cursor:pointer}' +
+        '.farbwahl__x{min-height:44px;padding:0 10px;font:600 .8125rem var(--sans);color:var(--petrol-tief);' +
+        'background:none;border:1px solid var(--linie-kraft);border-radius:2px;cursor:pointer}' +
+        '.farbwahl.is-zu{padding-bottom:14px}' +
+        '.farbwahl.is-zu .farbwahl__kopf{margin-bottom:0}' +
+        '.farbwahl.is-zu .farbwahl__inhalt{display:none}';
+      doc.head.appendChild(stil);
+
+      var feld = doc.createElement('section');
+      feld.className = 'farbwahl';
+      feld.setAttribute('aria-label', 'Akzentfarbe testen');
+      feld.innerHTML =
+        '<div class="farbwahl__kopf"><span class="farbwahl__t">Akzentfarbe testen</span>' +
+        '<button type="button" class="farbwahl__x" data-zu aria-expanded="true">Einklappen</button></div>' +
+        '<div class="farbwahl__inhalt" id="farbwahl-inhalt">' +
+        '<div class="farbwahl__raster"></div>' +
+        '<p class="farbwahl__name" aria-live="polite"></p>' +
+        '<p class="farbwahl__info"></p>' +
+        '<div class="farbwahl__frei"><input type="color" aria-label="Eigene Farbe wählen">' +
+        '<span>Eigene Farbe</span></div></div>';
+      var raster = feld.querySelector('.farbwahl__raster');
+      var name = feld.querySelector('.farbwahl__name');
+      anzeige = feld.querySelector('.farbwahl__info');
+      var frei = feld.querySelector('input[type=color]');
+
+      farben.forEach(function (f) {
+        var b = doc.createElement('button');
+        b.type = 'button';
+        b.className = 'farbwahl__f';
+        b.style.background = f[1];
+        b.title = f[0] + ' ' + f[1];
+        b.setAttribute('aria-label', f[0] + ' ' + f[1]);
+        b.setAttribute('data-hex', f[1]);
+        b.addEventListener('click', function () { name.textContent = f[0]; frei.value = f[1].toLowerCase(); setze(f[1]); });
+        raster.appendChild(b);
+      });
+      frei.addEventListener('input', function () { name.textContent = 'Eigene Farbe'; setze(frei.value); });
+      // Einklappen statt Schließen: das Feld bleibt als kleine Leiste stehen
+      // und lässt sich jederzeit wieder öffnen.
+      var umschalter = feld.querySelector('[data-zu]');
+      umschalter.setAttribute('aria-controls', 'farbwahl-inhalt');
+      var klappe = function (zu) {
+        feld.classList.toggle('is-zu', zu);
+        umschalter.setAttribute('aria-expanded', zu ? 'false' : 'true');
+        umschalter.textContent = zu ? 'Öffnen' : 'Einklappen';
+      };
+      umschalter.addEventListener('click', function () { klappe(!feld.classList.contains('is-zu')); });
+      // Auf dem Handy startet es eingeklappt, damit es keinen Inhalt verdeckt.
+      if (window.matchMedia('(max-width: 699px)').matches) klappe(true);
+      doc.body.appendChild(feld);
+
+      var startHex = start ? '#' + start.toUpperCase() : '#E9A23B';
+      var bekannt = farben.filter(function (f) { return f[1] === startHex; })[0];
+      name.textContent = bekannt ? bekannt[0] : 'Eigene Farbe';
+      frei.value = startHex.toLowerCase();
+      setze(startHex);
+    } else if (/^[0-9a-f]{6}$/i.test(start)) {
+      setze('#' + start);
+    }
+  })();
 
   /* ── 6. Anfrageformular ────────────────────────────────────────────────── */
 
