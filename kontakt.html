@@ -3,15 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kontakt – Tischlerei Wetteborn</title>
-<meta name="description" content="Kontakt zur Tischlerei Wetteborn — Anfahrt, Zeiten, Ansprechpartner. Seite im Aufbau.">
+<title>Kontakt – Tischlerei Wetteborn, Freden</title>
+<meta name="description" content="Tischlerei Wetteborn GmbH, Mittlere Dorfstraße 8, 31084 Freden. Telefon 05184 / 359, info@tischlereiwetteborn.de. Montag bis Freitag von 7 bis 16 Uhr.">
 <meta name="theme-color" content="#008D96">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.tischlereiwetteborn.de/kontakt.html">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="assets/fonts/archivo-latin.woff2">
 </head>
 <body>
 
@@ -19,9 +18,9 @@
 
 <header class="head" id="kopf">
   <div class="head__inner">
-    <a class="mark" href="#kopf">
+    <a class="mark" href="index.html">
       <img src="assets/Logo.png" width="310" height="79"
-           alt="Tischlerei Wetteborn — und es passt!" fetchpriority="high">
+           alt="Tischlerei Wetteborn, und es passt!">
     </a>
 
     <nav class="nav" aria-label="Hauptnavigation">
@@ -33,50 +32,221 @@
 
     <!-- Telefon: als Text ausgeliefert, per JS nur auf telefonfähigen
          Geräten zu einem tel:-Link aufgewertet. -->
-    <span class="btn btn--line btn--call js-tel" data-tel="+49XXXXXXXXX">
+    <span class="btn btn--line btn--call js-tel" data-tel="+495184359">
       <svg class="btn__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
         <path d="M4.2 1.8 6 4.1 4.6 5.9c.7 1.7 2.1 3.4 3.9 4.2l1.8-1.4 2.3 1.8-1.3 2c-.4.6-1.2.8-1.9.5C6.3 11.5 3.1 8 1.8 4.1c-.2-.7 0-1.4.6-1.8l1.8-.5Z"/>
       </svg>
-      <span class="js-tel-text">05121 / XXX XXX</span>
+      <span class="js-tel-text">05184 / 359</span>
     </span>
   </div>
   <div class="head__rule" aria-hidden="true"></div>
 </header>
 
 <main id="inhalt">
-  <section class="band stub">
+
+  <!-- ── Seitenkopf ─────────────────────────────────────────────────────── -->
+  <section class="kopf">
     <div class="wrap">
-      <h1 class="stub__h">Kontakt</h1>
+      <h1 class="kopf__h">Kontakt</h1>
+      <p class="kopf__p">Rufen Sie an oder schicken Sie das Formular, beides kommt bei uns an.
+        Für eine erste Einschätzung ist der Anruf meist schneller.</p>
 
-      <div class="stub__box">
-        <span class="stub__kick">In Arbeit</span>
-        <p class="stub__t">An dieser Seite muss noch gearbeitet werden.</p>
-        <p class="stub__p">Hier entstehen Anfahrt, Werkstattzeiten, Ansprechpartner und eine Karte. Dafür werden Straße, Hausnummer und die Zeiten benötigt.</p>
-        <p class="stub__p">Das Anfrageformular und der Anrufweg sind bereits fertig gebaut und stehen auf der Startseite bereit.</p>
+      <ul class="facts">
+        <li>Telefon 05184 / 359&#8239;&middot;&#8239;Montag bis Freitag, 7&ndash;16&nbsp;Uhr</li>
+        <li>info@tischlereiwetteborn.de</li>
+        <li>Mittlere Dorfstraße 8&#8239;&middot;&#8239;31084 Freden</li>
+      </ul>
+    </div>
+  </section>
 
-        <div class="stub__cta">
-          <a class="btn btn--solid btn--lg" href="index.html"><span class="btn__t">Zur Startseite</span></a>
+  <!-- ── Anfrage ────────────────────────────────────────────────────────── -->
+  <section class="band band--soft" id="anfrage-abschnitt">
+    <div class="wrap">
+      <header class="sec">
+        <h2 class="sec__h">Anfrage starten</h2>
+        <p class="sec__p">Beschreiben Sie kurz Ihr Vorhaben: Raum, Maße,
+          Zeitrahmen, soweit bekannt. Alles Weitere klären wir bei der Beratung vor Ort.</p>
+      </header>
 
-          <span class="btn btn--line btn--lg js-tel" data-tel="+49XXXXXXXXX">
-            <svg class="btn__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <path d="M4.2 1.8 6 4.1 4.6 5.9c.7 1.7 2.1 3.4 3.9 4.2l1.8-1.4 2.3 1.8-1.3 2c-.4.6-1.2.8-1.9.5C6.3 11.5 3.1 8 1.8 4.1c-.2-.7 0-1.4.6-1.8l1.8-.5Z"/>
-            </svg>
-            <span class="js-tel-text">05121 / XXX XXX</span>
+      <div class="contact">
+
+        <!-- Dasselbe Formular wie auf der Startseite, damit es nur eine
+             Fassung gibt. ACHTUNG: action muss durch die eigene
+             Formspree-ID ersetzt werden, siehe README.md. -->
+        <form class="form" id="anfrage" method="post"
+              action="https://formspree.io/f/IHRE-FORMSPREE-ID" novalidate>
+
+          <div class="field">
+            <label class="lab" for="f-name">Name <span class="req" aria-hidden="true">(Pflichtfeld)</span></label>
+            <input class="inp" id="f-name" name="name" type="text" autocomplete="name"
+                   required aria-describedby="e-name">
+            <p class="err" id="e-name" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="lab" for="f-mail">E-Mail <span class="req" aria-hidden="true">(Pflichtfeld)</span></label>
+            <input class="inp" id="f-mail" name="email" type="email" autocomplete="email"
+                   inputmode="email" required aria-describedby="e-mail">
+            <p class="err" id="e-mail" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="lab" for="f-fon">Telefon <span class="opt">(optional)</span></label>
+            <input class="inp" id="f-fon" name="telefon" type="tel" autocomplete="tel"
+                   inputmode="tel">
+            <p class="hint">Wenn Sie eine Nummer hinterlassen, rufen wir lieber zurück, das geht meist schneller.</p>
+          </div>
+
+          <div class="field">
+            <label class="lab" for="f-thema">Betreff <span class="req" aria-hidden="true">(Pflichtfeld)</span></label>
+            <input class="inp" id="f-thema" name="betreff" type="text" list="themen"
+                   required aria-describedby="e-thema">
+            <datalist id="themen">
+              <option value="Fenster"></option>
+              <option value="Türen"></option>
+              <option value="Treppe"></option>
+              <option value="Innenausbau"></option>
+              <option value="Möbel nach Maß"></option>
+            </datalist>
+            <p class="err" id="e-thema" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="lab" for="f-txt">Ihr Vorhaben <span class="req" aria-hidden="true">(Pflichtfeld)</span></label>
+            <textarea class="inp inp--area" id="f-txt" name="nachricht" rows="5"
+                      required aria-describedby="e-txt"></textarea>
+            <p class="err" id="e-txt" hidden></p>
+          </div>
+
+          <div class="field check">
+            <input id="f-rueck" name="rueckruf" type="checkbox" value="ja">
+            <label for="f-rueck">Bitte rufen Sie mich zurück, statt zu schreiben.</label>
+          </div>
+
+          <!-- Spamfalle, für Menschen unsichtbar -->
+          <div class="trap" aria-hidden="true">
+            <label for="f-trap">Bitte leer lassen</label>
+            <input id="f-trap" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="btn btn--solid btn--lg btn--full" type="submit" id="send">
+            <span class="js-send-label">Anfrage abschicken</span>
+          </button>
+
+          <p class="form__note">Ihre Angaben werden ausschließlich zur Bearbeitung dieser Anfrage verwendet. Näheres in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+
+          <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <aside class="callbox">
+          <h3 class="callbox__h">Lieber anrufen?</h3>
+          <p class="callbox__p">Oft ist ein Anruf schneller als jedes Formular, besonders wenn Sie schon Maße vorliegen haben.</p>
+
+          <span class="fon js-tel" data-tel="+495184359">
+            <span class="js-tel-text">05184 / 359</span>
           </span>
+          <p class="callbox__hint js-tel-hint">Auf dem Smartphone genügt ein Tippen auf die Nummer.</p>
+
+          <dl class="meta">
+            <div>
+              <dt>Geschäftszeiten</dt>
+              <dd>Montag bis Freitag, 7&ndash;16&nbsp;Uhr</dd>
+            </div>
+            <div>
+              <dt>E-Mail</dt>
+              <dd><a href="mailto:info@tischlereiwetteborn.de">info@tischlereiwetteborn.de</a></dd>
+            </div>
+            <div>
+              <dt>Werkstatt und Anschrift</dt>
+              <dd>Tischlerei Wetteborn GmbH<br>Mittlere Dorfstraße 8<br>31084&nbsp;Freden</dd>
+            </div>
+            <div>
+              <dt>Einsatzgebiet</dt>
+              <dd>Landkreis Hildesheim: von Gronau bis Bad&nbsp;Gandersheim, von Duingen bis Sibbesse</dd>
+            </div>
+          </dl>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Ansprechpartner ────────────────────────────────────────────────── -->
+  <section class="band">
+    <div class="wrap">
+      <header class="sec">
+        <h2 class="sec__h">Wen Sie erreichen</h2>
+        <p class="sec__p">Beide Inhaber sind über dieselbe Nummer erreichbar. Hier sehen Sie,
+          wer wofür zuständig ist.</p>
+      </header>
+
+      <div class="leute">
+        <article class="person">
+          <h3 class="person__n">Felix Stapel</h3>
+          <p class="person__r">Geschäftsführer &middot; Anfragen und Angebote</p>
+          <p class="person__p">Nimmt Ihre Anfrage auf, klärt die offenen Punkte und schickt
+            Ihnen das Angebot.</p>
+          <p class="person__k">
+            Telefon <span class="js-tel" data-tel="+495184359"><span class="js-tel-text">05184 / 359</span></span><br>
+            <a href="mailto:info@tischlereiwetteborn.de">info@tischlereiwetteborn.de</a>
+          </p>
+        </article>
+
+        <article class="person">
+          <h3 class="person__n">Jan Rudnick</h3>
+          <p class="person__r">Geschäftsführer &middot; Beratung vor Ort</p>
+          <p class="person__p">Ihr Berater im Raum: kommt zum Aufmaß und sagt Ihnen, was sich
+            machen lässt und wie.</p>
+          <p class="person__k">
+            Telefon <span class="js-tel" data-tel="+495184359"><span class="js-tel-text">05184 / 359</span></span><br>
+            <a href="mailto:info@tischlereiwetteborn.de">info@tischlereiwetteborn.de</a>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Anfahrt ────────────────────────────────────────────────────────── -->
+  <!-- Die Karte lädt erst auf Klick. Ein fest eingebundener Kartenrahmen
+       überträgt bei jedem Seitenaufruf die IP des Besuchers an den
+       Kartenanbieter und wäre damit einwilligungspflichtig; so verlässt
+       ohne Zutun des Besuchers kein Request den eigenen Server. Der
+       Abschnitt funktioniert auch ohne JavaScript: dann bleibt der Link
+       auf die Karte im neuen Tab. -->
+  <section class="band band--soft" id="anfahrt">
+    <div class="wrap">
+      <header class="sec">
+        <h2 class="sec__h">So finden Sie uns</h2>
+        <p class="sec__p">Die Werkstatt liegt in der Mittleren Dorfstraße 8 in
+          31084&nbsp;Freden, im Landkreis Hildesheim.</p>
+      </header>
+
+      <div class="karte" id="karte"
+           data-karte="https://www.openstreetmap.org/export/embed.html?bbox=9.8780%2C51.9020%2C9.9180%2C51.9220&amp;layer=mapnik&amp;marker=51.9120%2C9.8980">
+        <div class="karte__flaeche">
+          <p class="karte__t">Die Karte wird von OpenStreetMap geladen. Dabei wird Ihre
+            IP-Adresse an den Kartendienst übertragen, deshalb erst auf Ihren Klick.</p>
+          <button class="btn btn--line" type="button" data-karte-laden>
+            <span class="btn__t">Karte laden</span>
+          </button>
+          <p class="karte__t"><a href="https://www.openstreetmap.org/?mlat=51.9120&amp;mlon=9.8980#map=15/51.9120/9.8980"
+             target="_blank" rel="noopener">Stattdessen bei OpenStreetMap öffnen</a></p>
         </div>
       </div>
     </div>
   </section>
+
 </main>
 
 <footer class="foot">
   <div class="wrap foot__inner">
     <div class="foot__id">
       <img class="mark mark--foot" src="assets/Logo.png" width="310" height="79"
-           alt="Tischlerei Wetteborn — und es passt!" loading="lazy">
+           alt="Tischlerei Wetteborn, und es passt!" loading="lazy">
       <p class="foot__adr">
-        Wetteborn, Landkreis Hildesheim, Niedersachsen<br>
-        Straße und Hausnummer: bitte eintragen
+        Tischlerei Wetteborn GmbH<br>
+        Mittlere Dorfstraße 8, 31084 Freden<br>
+        Telefon 05184 / 359 &middot; <a href="mailto:info@tischlereiwetteborn.de">info@tischlereiwetteborn.de</a>
       </p>
     </div>
 
@@ -85,11 +255,10 @@
       <a href="ueber-uns.html">Über uns</a>
       <a href="leistungen.html">Leistungen</a>
       <a href="kontakt.html">Kontakt</a>
-      <a href="#" data-placeholder>Impressum</a>
-      <a href="#" data-placeholder>Datenschutz</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
     </nav>
   </div>
-
 </footer>
 
 <!-- Kreis-Zeiger. Ersetzt den Mauspfeil nur dort, wo es sinnvoll ist:

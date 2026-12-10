@@ -3,15 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leistungen – Tischlerei Wetteborn</title>
-<meta name="description" content="Alle Gewerke der Tischlerei Wetteborn im Detail. Seite im Aufbau.">
+<title>Leistungen – Fenster, Türen, Treppen, Innenausbau, Möbel | Tischlerei Wetteborn</title>
+<meta name="description" content="Fenster in Kunststoff, Holz und Aluminium, Türen von klassisch bis modern, Treppen nach Maß, Innenausbau bis Brandschutz und maßangefertigte Möbel – aus einer Werkstatt in Freden.">
 <meta name="theme-color" content="#008D96">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.tischlereiwetteborn.de/leistungen.html">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="assets/fonts/archivo-latin.woff2">
 </head>
 <body>
 
@@ -19,9 +18,9 @@
 
 <header class="head" id="kopf">
   <div class="head__inner">
-    <a class="mark" href="#kopf">
+    <a class="mark" href="index.html">
       <img src="assets/Logo.png" width="310" height="79"
-           alt="Tischlerei Wetteborn — und es passt!" fetchpriority="high">
+           alt="Tischlerei Wetteborn, und es passt!">
     </a>
 
     <nav class="nav" aria-label="Hauptnavigation">
@@ -33,50 +32,256 @@
 
     <!-- Telefon: als Text ausgeliefert, per JS nur auf telefonfähigen
          Geräten zu einem tel:-Link aufgewertet. -->
-    <span class="btn btn--line btn--call js-tel" data-tel="+49XXXXXXXXX">
+    <span class="btn btn--line btn--call js-tel" data-tel="+495184359">
       <svg class="btn__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
         <path d="M4.2 1.8 6 4.1 4.6 5.9c.7 1.7 2.1 3.4 3.9 4.2l1.8-1.4 2.3 1.8-1.3 2c-.4.6-1.2.8-1.9.5C6.3 11.5 3.1 8 1.8 4.1c-.2-.7 0-1.4.6-1.8l1.8-.5Z"/>
       </svg>
-      <span class="js-tel-text">05121 / XXX XXX</span>
+      <span class="js-tel-text">05184 / 359</span>
     </span>
   </div>
   <div class="head__rule" aria-hidden="true"></div>
 </header>
 
 <main id="inhalt">
-  <section class="band stub">
+
+  <!-- ── Seitenkopf ─────────────────────────────────────────────────────── -->
+  <section class="kopf">
     <div class="wrap">
-      <h1 class="stub__h">Leistungen</h1>
+      <h1 class="kopf__h">Das macht alles<br>ein Tischler</h1>
+      <p class="kopf__p">Fenster, Türen, Treppen, Innenausbau und Möbel nach Maß. Das ist
+        alles dasselbe Handwerk und kommt bei uns aus derselben Werkstatt. Am häufigsten
+        bauen wir Fenster, Treppen und Möbel. Beratung und Planung gehören bei jedem
+        Auftrag dazu.</p>
 
-      <div class="stub__box">
-        <span class="stub__kick">In Arbeit</span>
-        <p class="stub__t">An dieser Seite muss noch gearbeitet werden.</p>
-        <p class="stub__p">Hier entsteht die ausführliche Darstellung der einzelnen Gewerke: Holzarten, Beschläge, Oberflächen, typische Abläufe und Projektbeispiele aus der eigenen Werkstatt.</p>
-        <p class="stub__p">Eine Kurzfassung aller sechs Leistungen finden Sie bereits auf der Startseite. Für diese Seite fehlen vor allem eigene Projektfotos.</p>
+      <!-- Sprungleiste statt Übersichtskacheln: wer gezielt sucht, springt
+           direkt; wer liest, scrollt einfach weiter. -->
+      <nav class="sprung" aria-label="Zu einer Leistung springen">
+        <a href="#fenster" data-scroll>Fenster</a>
+        <a href="#treppen" data-scroll>Treppen</a>
+        <a href="#moebel" data-scroll>Möbel nach Maß</a>
+        <a href="#tueren" data-scroll>Türen</a>
+        <a href="#innenausbau" data-scroll>Innenausbau</a>
+      </nav>
+    </div>
+  </section>
 
-        <div class="stub__cta">
-          <a class="btn btn--solid btn--lg" href="index.html"><span class="btn__t">Zur Startseite</span></a>
+  <!-- ── Die fünf Leistungen ────────────────────────────────────────────── -->
+  <!-- Reihenfolge nach der Gewichtung des Auftraggebers: die drei
+       Schwerpunkte zuerst, dazwischen gesetzt die beiden übrigen. Foto und
+       Text wechseln pro Block die Seite, siehe css/styles.css. -->
+  <section class="band">
+    <div class="wrap">
+      <div class="leistungen">
 
-          <span class="btn btn--line btn--lg js-tel" data-tel="+49XXXXXXXXX">
-            <svg class="btn__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <path d="M4.2 1.8 6 4.1 4.6 5.9c.7 1.7 2.1 3.4 3.9 4.2l1.8-1.4 2.3 1.8-1.3 2c-.4.6-1.2.8-1.9.5C6.3 11.5 3.1 8 1.8 4.1c-.2-.7 0-1.4.6-1.8l1.8-.5Z"/>
-            </svg>
-            <span class="js-tel-text">05121 / XXX XXX</span>
-          </span>
-        </div>
+        <article class="leistung leistung--schwer" id="fenster">
+          <figure class="leistung__bild">
+            <img src="assets/bilder/fenster-1200.jpg"
+                 srcset="assets/bilder/fenster-760.jpg 760w,
+                         assets/bilder/fenster-1200.jpg 1200w"
+                 sizes="(min-width: 860px) 46vw, 100vw"
+                 width="1200" height="900" loading="lazy" decoding="async"
+                 alt="Heller Wohnraum mit zwei großen Fensterfronten und Blick in einen verschneiten Wald.">
+            <figcaption class="leistung__nr">01</figcaption>
+          </figure>
+          <div class="leistung__text">
+            <span class="leistung__kick card__kick">Schwerpunkt</span>
+            <h2 class="leistung__h">Fenster</h2>
+            <p class="leistung__p">Der Bereich, in dem bei uns besonders viel Erfahrung steckt.
+              Moderne Fenster gibt es bei uns in Kunststoff, Holz oder Aluminium.</p>
+            <p class="leistung__p">Alte Fenster raus, neue rein, auch einzeln und auch im
+              bewohnten Haus. Wir messen vorher auf, damit das neue Element passt und die
+              Laibung nicht nachgearbeitet werden muss.</p>
+            <ul class="leistung__liste">
+              <li>Kunststoff, Holz oder Aluminium</li>
+              <li>Kurzfristige Beratung</li>
+              <li>Aufmaß im Bestand</li>
+              <li>Ausbau, Einbau, Abdichten</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="leistung leistung--schwer leistung--gedreht" id="treppen">
+          <figure class="leistung__bild">
+            <img src="assets/bilder/treppen-1200.jpg"
+                 srcset="assets/bilder/treppen-760.jpg 760w,
+                         assets/bilder/treppen-1200.jpg 1200w"
+                 sizes="(min-width: 860px) 46vw, 100vw"
+                 width="1200" height="900" loading="lazy" decoding="async"
+                 alt="Holztreppe mit Geländer in einem hellen Treppenhaus mit hohem Fenster.">
+            <figcaption class="leistung__nr">02</figcaption>
+          </figure>
+          <div class="leistung__text">
+            <span class="leistung__kick card__kick">Schwerpunkt</span>
+            <h2 class="leistung__h">Treppen</h2>
+            <p class="leistung__p">Jedes Haus hat eine andere Öffnung, deshalb passt eine Treppe von der
+              Stange fast nie. Wir messen die Öffnung und entwerfen die Treppe dafür.</p>
+            <p class="leistung__p">Eine neue Treppe für den Neubau oder der Ersatz einer
+              alten, die zu steil geworden ist.</p>
+            <ul class="leistung__liste">
+              <li>Gerade, gewendelt, über Eck</li>
+              <li>Aufmaß der Öffnung</li>
+              <li>Schnelles Angebot</li>
+              <li>Einbau und Ausrichten</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="leistung leistung--schwer" id="moebel">
+          <figure class="leistung__bild">
+            <img src="assets/bilder/moebel-1200.jpg"
+                 srcset="assets/bilder/moebel-760.jpg 760w,
+                         assets/bilder/moebel-1200.jpg 1200w"
+                 sizes="(min-width: 860px) 46vw, 100vw"
+                 width="1200" height="900" loading="lazy" decoding="async"
+                 alt="Begehbarer Einbauschrank mit offenen Fächern und Kleiderstangen, eingepasst in eine Zimmerecke.">
+            <figcaption class="leistung__nr">03</figcaption>
+          </figure>
+          <div class="leistung__text">
+            <span class="leistung__kick card__kick">Schwerpunkt</span>
+            <h2 class="leistung__h">Möbel nach Maß</h2>
+            <p class="leistung__p">Für Räume, in denen das Fertigmöbel immer zwei Zentimeter
+              zu breit oder zu hoch ist. Sie sagen, was es können soll, wir sagen, wie es
+              gebaut werden kann.</p>
+            <p class="leistung__p">Dachschrägen, Nischen, schiefe Wände, alte Decken: genau
+              die Fälle, für die es nichts Passendes zu kaufen gibt.</p>
+            <ul class="leistung__liste">
+              <li>Schränke und Regale</li>
+              <li>Nach Ihren Wünschen gefertigt</li>
+              <li>Aufmaß im Raum</li>
+              <li>Kurzfristige Beratung</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="leistung leistung--neben leistung--gedreht" id="tueren">
+          <figure class="leistung__bild">
+            <img src="assets/bilder/tueren-1200.jpg"
+                 srcset="assets/bilder/tueren-760.jpg 760w,
+                         assets/bilder/tueren-1200.jpg 1200w"
+                 sizes="(min-width: 860px) 42vw, 100vw"
+                 width="1200" height="900" loading="lazy" decoding="async"
+                 alt="Dunkle Holztür mit Messingbeschlag in einer hellen Holzwand.">
+            <figcaption class="leistung__nr">04</figcaption>
+          </figure>
+          <div class="leistung__text">
+            <h2 class="leistung__h">Türen</h2>
+            <p class="leistung__p">Innen- und Haustüren von klassisch bis modern: alt wirkend
+              für Häuser mit Geschichte, schlicht für neue Räume.</p>
+            <p class="leistung__p">Neue Türblätter in bestehende Laibungen oder das Anpassen
+              vorhandener Türen an veränderte Maße, etwa nach einem neuen Bodenbelag. Wir
+              stellen die Tür so ein, dass sie weder schleift noch aufspringt.</p>
+          </div>
+        </article>
+
+        <article class="leistung leistung--neben" id="innenausbau">
+          <figure class="leistung__bild">
+            <img src="assets/bilder/innenausbau-1200.jpg"
+                 srcset="assets/bilder/innenausbau-760.jpg 760w,
+                         assets/bilder/innenausbau-1200.jpg 1200w"
+                 sizes="(min-width: 860px) 42vw, 100vw"
+                 width="1200" height="900" loading="lazy" decoding="async"
+                 alt="Rohbau mit Ständerwerk für eine Trennwand und abgehängter Decke.">
+            <figcaption class="leistung__nr">05</figcaption>
+          </figure>
+          <div class="leistung__text">
+            <h2 class="leistung__h">Innenausbau</h2>
+            <p class="leistung__p">Wände und Decken einziehen, Räume neu teilen: vom einzelnen
+              Durchbruch bis zur Neuaufteilung eines Dachgeschosses.</p>
+            <p class="leistung__p">Wo es gefordert ist, führen wir die Konstruktion mit
+              Brandschutzanforderung aus. Welche Anforderung für Ihren Fall gilt, klären wir
+              vorher gemeinsam.</p>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
+
+  <!-- ── Werkstatt-Band ─────────────────────────────────────────────────── -->
+  <div class="strip">
+    <img
+      src="assets/bilder/hobelbank-1600.jpg"
+      srcset="assets/bilder/hobelbank-800.jpg 800w,
+              assets/bilder/hobelbank-1600.jpg 1600w"
+      sizes="100vw" width="1600" height="700"
+      alt="Hobelbank mit Stechbeiteln und aufgehängtem Handwerkzeug in einer Holzwerkstatt."
+      loading="lazy" decoding="async">
+  </div>
+
+  <!-- ── Besonderheiten ─────────────────────────────────────────────────── -->
+  <!-- Die Einschränkung bei den Lieferzeiten steht ausdrücklich so im
+       Kundenfragebogen. Sie bleibt drin: eine Zusage, die der Betrieb nicht
+       halten kann, kostet mehr Vertrauen als sie gewinnt. -->
+  <section class="band band--dark">
+    <div class="wrap">
+      <header class="sec sec--dark">
+        <h2 class="sec__h">Was bei uns besonders ist</h2>
+        <p class="sec__p">Drei Dinge, die wir selbst in der Hand haben, und eines, das wir
+          nicht in der Hand haben.</p>
+      </header>
+
+      <!-- Keine Reihenfolge, darum Zeilen statt nummerierter Schritte. -->
+      <ul class="zeilen" role="list">
+        <li class="zeile">
+          <h3 class="zeile__h">Kurzfristige Beratung</h3>
+          <p class="zeile__p">Wir versuchen, schnell bei Ihnen zu sein, statt Termine
+            wochenlang zu schieben.</p>
+        </li>
+        <li class="zeile">
+          <h3 class="zeile__h">Schnelles Angebot</h3>
+          <p class="zeile__p">Nach dem Aufmaß bekommen Sie zügig ein Angebot, in dem jede
+            Position einzeln steht.</p>
+        </li>
+        <li class="zeile">
+          <h3 class="zeile__h">Zügige Ausführung</h3>
+          <p class="zeile__p">Sobald das Material da ist, führen wir den Auftrag aus, ohne
+            ihn liegen zu lassen.</p>
+        </li>
+        <li class="zeile">
+          <h3 class="zeile__h">Ehrlich zu Lieferzeiten</h3>
+          <p class="zeile__p">Auf die Lieferzeiten der Hersteller haben wir keinen Einfluss.
+            Wir nennen sie Ihnen, wie sie sind, und sagen Bescheid, wenn sich etwas
+            ändert.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── Handlung ───────────────────────────────────────────────────────── -->
+  <!-- Der ausführliche Ablauf steht auf der Startseite. Hier genügt ein Satz,
+       sonst folgten zwei Viererblöcke direkt aufeinander. -->
+  <section class="band">
+    <div class="wrap">
+      <header class="sec">
+        <h2 class="sec__h">Ihr Vorhaben anfragen</h2>
+        <p class="sec__p">Anfrage, Beratung vor Ort, Angebot, Umsetzung: bei jedem Auftrag
+          dieselben vier Schritte. Der erste ist ein Anruf oder das Formular.</p>
+      </header>
+
+      <div class="hero__cta">
+        <a class="btn btn--solid btn--lg" href="kontakt.html"><span class="btn__t">Anfrage zu Ihrem Vorhaben</span></a>
+
+        <span class="btn btn--line btn--lg js-tel" data-tel="+495184359">
+          <svg class="btn__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M4.2 1.8 6 4.1 4.6 5.9c.7 1.7 2.1 3.4 3.9 4.2l1.8-1.4 2.3 1.8-1.3 2c-.4.6-1.2.8-1.9.5C6.3 11.5 3.1 8 1.8 4.1c-.2-.7 0-1.4.6-1.8l1.8-.5Z"/>
+          </svg>
+          <span class="js-tel-text">05184 / 359</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="foot">
   <div class="wrap foot__inner">
     <div class="foot__id">
       <img class="mark mark--foot" src="assets/Logo.png" width="310" height="79"
-           alt="Tischlerei Wetteborn — und es passt!" loading="lazy">
+           alt="Tischlerei Wetteborn, und es passt!" loading="lazy">
       <p class="foot__adr">
-        Wetteborn, Landkreis Hildesheim, Niedersachsen<br>
-        Straße und Hausnummer: bitte eintragen
+        Tischlerei Wetteborn GmbH<br>
+        Mittlere Dorfstraße 8, 31084 Freden<br>
+        Telefon 05184 / 359 &middot; <a href="mailto:info@tischlereiwetteborn.de">info@tischlereiwetteborn.de</a>
       </p>
     </div>
 
@@ -85,11 +290,16 @@
       <a href="ueber-uns.html">Über uns</a>
       <a href="leistungen.html">Leistungen</a>
       <a href="kontakt.html">Kontakt</a>
-      <a href="#" data-placeholder>Impressum</a>
-      <a href="#" data-placeholder>Datenschutz</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
     </nav>
   </div>
 
+  <div class="wrap foot__fine">
+    <p>Die Fotos auf dieser Seite sind lizenzfreie Beispielaufnahmen (Unsplash) und zeigen
+      nicht die eigene Werkstatt und keine eigenen Arbeiten. Sie werden durch eigene
+      Aufnahmen ersetzt.</p>
+  </div>
 </footer>
 
 <!-- Kreis-Zeiger. Ersetzt den Mauspfeil nur dort, wo es sinnvoll ist:

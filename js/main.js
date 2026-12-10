@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   Tischlerei Wetteborn — Verhalten
+   Tischlerei Wetteborn: Verhalten
    Reine Progressive Enhancement: ohne JS bleibt die Seite vollständig
    lesbar und bedienbar, die Telefonnummer erscheint als Text und das
    Formular sendet klassisch per POST.
@@ -68,7 +68,7 @@
   /* ── 2. Kopfzeile und Punktraster am Scroll ─────────────────────────────
      Ein gedrosselter Scroll-Handler bedient beides: die Haarlinie unter der
      Kopfzeile und den Versatz des Punktrasters. Der Versatz läuft modulo
-     22px — der Rastergröße —, damit das Muster nie aus seinem Feld wandert,
+     22px, der Rastergröße, damit das Muster nie aus seinem Feld wandert,
      egal wie lang die Seite wird. */
 
   var head = doc.querySelector('.head');
@@ -90,7 +90,7 @@
 
   /* ── 3. Weiches Scrollen ────────────────────────────────────────────────
      Fängt nur das Mausrad ab und läuft dem Ziel nach. Tastatur, Scrollbalken
-     und Sprungmarken bleiben unangetastet — sie setzen das Ziel einfach neu.
+     und Sprungmarken bleiben unangetastet, sie setzen das Ziel einfach neu.
      Auf Berührungsgeräten bleibt die native Trägheit, die ist besser. */
 
   var feinerZeiger = window.matchMedia('(pointer: fine)').matches;
@@ -138,7 +138,7 @@
   /* ── 4. Kreis-Zeiger statt Mauspfeil ────────────────────────────────────
      Läuft dem Zeiger mit leichtem Nachlauf hinterher und wechselt über
      Bedienelementen in einen größeren, gefüllten Zustand. Der Ring ist
-     doppelt gefaßt und trägt darum auf jedem Untergrund — der Untergrund
+     doppelt gefaßt und trägt darum auf jedem Untergrund, der Untergrund
      muß nicht erkannt werden. */
 
   var zeiger = doc.querySelector('.zeiger');
@@ -166,7 +166,9 @@
       if (!el || !el.closest) return;
       var feld = el.closest('input, textarea');
       zeiger.classList.toggle('is-text', !!feld);
-      zeiger.classList.toggle('is-aktiv', !feld && !!el.closest('a, button, .js-tel, [data-hero-set]'));
+      // Nur echte Bedienelemente. Eine nicht aufgewertete Nummer (<span>) ist
+      // Text und darf keinen Klick versprechen.
+      zeiger.classList.toggle('is-aktiv', !feld && !!el.closest('a[href], button'));
     }, { passive: true });
 
     var verstecken = function () { sichtbar = false; zeiger.classList.remove('is-an'); };
@@ -174,31 +176,7 @@
     window.addEventListener('blur', verstecken);
   }
 
-  /* ── 5. Entwurf: Umschalter für die beiden Hero-Varianten ────────────────
-     Dieser Block gehört zum Entwurf und kann zusammen mit dem Umschalter
-     im Markup entfernt werden, sobald eine Variante feststeht. */
-
-  var schalter = doc.querySelectorAll('[data-hero-set]');
-
-  function varianteSetzen(welche) {
-    wurzel.dataset.hero = welche;
-    try { localStorage.setItem('hero', welche); } catch (e) {}
-    for (var i = 0; i < schalter.length; i++) {
-      schalter[i].setAttribute('aria-pressed',
-        schalter[i].getAttribute('data-hero-set') === welche ? 'true' : 'false');
-    }
-  }
-
-  if (schalter.length) {
-    varianteSetzen(wurzel.dataset.hero === 'b' ? 'b' : 'a');
-    for (var v = 0; v < schalter.length; v++) {
-      schalter[v].addEventListener('click', function () {
-        varianteSetzen(this.getAttribute('data-hero-set'));
-      });
-    }
-  }
-
-  /* ── 6. Primärer Weg zum Formular: scrollen und Cursor setzen ──────────── */
+  /* ── 5. Primärer Weg zum Formular: scrollen und Cursor setzen ──────────── */
 
   var scrollZiele = doc.querySelectorAll('[data-scroll]');
   for (var s = 0; s < scrollZiele.length; s++) {
@@ -218,15 +196,62 @@
     });
   }
 
-  /* ── 7. Platzhalter-Links neutralisieren ───────────────────────────────── */
+  /* ── 6. Karte erst auf Klick laden ───────────────────────────────────────
+     Ein fest eingebundener Kartenrahmen überträgt bei jedem Seitenaufruf die
+     IP des Besuchers an den Kartenanbieter und wäre damit
+     einwilligungspflichtig. Der Rahmen wird darum erst auf Klick erzeugt.
+     Ohne JavaScript bleibt im Markup der Link auf die Karte stehen, es geht
+     also nichts verloren. */
 
-  var platzLinks = doc.querySelectorAll('a[data-placeholder]');
-  for (var p = 0; p < platzLinks.length; p++) {
-    platzLinks[p].title = 'Diese Seite ist noch nicht angelegt — siehe README.md';
-    platzLinks[p].addEventListener('click', function (ev) { ev.preventDefault(); });
+  var karte = doc.getElementById('karte');
+  var karteKnopf = karte ? karte.querySelector('[data-karte-laden]') : null;
+
+  if (karte && karteKnopf && karte.getAttribute('data-karte')) {
+    karteKnopf.addEventListener('click', function () {
+      // Den Direktlink aus dem Markup übernehmen, er bleibt unter der Karte
+      // stehen: falls OpenStreetMap nicht antwortet, ist er der Ausweg.
+      var direkt = karte.querySelector('a[href*="openstreetmap.org"]');
+
+      var rahmen = doc.createElement('iframe');
+      rahmen.title = 'Karte mit dem Standort der Tischlerei Wetteborn in Freden';
+      rahmen.referrerPolicy = 'no-referrer';
+
+      var stand = doc.createElement('p');
+      stand.className = 'karte__status';
+      stand.setAttribute('role', 'status');
+      stand.textContent = 'Karte wird von OpenStreetMap geladen …';
+
+      var frist = window.setTimeout(function () {
+        stand.textContent = 'Die Karte lädt gerade nicht. Über den Link darunter ' +
+          'öffnen Sie sie direkt bei OpenStreetMap.';
+      }, 12000);
+
+      // src vor dem Einhängen setzen: ein leeres iframe meldet sonst sofort
+      // "load" für about:blank, und der Ladehinweis verschwindet zu früh.
+      rahmen.src = karte.getAttribute('data-karte');
+      rahmen.addEventListener('load', function () {
+        window.clearTimeout(frist);
+        stand.hidden = true;
+      });
+
+      karte.textContent = '';
+      karte.appendChild(rahmen);
+      karte.appendChild(stand);
+      if (direkt) {
+        var zeile = doc.createElement('p');
+        zeile.className = 'karte__alt';
+        direkt.textContent = 'Karte bei OpenStreetMap öffnen';
+        zeile.appendChild(direkt);
+        karte.appendChild(zeile);
+      }
+
+      // Der Knopf ist weg; der Fokus geht an die Karte statt an den
+      // Seitenanfang.
+      try { rahmen.focus({ preventScroll: true }); } catch (e) { rahmen.focus(); }
+    });
   }
 
-  /* ── 8. Anfrageformular ────────────────────────────────────────────────── */
+  /* ── 7. Anfrageformular ────────────────────────────────────────────────── */
 
   var form = doc.getElementById('anfrage');
   if (!form) return;
@@ -248,9 +273,14 @@
       text: 'Diese E-Mail-Adresse ist unvollständig. Bitte im Format name@domain.de eintragen.'
     },
     {
+      id: 'f-thema', err: 'e-thema',
+      pruef: function (w) { return w.trim().length >= 3; },
+      text: 'Bitte nennen Sie kurz, worum es geht, etwa „Fenster" oder „Treppe".'
+    },
+    {
       id: 'f-txt', err: 'e-txt',
       pruef: function (w) { return w.trim().length >= 10; },
-      text: 'Bitte beschreiben Sie Ihr Vorhaben in einem Satz — ein Stichwort reicht für eine Einschätzung nicht.'
+      text: 'Bitte beschreiben Sie Ihr Vorhaben in einem Satz, ein Stichwort reicht für eine Einschätzung nicht.'
     }
   ];
 
@@ -284,7 +314,7 @@
     }
   }
 
-  // Fehler verschwindet, sobald das Feld in Ordnung ist — nicht erst beim
+  // Fehler verschwindet, sobald das Feld in Ordnung ist, nicht erst beim
   // nächsten Absenden.
   regeln.forEach(function (regel) {
     var feld = doc.getElementById(regel.id);
@@ -319,7 +349,7 @@
 
     if (schlecht) {
       ev.preventDefault();
-      meldung('bad', 'Bitte ergänzen Sie die markierten Felder — dann geht die Anfrage sofort raus.');
+      meldung('bad', 'Bitte ergänzen Sie die markierten Felder, dann geht die Anfrage sofort raus.');
       schlecht.focus();
       return;
     }
@@ -333,11 +363,11 @@
     if (!ziel || /IHRE-FORMSPREE-ID/i.test(ziel)) {
       ev.preventDefault();
       console.warn('[Tischlerei Wetteborn] Das Formular hat noch keinen Endpoint. ' +
-        'Bitte action="…" in index.html durch die eigene Formspree-URL ersetzen. ' +
-        'Siehe README.md.');
+        'Bitte action="…" in index.html UND kontakt.html durch die eigene ' +
+        'Formspree-URL ersetzen. Siehe README.md.');
       meldung('bad', 'Das Formular ist auf dieser Seite noch nicht freigeschaltet. ' +
-        'Bitte rufen Sie uns an oder schreiben Sie direkt eine E-Mail — wir melden ' +
-        'uns innerhalb von 24 Stunden.');
+        'Bitte rufen Sie uns an unter 05184 / 359 oder schreiben Sie direkt an ' +
+        'info@tischlereiwetteborn.de.');
       return;
     }
 
@@ -355,12 +385,12 @@
       if (!antwort.ok) throw new Error('HTTP ' + antwort.status);
       form.reset();
       regeln.forEach(function (regel) { feldFehler(regel, false); });
-      meldung('ok', 'Danke — Ihre Anfrage ist angekommen. Wir melden uns innerhalb ' +
-        'von 24 Stunden. Wenn es dringend ist, rufen Sie gern direkt an.');
+      meldung('ok', 'Danke, Ihre Anfrage ist angekommen. Wir melden uns bei Ihnen. ' +
+        'Wenn es dringend ist, rufen Sie gern direkt an.');
     }).catch(function (fehler) {
       console.warn('[Tischlerei Wetteborn] Versand fehlgeschlagen:', fehler);
       meldung('bad', 'Die Anfrage konnte nicht gesendet werden. Bitte prüfen Sie Ihre ' +
-        'Internetverbindung und versuchen es erneut — oder rufen Sie uns einfach an.');
+        'Internetverbindung und versuchen es erneut, oder rufen Sie uns einfach an.');
     }).then(function () {
       sperre(false);
     });

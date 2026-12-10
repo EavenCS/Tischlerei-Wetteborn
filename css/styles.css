@@ -1,16 +1,48 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   Tischlerei Wetteborn — "Das saubere Blatt"
+   Tischlerei Wetteborn: "Das saubere Blatt"
    Weißes Blatt · die beiden Petroltöne aus dem Logo · eine Schriftfamilie.
    Die Palette ist aus assets/Logo.png gemessen, nicht geschätzt.
    Siehe DESIGN.md.
    ══════════════════════════════════════════════════════════════════════════ */
 
+/* ── Schrift ────────────────────────────────────────────────────────────── */
+/* Archivo wird selbst ausgeliefert, nicht von Google geladen: ein Aufruf bei
+   fonts.googleapis.com überträgt die IP jedes Besuchers in die USA und wäre
+   ohne Einwilligung einzuholen. Eine variable Datei trägt beide Achsen
+   (Gewicht 300–700, Breite 100–110 %), die die Gestaltung braucht.
+   Zwei Schnitte, nach Zeichenvorrat getrennt, der Browser lädt nur den, den
+   der Text wirklich braucht; für deutsche Seiten ist das praktisch immer nur
+   „latin". */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 300 700;
+  font-stretch: 100% 110%;
+  font-display: swap;
+  src: url('../assets/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 300 700;
+  font-stretch: 100% 110%;
+  font-display: swap;
+  src: url('../assets/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+                 U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+                 U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+                 U+2C60-2C7F, U+A720-A7FF;
+}
+
 /* ── Tokens ─────────────────────────────────────────────────────────────── */
 :root {
   /* Direkt aus dem Logo gemessen */
-  --petrol:       #008D96;   /* 47 % der Logofläche — Wortmarke und Monogramm  */
-  --petrol-hell:  #66BBBE;   /* 43 % — "Tischlerei" und die Spiegelung         */
-  --logo-rot:     #E31C22;   /* 8 %  — nur im Logo selbst, nie in der Fläche   */
+  --petrol:       #008D96;   /* 47 % der Logofläche, Wortmarke und Monogramm  */
+  --petrol-hell:  #66BBBE;   /* 43 %, "Tischlerei" und die Spiegelung         */
+  /* Das Logo-Rot (#E31C22) lebt nur in der Logodatei und hat darum kein Token. */
 
   /* Aus dem Logoton abgeleitet, damit Kleintext WCAG AA erreicht */
   --petrol-tief:  #00646C;   /* Buttons, Kachelüberschriften, Links           */
@@ -25,8 +57,7 @@
   --ring-fokus:   rgba(0, 141, 150, 0.20);    /* Ring um ein fokussiertes Feld     */
   --schatten-kopf:   0 8px 24px -20px rgba(0, 66, 73, 0.5);
   --schatten-kachel: 0 6px 20px -6px rgba(0, 66, 73, 0.2);
-  --scrim:        rgba(0, 48, 53, 0.68);      /* Deckschicht auf Hero B        */
-  --schatten-chip: 0 8px 28px -10px rgba(0, 40, 44, 0.6);
+  --scrim:        rgba(0, 48, 53, 0.68);      /* Deckschicht auf dem Hero-Foto */
 
   --grund:        #FFFFFF;
   --text:         #333333;
@@ -48,7 +79,7 @@
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
   --ease-auf: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Schrift — eine einzige Familie, über Breiten- und Gewichtsachse
+  /* Schrift, eine einzige Familie, über Breiten- und Gewichtsachse
      differenziert. Das spart eine zweite Schriftanfrage und hält die
      Seite in einer Stimme. */
   --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
@@ -63,8 +94,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 108px;
+  /* Sprungziele landen unter der klebenden Kopfzeile, nicht dahinter.
+     Gemessene Kopfzeilenhöhe: unter 390px bis 189px (Telefon-Button bricht
+     um), bis 859px bis 143px, darüber 79px. Jeweils etwas Luft dazu. */
+  scroll-padding-top: 156px;
 }
+@media (max-width: 389px) { html { scroll-padding-top: 200px; } }
+@media (min-width: 860px) { html { scroll-padding-top: 104px; } }
 
 body {
   margin: 0;
@@ -118,7 +154,7 @@ a { color: var(--petrol-tief); text-decoration-thickness: 1px; text-underline-of
 }
 .skip:focus { top: 12px; }
 
-/* Punktraster statt leerer Fläche — 1px Punkte auf 22px Raster.
+/* Punktraster statt leerer Fläche, 1px Punkte auf 22px Raster.
    Eigene Ebene hinter dem Inhalt jedes Abschnitts, beim Scrollen minimal
    versetzt. Der Versatz läuft modulo 22px, damit nichts aus dem Feld wandert. */
 .hero, .band, .foot {
@@ -142,7 +178,7 @@ a { color: var(--petrol-tief); text-decoration-thickness: 1px; text-underline-of
 
 /* ── Typografische Rollen ───────────────────────────────────────────────── */
 /* Die Hero-Überschrift steht hier nicht mit: sie liegt auf Bildgrund und
-   trägt deshalb Weiß, nicht den Logoton — siehe die Bildgrund-Regel in
+   trägt deshalb Weiß, nicht den Logoton, siehe die Bildgrund-Regel in
    DESIGN.md. */
 .sec__h {
   font-family: var(--sans);
@@ -151,15 +187,15 @@ a { color: var(--petrol-tief); text-decoration-thickness: 1px; text-underline-of
 }
 
 /* Beschriftungen: dieselbe Grotesk, halbfett, in normaler Schreibweise.
-   Unterschieden wird über Gewicht, Grad und Farbe — nicht über eine
+   Unterschieden wird über Gewicht, Grad und Farbe, nicht über eine
    zweite Schrift. */
 .lab, .nav a, .meta dt, .foot__nav a {
   font-family: var(--sans);
   font-weight: 600;
   letter-spacing: 0;
 }
-/* Statuskennzeichnung: der eine Ort für gesperrte Versalien neben Buttons. */
-.stub__kick {
+/* Kennzeichnung: der eine Ort für gesperrte Versalien neben Buttons. */
+.card__kick {
   font-family: var(--sans);
   font-weight: 600;
   text-transform: uppercase;
@@ -204,8 +240,12 @@ a { color: var(--petrol-tief); text-decoration-thickness: 1px; text-underline-of
   line-height: 0;
   text-decoration: none;
 }
-.mark img { width: auto; height: 38px; }
-@media (min-width: 700px) { .mark img { height: 44px; } }
+/* Höhe auf Kundenwunsch angehoben (vorher 38/44 px). Die Logodatei liegt nur
+   in 310 × 79 px vor, bei 54 px Höhe steht sie auf dichten Bildschirmen nur
+   noch bei Faktor 1,4 und wird dort merklich weicher. Sauber größer geht es
+   erst mit einer höher aufgelösten Datei, am besten als SVG. Siehe README.md. */
+.mark img { width: auto; height: 46px; }
+@media (min-width: 700px) { .mark img { height: 54px; } }
 
 /* Navigation: ab 860px in der Kopfzeile, darunter als eigene Zeile darunter. */
 .nav {
@@ -217,6 +257,9 @@ a { color: var(--petrol-tief); text-decoration-thickness: 1px; text-underline-of
   padding-top: 9px;
   border-top: 1px solid var(--linie);
 }
+/* Unter 380px passen die vier Einträge nur mit engerem Abstand in eine Zeile;
+   sonst bricht die Navigation um und die klebende Kopfzeile wird doppelt so hoch. */
+@media (max-width: 379px) { .nav { gap: 0 12px; } }
 @media (min-width: 860px) {
   .nav {
     order: 0;
@@ -229,9 +272,13 @@ a { color: var(--petrol-tief); text-decoration-thickness: 1px; text-underline-of
   }
 }
 
+/* Trefferfläche mindestens 44px hoch, die Schrift bleibt, wie sie ist. */
 .nav a {
   position: relative;
-  padding: 5px 1px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1px;
   font-size: 0.9375rem;
   color: var(--text);
   text-decoration: none;
@@ -242,7 +289,7 @@ a { color: var(--petrol-tief); text-decoration-thickness: 1px; text-underline-of
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: 5px;
   height: 1px;
   background: var(--petrol);
   transform: scaleX(0);
@@ -254,7 +301,7 @@ a { color: var(--petrol-tief); text-decoration-thickness: 1px; text-underline-of
 
 /* ── Buttons ────────────────────────────────────────────────────────────── */
 /* Buttons laufen in derselben Grotesk wie der Rest der Seite, als leicht
-   gesperrte Versalien — keine zweite Schriftstimme im Bedienelement. */
+   gesperrte Versalien, keine zweite Schriftstimme im Bedienelement. */
 .btn {
   position: relative;
   isolation: isolate;
@@ -263,6 +310,7 @@ a { color: var(--petrol-tief); text-decoration-thickness: 1px; text-underline-of
   align-items: center;
   justify-content: center;
   gap: 9px;
+  min-height: 44px;
   padding: 14px 22px;
   font-family: var(--sans);
   font-variation-settings: 'wdth' 102;
@@ -309,6 +357,15 @@ a.btn--solid:active, button.btn--solid:active { background: var(--petrol-nacht);
 a.btn--line:hover { border-color: var(--petrol-tief); }
 a.btn--line:active { background: var(--linie); }
 
+/* Geisterbutton: für Bildgrund, wo kein weißes Blatt hinter dem Rand liegt. */
+.btn--ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.75);
+  color: #fff;
+}
+.btn--ghost::before { background: rgba(255, 255, 255, 0.16); }
+a.btn--ghost:hover { border-color: #fff; color: #fff; }
+
 .btn--call { padding: 11px 16px; letter-spacing: 0.045em; }
 .btn__ico {
   width: 15px;
@@ -319,9 +376,32 @@ a.btn--line:active { background: var(--linie); }
 }
 a.btn--call:hover .btn__ico { transform: rotate(-14deg) scale(1.1); }
 
+/* Telefonnummer ohne Telefonfunktion. Auf dem Desktop bleibt .js-tel ein
+   <span>, weil ein tel:-Link dort meist ins Leere läuft. Ein Rahmen würde
+   einen Klick versprechen, der nichts tut. Darum steht die Nummer hier als
+   große Ziffernzeile ohne Rahmen: gleichrangig sichtbar, aber ehrlich. Erst
+   wenn main.js sie zum Link aufwertet, wird daraus ein a.btn mit Rahmen. */
+span.btn {
+  min-height: 0;
+  padding-inline: 0;
+  background: transparent;
+  border-color: transparent;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 104;
+}
+span.btn::before { content: none; }
+span.btn--line { color: var(--petrol-tief); }
+span.btn--lg { font-size: 1.25rem; }
+span.btn--lg .btn__ico { width: 18px; height: 18px; }
+span.btn--call { padding-block: 0; font-size: 0.9375rem; }
+
+/* Wird gesendet: dunkler als der Ruhezustand, die Beschriftung wechselt
+   zusätzlich. Weiß auf Petrol Nacht erreicht 11:1, der Zustand bleibt lesbar. */
 button.btn[aria-disabled='true'],
 button.btn:disabled {
-  background: var(--linie-kraft);
+  background: var(--petrol-nacht);
   color: #fff;
   cursor: progress;
 }
@@ -331,20 +411,26 @@ button.btn:disabled::before { transform: scaleX(0); }
 /* Ein Foto über die ganze Breite, darüber Überschrift, Subline und Handlung.
    Der Auftraggeber hat diese Fassung aus zwei vorgelegten Entwürfen gewählt;
    die geteilte Alternative (Text links, Bildplatte rechts) ist entfallen.
-   Das Foto hängt als Hintergrund und nicht als Bildelement, damit Beschnitt
-   und Deckschicht in einer Hand bleiben. Wird die URL getauscht, muß der
-   Preload im <head> von index.html mitgetauscht werden. */
+   Das Foto liegt als <img> im Markup und nicht als CSS-Hintergrund: es ist
+   das größte Element der ersten Ansicht, und der Preload-Scanner des
+   Browsers findet ein Bildelement sofort, einen Hintergrund dagegen erst
+   nach dem Stylesheet. Über srcset wählt der Browser selbst die Breite. */
 .hero {
   display: flex;
   align-items: flex-end;
   min-height: min(82vh, 760px);
   padding-block: clamp(56px, 9vw, 104px);
   background-color: var(--petrol-nacht);
-  background-image: url('https://images.unsplash.com/photo-1779031242515-205111711b23?auto=format&fit=crop&w=2000&h=1300&q=66');
-  background-size: cover;
-  background-position: center 38%;
 }
-/* Kein Punktraster auf dem Foto — es trägt nur auf weißem Blatt. */
+.hero__bild {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+}
+/* Kein Punktraster auf dem Foto, es trägt nur auf weißem Blatt. */
 .hero::before { content: none; }
 
 /* Deckschicht in Volltonfarbe statt Verlauf. 0,68 ist der rechnerisch
@@ -430,94 +516,13 @@ button.btn:disabled::before { transform: scaleX(0); }
   background: var(--petrol);
 }
 
-/* ── Bildplatte ─────────────────────────────────────────────────────────── */
-.plate {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--r-md);
-  background: var(--flaeche);
-}
-.plate img {
-  width: 100%;
-  aspect-ratio: 5 / 5.4;
-  object-fit: cover;
-}
-@media (min-width: 900px) { .plate img { aspect-ratio: 5 / 5.8; } }
-
-/* Haarlinien-Rahmen, zeichnet sich im Uhrzeigersinn */
-.frame { position: absolute; inset: 14px; pointer-events: none; }
-.frame i { position: absolute; background: rgba(255, 255, 255, 0.55); }
-.frame i:nth-child(1) { top: 0; left: 0; right: 0; height: 1px; transform-origin: left center; }
-.frame i:nth-child(2) { top: 0; right: 0; bottom: 0; width: 1px; transform-origin: center top; }
-.frame i:nth-child(3) { bottom: 0; left: 0; right: 0; height: 1px; transform-origin: right center; }
-.frame i:nth-child(4) { top: 0; left: 0; bottom: 0; width: 1px; transform-origin: center bottom; }
-
-/* Staub im Werkstattlicht */
-.staub { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.staub i {
-  position: absolute;
-  top: -6px;
-  width: 2px;
-  height: 2px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  opacity: 0;
-}
-.staub i:nth-child(1) { left: 14%; }
-.staub i:nth-child(2) { left: 31%; }
-.staub i:nth-child(3) { left: 48%; }
-.staub i:nth-child(4) { left: 63%; }
-.staub i:nth-child(5) { left: 77%; }
-.staub i:nth-child(6) { left: 90%; }
-
-/* ── Hero A auf schmalen Geräten ────────────────────────────────────────── */
-/* Untereinander gestellt wirkt "Text, dann irgendwo ein Foto" zufällig.
-   Unterhalb der Zweispaltigkeit rutscht das Bild darum hinter den Text und
-   bekommt dieselbe Deckschicht wie Hero B. Es bleibt dasselbe Bildelement
-   mit seinem srcset — es wird nichts zusätzlich geladen. */
-@media (max-width: 899px) {
-  .hero--a {
-    display: flex;
-    align-items: flex-end;
-    min-height: min(86vh, 680px);
-    padding-block: clamp(44px, 9vw, 72px);
-  }
-  .hero--a .hero__figure {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    margin: 0;
-  }
-  .hero--a .plate { height: 100%; border-radius: 0; }
-  .hero--a .plate img {
-    height: 100%;
-    aspect-ratio: auto;
-    object-fit: cover;
-  }
-  .hero--a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--scrim);
-  }
-  /* Der Rahmen gehört zur Bildplatte, nicht zum Vollbild. */
-  .hero--a .frame { display: none; }
-
-  /* Auf Bildgrund trägt nur Weiß — siehe die Bildgrund-Regel in DESIGN.md. */
-  .hero--a .hero__h1,
-  .hero--a .hero__sub { color: #fff; }
-  .hero--a .facts { border-top-color: rgba(255, 255, 255, 0.3); }
-  .hero--a .facts li { color: #fff; }
-  .hero--a .facts li::before { background: rgba(255, 255, 255, 0.75); }
-  .hero--a .btn--line {
-    background: transparent;
-    border-color: rgba(255, 255, 255, 0.75);
-    color: #fff;
-  }
-  .hero--a .btn--line::before { background: rgba(255, 255, 255, 0.16); }
-  .hero--a a.btn--line:hover { border-color: #fff; color: #fff; }
-}
+/* Auf einem Foto trägt kein getönter Text: der aufgehellte Grund lässt
+   #66BBBE auf 2,4:1 fallen. Auf Bildgrund gehen die Fakten darum durchgehend
+   in Weiß, die Hierarchie kommt aus Schriftgrad und Trennlinie.
+   Siehe die Bildgrund-Regel in DESIGN.md. */
+.facts--invers { border-top-color: rgba(255, 255, 255, 0.3); }
+.facts--invers li { color: #fff; }
+.facts--invers li::before { background: rgba(255, 255, 255, 0.75); }
 
 /* ── Abschnitte ─────────────────────────────────────────────────────────── */
 .band { padding-block: var(--sec); }
@@ -547,6 +552,9 @@ button.btn:disabled::before { transform: scaleX(0); }
 }
 @media (min-width: 620px)  { .grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+/* Zwei Einträge bleiben zweispaltig, sonst stünde eine leere dritte Zelle
+   in Linienfarbe daneben. */
+@media (min-width: 1000px) { .grid--zwei { grid-template-columns: repeat(2, 1fr); } }
 
 .card {
   display: flex;
@@ -588,7 +596,21 @@ button.btn:disabled::before { transform: scaleX(0); }
   color: var(--text-mut);
 }
 
+/* Schwerpunktleistung. Der Auftraggeber hat Fenster, Treppen und Möbel als
+   seine drei wichtigsten benannt; sie tragen eine kräftigere Oberkante und
+   einen Kicker. Zwei Pixel sind die einzige Abweichung von der
+   Haarlinien-Regel und bleiben darum auf diese drei Kacheln beschränkt. */
+.card--vor { border-top: 2px solid var(--petrol); padding-top: 30px; }
+.card__kick {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 0.75rem;   /* Stufe Micro aus DESIGN.md */
+  color: var(--petrol-tief);
+}
+
 /* ── Werkstatt-Band ─────────────────────────────────────────────────────── */
+/* Ein flaches Werkzeugfoto als Atempause zwischen hellem und dunklem
+   Abschnitt. Es trennt die Leistungen vom Ablauf ohne zusätzliche Linie. */
 .strip { background: var(--flaeche); overflow: hidden; }
 .strip img {
   width: 100%;
@@ -627,6 +649,36 @@ button.btn:disabled::before { transform: scaleX(0); }
   line-height: 1.6;
   color: var(--petrol-hell);
 }
+
+/* Dieselbe Anordnung auf weißem Blatt. Die Grundfassung ist für die dunkle
+   Passage gesetzt, dort trägt #66BBBE, hier würde es auf 2,1:1 fallen. */
+.steps--hell .step { border-top-color: var(--linie); }
+.steps--hell .step__n { color: var(--petrol); }
+.steps--hell .step__h { color: var(--petrol-tief); }
+.steps--hell .step__p { color: var(--text-mut); }
+
+/* ── Zeilenliste ────────────────────────────────────────────────────────── */
+/* Für Gründe und Besonderheiten, die keine Reihenfolge haben. Nummern würden
+   eine Abfolge behaupten, und vier Spalten sähen aus wie ein zweiter Ablauf.
+   Darum Zeilen: Stichwort links, Erklärung rechts, getrennt durch Haarlinien. */
+.zeilen { max-width: 60rem; border-bottom: 1px solid var(--linie-dunkel); }
+.zeile {
+  display: grid;
+  gap: 6px;
+  padding-block: 22px;
+  border-top: 1px solid var(--linie-dunkel);
+}
+@media (min-width: 700px) {
+  .zeile { grid-template-columns: minmax(11rem, 1fr) 2fr; gap: 32px; align-items: baseline; }
+}
+.zeile__h {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.zeile__p { font-size: 1rem; line-height: 1.6; color: var(--petrol-hell); }
 
 /* ── Kontakt ────────────────────────────────────────────────────────────── */
 .contact { display: grid; gap: clamp(40px, 5vw, 56px); }
@@ -683,6 +735,28 @@ button.btn:disabled::before { transform: scaleX(0); }
   color: var(--fehler);
 }
 
+/* Rückrufwunsch. Das Kästchen bleibt der native Schalter, nachgebaute
+   Kontrollfelder verlieren Tastaturbedienung und Hochkontrastmodus. Nur die
+   Akzentfarbe und die Trefferfläche werden gesetzt. */
+.check { display: flex; align-items: flex-start; gap: 11px; }
+.check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--petrol-tief);
+}
+.check input:focus-visible {
+  outline: 2px solid var(--petrol);
+  outline-offset: 2px;
+}
+.check label {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text);
+  cursor: pointer;
+}
+
 .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .status {
@@ -725,6 +799,8 @@ button.btn:disabled::before { transform: scaleX(0); }
   color: var(--petrol-tief);
   text-decoration: none;
 }
+/* Auf dem Telefon ist die große Nummer ein Link: Trefferfläche auf 44px. */
+a.fon { display: inline-flex; align-items: center; min-height: 44px; }
 a.fon:hover { color: var(--petrol-nacht); text-decoration: underline; text-decoration-thickness: 2px; }
 
 .meta { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--linie-kraft); }
@@ -735,47 +811,329 @@ a.fon:hover { color: var(--petrol-nacht); text-decoration: underline; text-decor
 }
 .meta dd { margin-top: 2px; font-size: 0.9375rem; color: var(--text); }
 
-/* ── Platzhalterseiten ──────────────────────────────────────────────────── */
-/* Gestrichelte Umrandung ist die Zeichnungskonvention für "vorläufig" —
-   die Seite sieht damit bewusst unfertig aus, nicht kaputt. */
-.stub { padding-block: clamp(64px, 9vw, 120px); }
+/* ── Seitenkopf der Unterseiten ─────────────────────────────────────────── */
+/* Kein zweites Vollbild: das Hero-Foto gehört der Startseite. Die Unterseiten
+   beginnen auf dem weißen Blatt mit derselben Display-Überschrift. */
+.kopf { padding-block: clamp(44px, 6vw, 76px) clamp(36px, 4vw, 52px); }
 
-.stub__h {
+.kopf__h {
   font-family: var(--sans);
-  font-size: clamp(2.5rem, 5.7vw, 4.75rem);
+  font-size: clamp(2.25rem, 5.2vw, 4rem);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 1.04;
   letter-spacing: -0.025em;
   font-variation-settings: 'wdth' 108;
   color: var(--petrol);
   text-wrap: balance;
+  /* Deutsche Komposita werden in Displaygröße schnell breiter als ein
+     320px-Gerät. Ohne Trennung schiebt ein einziges Wort die ganze Seite
+     nach rechts, und die Kopfzeile wandert mit. */
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.kopf__p {
+  max-width: 54ch;
+  margin-top: 20px;
+  font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+  line-height: 1.6;
+  color: var(--text);
 }
 
-.stub__box {
-  max-width: 640px;
-  margin-top: clamp(32px, 4vw, 48px);
-  padding: clamp(28px, 4vw, 44px);
-  background: var(--grund);
+/* ── Leistungsblock ─────────────────────────────────────────────────────── */
+/* Fünf Leistungen, fünf Blöcke. Foto und Text wechseln ab 860 px die Seite.
+   Grund: fünf gleich gebaute Abschnitte untereinander liest niemand bis zum
+   Ende, man überspringt sie nach dem zweiten. Der Seitenwechsel zwingt das
+   Auge bei jedem Block neu zu greifen.
+   Die drei Schwerpunkte des Betriebs bekommen mehr Bildfläche und eine
+   Materialliste, die beiden übrigen stehen kompakter. Die Blöcke sind also
+   absichtlich nicht gleich groß: die Gewichtung ist die des Auftraggebers. */
+.leistungen { display: flex; flex-direction: column; gap: clamp(56px, 9vw, 112px); }
+
+.leistung { display: grid; gap: 28px; }
+@media (min-width: 860px) {
+  .leistung {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(40px, 5vw, 76px);
+  }
+  /* Schwerpunkt: mehr Bild. Nebenleistung: mehr Text. */
+  .leistung--schwer { grid-template-columns: 1.15fr 1fr; }
+  .leistung--neben  { grid-template-columns: 1fr 1.25fr; }
+  /* Jeder zweite Block spiegelt. Die Reihenfolge im Markup bleibt dabei
+     Bild, dann Text, damit die Vorlesereihenfolge nicht springt. */
+  .leistung--gedreht .leistung__bild { order: 2; }
+}
+
+.leistung__bild {
+  position: relative;
+  margin: 0;
+  /* Auf dem Handy läuft das Foto randlos über die volle Breite: der
+     Innenabstand des Wrappers wird zurückgenommen. Ab 860 px steht es
+     wieder in der Spalte. */
+  margin-inline: calc(var(--gut) * -1);
+}
+@media (min-width: 860px) { .leistung__bild { margin-inline: 0; } }
+
+.leistung__bild img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+@media (min-width: 860px) { .leistung__bild img { border-radius: var(--r-md); } }
+
+/* Positionsnummer, wie auf einer Werkstattzeichnung. Sie ist das Motiv, das
+   die fünf Blöcke zusammenhält, und sitzt in einem dunklen Feld statt in
+   einem Textschatten: so trägt die weiße Ziffer über jedem Foto, ohne daß
+   der Kontrast vom Bildinhalt abhängt. */
+.leistung__nr {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 9px 17px 7px;
+  font-family: var(--sans);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  font-variation-settings: 'wdth' 108;
+  color: #fff;
+  background: var(--petrol-nacht);
+}
+/* Ab Tablet ragt das Feld über die untere äußere Bildkante hinaus. Die
+   versetzte Kante ist der Grund, warum die Reihe nicht wie ein Standard-
+   Zweispalter liest. */
+@media (min-width: 860px) {
+  .leistung__nr { bottom: 22px; transform: translateX(-14px); }
+  .leistung--gedreht .leistung__nr {
+    left: auto;
+    right: 0;
+    transform: translateX(14px);
+  }
+}
+
+.leistung__h {
+  font-family: var(--sans);
+  font-size: clamp(1.75rem, 3.6vw, 2.625rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 106;
+  color: var(--petrol);
+  text-wrap: balance;
+}
+.leistung__kick { display: block; margin-bottom: 12px; font-size: 0.75rem; color: var(--petrol-tief); }
+.leistung__p { margin-top: 16px; line-height: 1.65; color: var(--text); }
+.leistung__p + .leistung__p { margin-top: 12px; }
+
+/* Materialliste: zweispaltig, sobald Platz da ist. Die Haarlinie darüber
+   trennt Beschreibung von Aufzählung ohne eine zweite Farbe. */
+.leistung__liste {
+  display: grid;
+  gap: 8px 24px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--linie);
+}
+@media (min-width: 480px) { .leistung__liste { grid-template-columns: repeat(2, 1fr); } }
+
+.leistung__liste li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text-mut);
+}
+.leistung__liste li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 8px;
+  height: 1px;
+  background: var(--petrol);
+}
+
+/* ── Sprungleiste ───────────────────────────────────────────────────────── */
+/* Fünf Anker auf die Blöcke darunter. Sie ersetzt die Übersichtskacheln:
+   wer gezielt sucht, springt; wer liest, scrollt weiter. */
+.sprung {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--linie);
+}
+.sprung a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 15px;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--petrol-tief);
+  text-decoration: none;
+  border: 1px solid var(--linie-kraft);
+  border-radius: var(--r-sm);
+  transition: border-color var(--out) var(--ease), background-color var(--out) var(--ease);
+}
+.sprung a:hover { border-color: var(--petrol); background: var(--flaeche); }
+
+/* ── Personen ───────────────────────────────────────────────────────────── */
+/* Zwei Inhaber, zwei Zuständigkeiten. Solange keine Porträts vorliegen, hält
+   ein Feld mit gestrichelter Kante den Platz, gestrichelt ist die
+   Zeichnungskonvention für "vorläufig" und sieht gewollt unfertig aus,
+   nicht kaputt. */
+.leute { display: grid; gap: 28px; }
+@media (min-width: 760px) { .leute { grid-template-columns: repeat(2, 1fr); gap: 36px; } }
+
+.person {
+  display: flex;
+  flex-direction: column;
+  padding-top: 24px;
+  border-top: 1px solid var(--linie);
+}
+.person__bild {
+  aspect-ratio: 4 / 3;
+  margin-bottom: 22px;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-mut);
+  background: var(--flaeche);
   border: 1px dashed var(--linie-kraft);
   border-radius: var(--r-md);
 }
-.stub__kick {
-  display: block;
-  font-size: 0.75rem;
-  color: var(--petrol);
+.person__n {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--petrol-tief);
 }
-.stub__t {
-  margin-top: 10px;
-  font-size: 1.4375rem;
+.person__r {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  color: var(--petrol-tief);
+}
+.person__p { margin-top: 12px; font-size: 0.9375rem; line-height: 1.6; color: var(--text-mut); }
+.person__k { margin-top: 14px; font-size: 0.9375rem; line-height: 1.7; }
+.person__k a { color: var(--petrol-tief); }
+
+/* ── Chronik ────────────────────────────────────────────────────────────── */
+/* Dieselbe Anordnung wie der Ablauf, nur trägt die Ziffernstelle eine
+   vierstellige Jahreszahl statt einer einzelnen Zahl. */
+.steps--jahre .step__n {
+  font-size: 1.0625rem;
+  letter-spacing: 0.01em;
+  font-variation-settings: 'wdth' 100;
+}
+
+/* ── Karte ──────────────────────────────────────────────────────────────── */
+/* Erst der Klick lädt OpenStreetMap. Vorher verlässt kein Request den
+   eigenen Server, eine eingebettete Fremdkarte überträgt sonst bei jedem
+   Seitenaufruf die IP des Besuchers, und das wäre einwilligungspflichtig. */
+.karte {
+  position: relative;
+  margin-top: clamp(32px, 4vw, 48px);
+  overflow: hidden;
+  border: 1px solid var(--linie);
+  border-radius: var(--r-md);
+  background: var(--flaeche);
+}
+.karte__flaeche {
+  display: grid;
+  place-items: center;
+  gap: 16px;
+  min-height: clamp(260px, 38vw, 420px);
+  padding: 32px 24px;
+  text-align: center;
+}
+.karte__t {
+  max-width: 46ch;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-mut);
+}
+.karte iframe {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 38vw, 420px);
+  border: 0;
+}
+/* Zustand nach dem Klick: Ladehinweis über der noch leeren Karte, darunter
+   immer der direkte Link, falls OpenStreetMap nicht antwortet. */
+.karte__status {
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(260px, 38vw, 420px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 0.9375rem;
+  color: var(--text-mut);
+  pointer-events: none;
+}
+.karte__status[hidden] { display: none; }
+.karte__alt {
+  padding: 12px 16px;
+  font-size: 0.9375rem;
+  border-top: 1px solid var(--linie);
+  background: var(--grund);
+}
+
+/* ── Rechtstexte ────────────────────────────────────────────────────────── */
+/* Lange Prosa in einer Spalte um 70 Zeichen. Die Abstände sind größer über
+   einer Überschrift als darunter, damit die Gliederung beim Überfliegen
+   trägt. */
+/* Rechtstexte enthalten Wörter, die kein Umbruchzeichen haben und auf einem
+   320px-Gerät breiter werden als die Spalte: "Datenschutz-Grundverordnung",
+   "Verbraucherschlichtungsstelle", E-Mail-Adressen. Ohne die beiden Zeilen
+   schiebt eines davon die ganze Seite nach rechts. */
+.legal {
+  max-width: 70ch;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.legal h2 {
+  margin-top: clamp(40px, 5vw, 56px);
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
   font-weight: 700;
   letter-spacing: -0.015em;
   font-variation-settings: 'wdth' 104;
-  color: var(--petrol-tief);
+  color: var(--petrol);
   text-wrap: balance;
 }
-.stub__p { margin-top: 14px; color: var(--text-mut); }
-.stub__p + .stub__p { margin-top: 10px; }
-.stub__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.legal h3 {
+  margin-top: 30px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--petrol-tief);
+}
+.legal h2 + h3 { margin-top: 20px; }
+.legal p, .legal ul, .legal dl { margin-top: 14px; line-height: 1.7; color: var(--text); }
+.legal h2 + p, .legal h3 + p { margin-top: 12px; }
+.legal ul { padding-left: 20px; list-style: disc; }
+.legal li + li { margin-top: 6px; }
+.legal a { color: var(--petrol-tief); }
+
+.legal dl > div { margin-top: 10px; }
+.legal dt { font-size: 0.875rem; color: var(--text-mut); }
+.legal dd { margin-top: 2px; }
+
+.legal__stand {
+  margin-top: clamp(40px, 5vw, 56px);
+  padding-top: 18px;
+  border-top: 1px solid var(--linie);
+  font-size: 0.875rem;
+  color: var(--text-mut);
+}
 
 /* ── Fußzeile ───────────────────────────────────────────────────────────── */
 .foot {
@@ -789,18 +1147,21 @@ a.fon:hover { color: var(--petrol-nacht); text-decoration: underline; text-decor
   .foot__inner { grid-template-columns: 1fr auto; align-items: start; gap: 48px; }
 }
 
-.mark--foot { width: auto; height: 52px; margin-right: 0; }
+.mark--foot { width: auto; height: 62px; margin-right: 0; }
 .foot__adr { margin-top: 16px; font-size: 0.9375rem; line-height: 1.6; color: var(--text-mut); }
 
-.foot__nav { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.foot__nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
 .foot__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.875rem;
   color: var(--text);
   text-decoration: none;
   transition: color var(--out) var(--ease);
 }
 .foot__nav a:hover { color: var(--petrol-tief); text-decoration: underline; }
-.foot__nav a[data-placeholder] { color: var(--text-mut); text-decoration: underline dotted; }
+.foot__adr a { color: inherit; }
 
 .foot__fine {
   margin-top: clamp(36px, 5vw, 56px);
@@ -823,86 +1184,13 @@ a.fon:hover { color: var(--petrol-nacht); text-decoration: underline; text-decor
 .spaene i:nth-child(2) { left: 9px;  width: 8px;  }
 .spaene i:nth-child(3) { left: 17px; width: 13px; }
 
-/* ── Hero B: ein Bild über die ganze Breite ─────────────────────────────── */
-.hero--b {
-  display: flex;
-  align-items: flex-end;
-  min-height: min(82vh, 760px);
-  padding-block: clamp(56px, 9vw, 104px);
-  background-color: var(--petrol-nacht);
-  background-image: url('https://images.unsplash.com/photo-1779031242515-205111711b23?auto=format&fit=crop&w=2000&h=1300&q=66');
-  background-size: cover;
-  background-position: center 38%;
-}
-.hero--b::before { content: none; }
-
-/* Deckschicht in Volltonfarbe statt Verlauf. 0,68 ist der rechnerisch
-   kleinste sichere Wert: selbst wenn das Foto gegen ein vollständig weißes
-   getauscht wird, bleibt weißer Text bei 4,5:1 und damit über WCAG AA.
-   Wer den Wert senkt, muß am hellsten Punkt hinter dem Text nachmessen. */
-.hero-b__scrim {
-  position: absolute;
-  inset: 0;
-  background: var(--scrim);
-}
-
-.hero-b__inner {
-  position: relative;
-  width: 100%;
-  max-width: var(--wrap);
-  margin-inline: auto;
-  padding-inline: var(--gut);
-}
-
-.hero-b__h1 {
-  display: flex;
-  flex-direction: column;
-  font-size: clamp(2.5rem, 5.7vw, 4.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
-  font-variation-settings: 'wdth' 108;
-  color: #fff;
-  text-wrap: balance;
-}
-.hero-b__h1a, .hero-b__h1b { display: block; }
-.hero-b__h1a { font-weight: 700; }
-.hero-b__h1b { font-weight: 300; }
-
-.hero-b__sub {
-  max-width: 46ch;
-  margin-top: 22px;
-  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
-  line-height: 1.55;
-  color: #fff;
-}
-
-/* Auf einem Foto trägt kein getönter Text: der aufgehellte Grund lässt
-   #66BBBE auf 2,4:1 fallen. Hero B setzt darum durchgehend auf Weiß, die
-   Hierarchie kommt aus Schriftgrad und Trennlinie. */
-.facts--b { border-top-color: rgba(255, 255, 255, 0.3); }
-.facts--b li { color: #fff; }
-.facts--b li::before { background: rgba(255, 255, 255, 0.75); }
-
-/* Geisterbutton: nur auf Hero B, weil dort kein weißer Grund liegt. */
-.btn--ghost {
-  background: transparent;
-  border-color: rgba(255, 255, 255, 0.75);
-  color: #fff;
-}
-.btn--ghost::before { background: rgba(255, 255, 255, 0.16); }
-a.btn--ghost:hover { border-color: #fff; color: #fff; }
-
-/* Umschalter zwischen den Varianten */
-[data-hero='a'] .hero--b { display: none; }
-[data-hero='b'] .hero--a { display: none; }
-
 /* ── Kreis-Zeiger statt Mauspfeil ───────────────────────────────────────── */
 /* Der Ring ist doppelt gefaßt: dunkel innen, hell außen. Dadurch trägt er
-   auf jedem Untergrund — weißes Blatt, dunkle Passage, Foto —, ohne daß
+   auf jedem Untergrund, weißes Blatt, dunkle Passage, Foto, ohne daß
    JavaScript erst den Untergrund erkennen müßte. Eine einzelne Linie ginge
    über Fotos regelmäßig unter.
    Das äußere Element wird pro Bild nur verschoben, alle Zustände laufen als
-   Übergänge auf dem inneren — so wird nie Layout angefaßt. */
+   Übergänge auf dem inneren, so wird nie Layout angefaßt. */
 .zeiger {
   position: fixed;
   top: 0;
@@ -945,47 +1233,6 @@ html.zeiger-aktiv input, html.zeiger-aktiv textarea { cursor: text; }
   .zeiger { display: none; }
 }
 
-/* ── Entwurfs-Umschalter — vor dem Livegang entfernen ───────────────────── */
-.variant {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 70;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 9px;
-  background: var(--petrol-nacht);
-  border-radius: var(--r-md);
-  box-shadow: var(--schatten-chip);
-}
-.variant__lbl {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--petrol-hell);
-}
-.variant__b {
-  padding: 7px 11px;
-  font-family: var(--sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.72);
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--r-sm);
-  cursor: pointer;
-  transition: background-color var(--out) var(--ease), border-color var(--out) var(--ease);
-}
-.variant__b:hover { background: rgba(255, 255, 255, 0.14); }
-.variant__b[aria-pressed='true'] {
-  background: #fff;
-  border-color: #fff;
-  color: var(--petrol-nacht);
-}
-@media (max-width: 560px) { .variant__lbl { display: none; } }
-
 /* ══════════════════════════════════════════════════════════════════════════
    Bewegung
    Alles Folgende läuft in reinem CSS ohne JavaScript-Schalter. Damit kann
@@ -995,55 +1242,18 @@ html.zeiger-aktiv input, html.zeiger-aktiv textarea { cursor: text; }
 
 @keyframes zeile-auf { from { transform: translateY(120%); } to { transform: none; } }
 @keyframes auf       { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes platte    { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes ruhe-zoom { from { transform: scale(1); } to { transform: scale(1.055); } }
-@keyframes strich-x  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes strich-y  { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes sinken {
-  0%   { opacity: 0;    transform: translate3d(0, 0, 0); }
-  14%  { opacity: 0.55; }
-  76%  { opacity: 0.35; }
-  100% { opacity: 0;    transform: translate3d(9px, 78px, 0); }
-}
 
-/* Auftritt: Überschriftzeilen, dann Subline, Buttons, Fakten. */
+/* Auftritt im Hero: Überschriftzeilen, dann Subline, Buttons, Fakten. */
 .hero__h1a, .hero__h1b { animation: zeile-auf 620ms var(--ease-auf) both; }
-.hero__h1a { animation-delay: 60ms; }
-.hero__h1b { animation-delay: 170ms; }
+.hero__h1a { animation-delay:  80ms; }
+.hero__h1b { animation-delay: 190ms; }
 
-.hero__sub  { animation: auf 380ms var(--ease-auf) 340ms both; }
-.hero__cta  { animation: auf 380ms var(--ease-auf) 430ms both; }
-.facts      { animation: auf 380ms var(--ease-auf) 520ms both; }
-
-/* Das Foto fährt hinter einer Kante auf und atmet danach unmerklich. */
-.plate     { animation: platte 760ms var(--ease-auf) 120ms both; }
-.plate img { animation: ruhe-zoom 26s ease-in-out 900ms infinite alternate; }
-
-.frame i:nth-child(1) { animation: strich-x 360ms var(--ease) 1000ms both; }
-.frame i:nth-child(2) { animation: strich-y 420ms var(--ease) 1340ms both; }
-.frame i:nth-child(3) { animation: strich-x 360ms var(--ease) 1740ms both; }
-.frame i:nth-child(4) { animation: strich-y 420ms var(--ease) 2080ms both; }
-
-.staub i { animation: sinken 13s linear infinite; }
-.staub i:nth-child(1) { animation-duration: 15s; animation-delay:  -2s; }
-.staub i:nth-child(2) { animation-duration: 11s; animation-delay:  -7s; }
-.staub i:nth-child(3) { animation-duration: 18s; animation-delay:  -4s; }
-.staub i:nth-child(4) { animation-duration: 13s; animation-delay: -11s; }
-.staub i:nth-child(5) { animation-duration: 16s; animation-delay:  -6s; }
-.staub i:nth-child(6) { animation-duration: 12s; animation-delay:  -9s; }
-
-
-
-/* Hero B tritt genauso gestaffelt auf wie Hero A. */
-.hero-b__h1a, .hero-b__h1b { animation: zeile-auf 620ms var(--ease-auf) both; }
-.hero-b__h1a { animation-delay:  80ms; }
-.hero-b__h1b { animation-delay: 190ms; }
-.hero-b__sub { animation: auf 380ms var(--ease-auf) 360ms both; }
-.hero--b .hero__cta { animation: auf 380ms var(--ease-auf) 450ms both; }
-.facts--b { animation: auf 380ms var(--ease-auf) 540ms both; }
+.hero__sub        { animation: auf 380ms var(--ease-auf) 360ms both; }
+.hero .hero__cta  { animation: auf 380ms var(--ease-auf) 450ms both; }
+.hero .facts      { animation: auf 380ms var(--ease-auf) 540ms both; }
 
 /* Hobelspäne: lösen sich beim Überfahren vom Icon, kringeln und sinken.
-   Nur an Geräten mit echtem Zeiger — auf dem Handy passiert nichts. */
+   Nur an Geräten mit echtem Zeiger, auf dem Handy passiert nichts. */
 @keyframes span-fallen {
   0%   { opacity: 0;   transform: translate3d(0, 0, 0) rotate(0deg) scale(0.6); }
   18%  { opacity: 0.9; }
@@ -1056,9 +1266,8 @@ html.zeiger-aktiv input, html.zeiger-aktiv textarea { cursor: text; }
   .spaene i:nth-child(3) { --sx:  17px; --sr:  152deg; animation-delay: 220ms; }
 }
 
-/* Platzhalterseiten treten genauso auf, nur kürzer. */
-.stub__h   { animation: auf 420ms var(--ease-auf)  60ms both; }
-.stub__box { animation: auf 420ms var(--ease-auf) 180ms both; }
+/* Die Unterseiten treten ohne Bewegung auf. Der Auftritt gehört dem Hero der
+   Startseite; bei jedem Seitenwechsel wiederholt, würde er nur warten lassen. */
 
 /* ── Bewegung reduzieren ────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
@@ -1071,13 +1280,7 @@ html.zeiger-aktiv input, html.zeiger-aktiv textarea { cursor: text; }
   }
   /* Endzustände ohne Bewegung herstellen. */
   .hero__h1a, .hero__h1b { transform: none; }
-  .hero__sub, .hero__cta, .facts, .stub__h, .stub__box { opacity: 1; transform: none; }
-  .plate { clip-path: none; }
-  .plate img { transform: none; }
-  .frame i { transform: none; }
-  .staub { display: none; }
+  .hero__sub, .hero__cta, .hero .facts { opacity: 1; transform: none; }
   .spaene { display: none; }
-  .hero-b__sub, .facts--b, .hero--b .hero__cta { opacity: 1; transform: none; }
-  .hero-b__h1a, .hero-b__h1b { transform: none; }
   .hero::before, .band::before, .foot::before { transform: none; }
 }

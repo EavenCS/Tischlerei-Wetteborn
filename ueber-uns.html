@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Über uns – Tischlerei Wetteborn</title>
-<meta name="description" content="Über die Tischlerei Wetteborn — Betrieb, Werkstatt und Team. Seite im Aufbau.">
+<meta name="description" content="Tradition in der nächsten Generation: Die Tischlerei Wetteborn besteht seit 1900 und wird seit 2026 von Felix Stapel und Jan Rudnick geführt. Hohe Qualität, schnelle Lösungen, moderne Ideen.">
 <meta name="theme-color" content="#008D96">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.tischlereiwetteborn.de/ueber-uns.html">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="assets/fonts/archivo-latin.woff2">
 </head>
 <body>
 
@@ -19,9 +18,9 @@
 
 <header class="head" id="kopf">
   <div class="head__inner">
-    <a class="mark" href="#kopf">
+    <a class="mark" href="index.html">
       <img src="assets/Logo.png" width="310" height="79"
-           alt="Tischlerei Wetteborn — und es passt!" fetchpriority="high">
+           alt="Tischlerei Wetteborn, und es passt!">
     </a>
 
     <nav class="nav" aria-label="Hauptnavigation">
@@ -33,50 +32,195 @@
 
     <!-- Telefon: als Text ausgeliefert, per JS nur auf telefonfähigen
          Geräten zu einem tel:-Link aufgewertet. -->
-    <span class="btn btn--line btn--call js-tel" data-tel="+49XXXXXXXXX">
+    <span class="btn btn--line btn--call js-tel" data-tel="+495184359">
       <svg class="btn__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
         <path d="M4.2 1.8 6 4.1 4.6 5.9c.7 1.7 2.1 3.4 3.9 4.2l1.8-1.4 2.3 1.8-1.3 2c-.4.6-1.2.8-1.9.5C6.3 11.5 3.1 8 1.8 4.1c-.2-.7 0-1.4.6-1.8l1.8-.5Z"/>
       </svg>
-      <span class="js-tel-text">05121 / XXX XXX</span>
+      <span class="js-tel-text">05184 / 359</span>
     </span>
   </div>
   <div class="head__rule" aria-hidden="true"></div>
 </header>
 
 <main id="inhalt">
-  <section class="band stub">
+
+  <!-- ── Seitenkopf ─────────────────────────────────────────────────────── -->
+  <section class="kopf">
     <div class="wrap">
-      <h1 class="stub__h">Über uns</h1>
+      <h1 class="kopf__h">Tradition geht in die<br>nächste Generation</h1>
+      <p class="kopf__p">Die Tischlerei Wetteborn gibt es seit 1900. Seit 2026 führen wir sie
+        weiter: Felix Stapel und Jan Rudnick, als Partner in einer gemeinsamen GmbH.</p>
+    </div>
+  </section>
 
-      <div class="stub__box">
-        <span class="stub__kick">In Arbeit</span>
-        <p class="stub__t">An dieser Seite muss noch gearbeitet werden.</p>
-        <p class="stub__p">Hier stellt sich der Betrieb vor: Werkstatt, Ausstattung, Ausbildung und die Menschen, die aufmessen und aufbauen. Angaben wie Meistertitel, Gründungsjahr, Innungsmitgliedschaft oder Teamgröße liegen noch nicht vor und werden bewusst nicht erfunden.</p>
-        <p class="stub__p">Was diese Seite tragen wird, entscheidet sich mit dem Betrieb. Gestaltung, Typografie und Bedienung stehen bereits fest — Sie sehen sie auf der Startseite.</p>
+  <!-- ── Geschichte ─────────────────────────────────────────────────────── -->
+  <section class="band band--soft">
+    <div class="wrap">
+      <header class="sec">
+        <h2 class="sec__h">Wie es dazu kam</h2>
+        <p class="sec__p">Über 125 Jahre Werkstattgeschichte, ein Übergang und eine
+          Partnerschaft, aus der eine GmbH geworden ist.</p>
+      </header>
 
-        <div class="stub__cta">
-          <a class="btn btn--solid btn--lg" href="index.html"><span class="btn__t">Zur Startseite</span></a>
+      <ol class="steps steps--hell steps--jahre">
+        <li class="step">
+          <span class="step__n">1900</span>
+          <h3 class="step__h">Gegründet</h3>
+          <p class="step__p">Der Betrieb nimmt die Arbeit auf. Zuletzt führt ihn Uwe
+            Wetteborn, dessen Name die Werkstatt bis heute trägt.</p>
+        </li>
+        <li class="step">
+          <span class="step__n">2026</span>
+          <h3 class="step__h">Übernommen</h3>
+          <p class="step__p">Felix Stapel und Jan Rudnick übernehmen die Tischlerei. Aus der
+            Partnerschaft entsteht die Tischlerei Wetteborn GmbH, mit demselben Namen,
+            derselben Werkstatt und zwei Inhabern statt einem.</p>
+        </li>
+        <li class="step">
+          <span class="step__n">Heute</span>
+          <h3 class="step__h">Weitergeführt</h3>
+          <p class="step__p">Wir führen die Werkstatt weiter, für Privatkunden aus der Region,
+            als junges Team mit frischen Ideen und Lösungen.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-          <span class="btn btn--line btn--lg js-tel" data-tel="+49XXXXXXXXX">
-            <svg class="btn__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <path d="M4.2 1.8 6 4.1 4.6 5.9c.7 1.7 2.1 3.4 3.9 4.2l1.8-1.4 2.3 1.8-1.3 2c-.4.6-1.2.8-1.9.5C6.3 11.5 3.1 8 1.8 4.1c-.2-.7 0-1.4.6-1.8l1.8-.5Z"/>
-            </svg>
-            <span class="js-tel-text">05121 / XXX XXX</span>
-          </span>
-        </div>
+  <!-- ── Haltung ────────────────────────────────────────────────────────── -->
+  <section class="band">
+    <div class="wrap">
+      <header class="sec">
+        <h2 class="sec__h">Wofür wir stehen</h2>
+        <p class="sec__p">Zwei Dinge, auf die wir uns festlegen lassen.</p>
+      </header>
+
+      <!-- Genau die zwei Werte aus dem Fragebogen: "Hohe Qualität, schnelle
+           Lösungen". -->
+      <ul class="grid grid--zwei" role="list">
+        <li class="card">
+          <h3 class="card__h">Hohe Qualität</h3>
+          <p class="card__p">Sorgfalt vom Aufmaß bis zum Schluss. Fertig ist die Arbeit erst,
+            wenn alles ausgerichtet ist und schließt, wie es soll.</p>
+        </li>
+        <li class="card">
+          <h3 class="card__h">Schnelle Lösungen</h3>
+          <p class="card__p">Ein Fenster, das nicht mehr schließt, ein ausgerissener Beschlag,
+            eine Tür, die klemmt: Da hilft kein Termin in sechs Wochen. Wir versuchen,
+            bei solchen Dingen kurzfristig da zu sein.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── Team ───────────────────────────────────────────────────────────── -->
+  <!-- Die persönlichen Texte hat der Auftraggeber noch nicht geliefert
+       ("Text folgt"), Porträtfotos ebenfalls nicht. Beide Felder sind darum
+       auf die belegten Zuständigkeiten beschränkt und das Bildfeld ist als
+       vorläufig gekennzeichnet. Siehe README.md. -->
+  <section class="band band--soft" id="team">
+    <div class="wrap">
+      <header class="sec">
+        <h2 class="sec__h">Wer wir sind</h2>
+        <p class="sec__p">Zwei Inhaber mit klaren Zuständigkeiten. Sie wissen von Anfang an,
+          wen Sie womit erreichen.</p>
+      </header>
+
+      <div class="leute">
+        <article class="person">
+          <p class="person__bild">Porträtfoto folgt</p>
+          <h3 class="person__n">Felix Stapel</h3>
+          <p class="person__r">Geschäftsführer &middot; Anfragen und Angebote</p>
+          <p class="person__p">Erste Ansprechperson, wenn Sie anfragen: Er nimmt Ihr Vorhaben
+            auf, klärt die offenen Punkte und schickt Ihnen das Angebot.</p>
+          <p class="person__k">
+            Telefon <span class="js-tel" data-tel="+495184359"><span class="js-tel-text">05184 / 359</span></span><br>
+            <a href="mailto:info@tischlereiwetteborn.de">info@tischlereiwetteborn.de</a>
+          </p>
+        </article>
+
+        <article class="person">
+          <p class="person__bild">Porträtfoto folgt</p>
+          <h3 class="person__n">Jan Rudnick</h3>
+          <p class="person__r">Geschäftsführer &middot; Beratung vor Ort</p>
+          <p class="person__p">Ihr Berater im Raum: Er kommt zum Aufmaß, sieht sich die Lage
+            an und sagt Ihnen, was sich machen lässt und wie.</p>
+          <p class="person__k">
+            Telefon <span class="js-tel" data-tel="+495184359"><span class="js-tel-text">05184 / 359</span></span><br>
+            <a href="mailto:info@tischlereiwetteborn.de">info@tischlereiwetteborn.de</a>
+          </p>
+        </article>
       </div>
     </div>
   </section>
+
+  <!-- ── Warum mit uns ──────────────────────────────────────────────────── -->
+  <section class="band band--dark">
+    <div class="wrap">
+      <header class="sec sec--dark">
+        <h2 class="sec__h">Warum mit uns arbeiten?</h2>
+        <p class="sec__p">Was aus unserer Sicht für eine Zusammenarbeit spricht.</p>
+      </header>
+
+      <!-- Die vier Gründe aus dem Fragebogen ("Durch die Zusammenarbeit, viel
+           Erfahrung in verschiedenen Bereichen, engagiert, moderne Ideen").
+           Sie haben keine Reihenfolge, darum keine Nummern. -->
+      <ul class="zeilen" role="list">
+        <li class="zeile">
+          <h3 class="zeile__h">Zusammenarbeit</h3>
+          <p class="zeile__p">Aus der Partnerschaft ist dieser Betrieb entstanden. Zwei
+            Inhaber bringen ihre Erfahrung gemeinsam in jedes Vorhaben ein.</p>
+        </li>
+        <li class="zeile">
+          <h3 class="zeile__h">Erfahrung in vielen Bereichen</h3>
+          <p class="zeile__p">Fenster, Türen, Treppen, Innenausbau und Möbel.</p>
+        </li>
+        <li class="zeile">
+          <h3 class="zeile__h">Engagiert</h3>
+          <p class="zeile__p">Wir helfen Ihnen schnell, wenn es ein Problem gibt, und
+            unterstützen Ihr Vorhaben mit Ideen und Erfahrung.</p>
+        </li>
+        <li class="zeile">
+          <h3 class="zeile__h">Moderne Ideen</h3>
+          <p class="zeile__p">Ein junges Team mit frischen Ideen und Lösungen, in einer
+            Werkstatt mit über 125 Jahren Geschichte.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── Handlung ───────────────────────────────────────────────────────── -->
+  <section class="band">
+    <div class="wrap">
+      <header class="sec">
+        <h2 class="sec__h">Sprechen wir über Ihr Vorhaben</h2>
+        <p class="sec__p">Ein Anruf reicht für eine erste Einschätzung. Ausführlicher wird es
+          dann vor Ort.</p>
+      </header>
+
+      <div class="hero__cta">
+        <a class="btn btn--solid btn--lg" href="kontakt.html"><span class="btn__t">Jetzt Anfrage starten</span></a>
+
+        <span class="btn btn--line btn--lg js-tel" data-tel="+495184359">
+          <svg class="btn__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M4.2 1.8 6 4.1 4.6 5.9c.7 1.7 2.1 3.4 3.9 4.2l1.8-1.4 2.3 1.8-1.3 2c-.4.6-1.2.8-1.9.5C6.3 11.5 3.1 8 1.8 4.1c-.2-.7 0-1.4.6-1.8l1.8-.5Z"/>
+          </svg>
+          <span class="js-tel-text">05184 / 359</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="foot">
   <div class="wrap foot__inner">
     <div class="foot__id">
       <img class="mark mark--foot" src="assets/Logo.png" width="310" height="79"
-           alt="Tischlerei Wetteborn — und es passt!" loading="lazy">
+           alt="Tischlerei Wetteborn, und es passt!" loading="lazy">
       <p class="foot__adr">
-        Wetteborn, Landkreis Hildesheim, Niedersachsen<br>
-        Straße und Hausnummer: bitte eintragen
+        Tischlerei Wetteborn GmbH<br>
+        Mittlere Dorfstraße 8, 31084 Freden<br>
+        Telefon 05184 / 359 &middot; <a href="mailto:info@tischlereiwetteborn.de">info@tischlereiwetteborn.de</a>
       </p>
     </div>
 
@@ -85,11 +229,10 @@
       <a href="ueber-uns.html">Über uns</a>
       <a href="leistungen.html">Leistungen</a>
       <a href="kontakt.html">Kontakt</a>
-      <a href="#" data-placeholder>Impressum</a>
-      <a href="#" data-placeholder>Datenschutz</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
     </nav>
   </div>
-
 </footer>
 
 <!-- Kreis-Zeiger. Ersetzt den Mauspfeil nur dort, wo es sinnvoll ist:
